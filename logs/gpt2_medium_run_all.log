@@ -1,0 +1,195 @@
+===== case =====
+gene topk 1 {'rank': 2, 'prob': 0.028433626517653465, 'logit': -110.09601593017578, 'top1': False}
+gene topk 2 {'rank': 2, 'prob': 0.04181521385908127, 'logit': -108.9783706665039, 'top1': False}
+gene topk 3 {'rank': 2, 'prob': 0.03227783367037773, 'logit': -87.41389465332031, 'top1': False}
+gene topk 5 {'rank': 1, 'prob': 0.07523136585950851, 'logit': -89.0611572265625, 'top1': True}
+gene topk 10 {'rank': 1, 'prob': 0.3211900591850281, 'logit': -84.74188995361328, 'top1': True}
+gene topk 15 {'rank': 1, 'prob': 0.6004414558410645, 'logit': -71.2573471069336, 'top1': True}
+gene topk 20 {'rank': 1, 'prob': 0.8497152924537659, 'logit': -59.11460494995117, 'top1': True}
+gene topk 30 {'rank': 1, 'prob': 0.9364363551139832, 'logit': -30.807706832885742, 'top1': True}
+gene topk 50 {'rank': 1, 'prob': 0.9902369379997253, 'logit': -22.486331939697266, 'top1': True}
+gene topk 100 {'rank': 1, 'prob': 0.9982979893684387, 'logit': -2.4924492835998535, 'top1': True}
+gene random 1 {'rank': 8.6, 'prob': 0.014347255788743496, 'logit': -106.71464691162109, 'top1': 0.0}
+gene random 2 {'rank': 8.6, 'prob': 0.014741881936788558, 'logit': -106.79684753417969, 'top1': 0.0}
+gene random 3 {'rank': 8.0, 'prob': 0.015293434262275696, 'logit': -106.3186264038086, 'top1': 0.0}
+gene random 5 {'rank': 7.2, 'prob': 0.015751689672470093, 'logit': -106.58450012207031, 'top1': 0.0}
+gene random 10 {'rank': 7.0, 'prob': 0.017833853885531426, 'logit': -104.82974548339844, 'top1': 0.0}
+gene random 15 {'rank': 6.8, 'prob': 0.0177179753780365, 'logit': -102.61060943603516, 'top1': 0.0}
+gene random 20 {'rank': 7.2, 'prob': 0.017413423210382462, 'logit': -103.349853515625, 'top1': 0.0}
+gene random 30 {'rank': 7.8, 'prob': 0.01825602035969496, 'logit': -106.5721664428711, 'top1': 0.0}
+gene random 50 {'rank': 8.6, 'prob': 0.018415928166359664, 'logit': -105.53715362548829, 'top1': 0.0}
+gene random 100 {'rank': 8.6, 'prob': 0.022688518464565276, 'logit': -81.56615676879883, 'top1': 0.0}
+abla topk 1 {'rank': 1, 'prob': 0.0906723141670227, 'logit': -108.35191345214844, 'top1': True}
+abla topk 2 {'rank': 2, 'prob': 0.06708697974681854, 'logit': -108.65970611572266, 'top1': False}
+abla topk 3 {'rank': 2, 'prob': 0.05437439680099487, 'logit': -108.52392578125, 'top1': False}
+abla topk 5 {'rank': 2, 'prob': 0.034750938415527344, 'logit': -109.25332641601562, 'top1': False}
+abla topk 10 {'rank': 17, 'prob': 0.009402605704963207, 'logit': -108.74140930175781, 'top1': False}
+abla topk 15 {'rank': 41, 'prob': 0.0037476196885108948, 'logit': -109.47029876708984, 'top1': False}
+abla topk 20 {'rank': 94, 'prob': 0.001846793107688427, 'logit': -111.31787109375, 'top1': False}
+abla topk 30 {'rank': 238, 'prob': 0.0005661200848408043, 'logit': -113.48915100097656, 'top1': False}
+abla topk 50 {'rank': 1063, 'prob': 6.912903336342424e-05, 'logit': -114.708984375, 'top1': False}
+abla topk 100 {'rank': 6320, 'prob': 2.1487262529262807e-06, 'logit': -120.71499633789062, 'top1': False}
+abla random 1 {'rank': 1.0, 'prob': 0.11729036420583724, 'logit': -108.27632751464844, 'top1': 1.0}
+abla random 2 {'rank': 1.0, 'prob': 0.11777117103338242, 'logit': -108.34535675048828, 'top1': 1.0}
+abla random 3 {'rank': 1.0, 'prob': 0.11752159744501114, 'logit': -108.31446838378906, 'top1': 1.0}
+abla random 5 {'rank': 1.0, 'prob': 0.11666203439235687, 'logit': -108.38303833007812, 'top1': 1.0}
+abla random 10 {'rank': 1.0, 'prob': 0.11339438259601593, 'logit': -108.53117980957032, 'top1': 1.0}
+abla random 15 {'rank': 1.0, 'prob': 0.11017329543828965, 'logit': -109.25750427246093, 'top1': 1.0}
+abla random 20 {'rank': 1.0, 'prob': 0.11149457842111588, 'logit': -108.6021011352539, 'top1': 1.0}
+abla random 30 {'rank': 1.0, 'prob': 0.10761778950691223, 'logit': -103.13443145751953, 'top1': 1.0}
+abla random 50 {'rank': 1.0, 'prob': 0.10972794443368912, 'logit': -103.37217864990234, 'top1': 1.0}
+abla random 100 {'rank': 1.4, 'prob': 0.11513760387897491, 'logit': -113.12924041748047, 'top1': 0.8}
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E2_case.json
+===== case done in 11s =====
+===== scale =====
+-8 ['-', ',', 'n', ' or', 'o', ' file', ' the', ' resident'] {'rank': 2, 'prob': 0.07340209186077118, 'logit': -103.71463012695312, 'top1': False}
+-4 ['-', ',', ' "', ' the', ' or', 'n', 'o', " '"] {'rank': 2, 'prob': 0.09265638142824173, 'logit': -105.49137115478516, 'top1': False}
+-2 ['-', ',', ' "', ' the', " '", ' or', 'n', ' and'] {'rank': 1, 'prob': 0.10171972215175629, 'logit': -106.09053039550781, 'top1': True}
+-1 ['-', ',', ' "', ' the', " '", ' or', ' new', 'n'] {'rank': 1, 'prob': 0.1060262992978096, 'logit': -106.33975219726562, 'top1': True}
+0 [' "', '-', ',', " '", ' the', ' or', ' new', ' happy'] {'rank': 1, 'prob': 0.11016105860471725, 'logit': -106.56178283691406, 'top1': True}
+1 [' "', '-', ',', " '", ' the', ' happy', ' high', ' fast'] {'rank': 1, 'prob': 0.11411844938993454, 'logit': -106.76045989990234, 'top1': True}
+2 [' "', '-', ',', ' happy', " '", ' the', ' high', ' fast'] {'rank': 1, 'prob': 0.1178913339972496, 'logit': -106.93904876708984, 'top1': True}
+4 [' happy', ' "', ' strong', ' good', ' high', " '", ' much', ' fast'] {'rank': 1, 'prob': 0.12485845386981964, 'logit': -107.24654388427734, 'top1': True}
+8 [' happy', ' strong', ' good', ' healthy', ' aggressive', ' eager', ' much', ' impressive'] {'rank': 1, 'prob': 0.13634100556373596, 'logit': -107.71125030517578, 'top1': True}
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E3_scale.json
+===== scale done in 1s =====
+===== anchors =====
+The cat looks very |  happy 1 1 94
+Code snippet: for i in range(5): print | ( 1 1 441
+The square root of 64 is |  8 18 1 1108
+The dogs in the park |  are 1 1 2
+The capital of Germany is |  Berlin 1 1 10
+Water boils at 100 degrees |  Celsius 3 1 90
+Code snippet: for char in 'hello': print | (char 3 1 365
+John and Mary went to the |  church 1 1 21
+She didn't see the sign, so she |  didn 1 1 24
+She quickly ran to the |  door 1 1 34
+The sun rises in the |  east 3 1 59
+The food was not bad, it was |  good 2 1 103
+The boy who cried wolf finally |  got 1 1 63
+The committee decided to postpone the |  vote 1 1 16
+During the thunderstorm, the lights |  of 1 1 100
+The movie was thrilling but also |  sad 5 1 504
+The recipe calls for two cups of |  sugar 8 1 210
+To solve the equation, one must first |  simplify 103 1 809
+Alice gave Bob the book because she |  wanted 3 1 17
+If I had studied harder, I |  would 1 1 3
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E6_anchors.json
+===== anchors done in 8s =====
+===== interp =====
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E1_interp.json
+===== interp done in 2s =====
+===== freq =====
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E5_freq.json
+===== freq done in 5s =====
+===== gene =====
+0 The cat looks very -> ' happy'
+1 The dog seems very -> ' happy'
+2 The child appears very -> ' happy'
+3 The teacher feels very -> ' strongly'
+4 The baby is extremely -> ' happy'
+5 The kitten seems quite -> ' happy'
+6 The puppy looks incredibly -> ' happy'
+7 The girl appears genuinely -> ' happy'
+8 The boy seems remarkably -> ' calm'
+9 The team looks very -> ' much'
+10 The student feels very -> ' strongly'
+11 The employee appears very -> ' upset'
+12 The friend seems truly -> ' happy'
+13 The mother looks extremely -> ' upset'
+14 The father appears very -> ' upset'
+15 The baby looks unusually -> ' healthy'
+16 The animal seems very -> ' happy'
+17 The singer looks very -> ' much'
+18 The dancer appears very -> ' much'
+19 The athlete seems very -> ' happy'
+20 The actor looks very -> ' much'
+21 The actress appears very -> ' much'
+22 The child seems very -> ' happy'
+23 The pet looks very -> ' much'
+24 The friend appears extremely -> ' happy'
+25 The neighbor looks very -> ' much'
+26 The dog seems really -> ' happy'
+27 The cat appears genuinely -> ' happy'
+28 The baby seems truly -> ' happy'
+29 The child looks very -> ' much'
+30 The student appears genuinely -> ' interested'
+31 The teacher seems extremely -> ' concerned'
+32 The artist looks very -> ' much'
+33 The musician appears very -> ' much'
+34 The chef looks very -> ' much'
+35 The player seems very -> ' happy'
+36 The singer seems truly -> ' happy'
+37 The friend seems extremely -> ' happy'
+38 The baby appears very -> ' healthy'
+39 The dog looks incredibly -> ' happy'
+40 The cat seems remarkably -> ' happy'
+41 The teacher looks genuinely -> ' surprised'
+42 The child appears remarkably -> ' healthy'
+43 The athlete looks very -> ' much'
+44 The neighbor seems genuinely -> ' concerned'
+45 The baby looks extremely -> ' healthy'
+46 The toddler appears very -> ' happy'
+47 The dog looks very -> ' much'
+48 The cat appears very -> ' happy'
+49 The puppy seems extremely -> ' happy'
+50 The kitten looks very -> ' happy'
+51 The student seems remarkably -> ' calm'
+52 The child appears extremely -> ' happy'
+53 The baby looks incredibly -> ' healthy'
+54 The toddler seems very -> ' happy'
+55 The friend appears very -> ' happy'
+56 The teacher looks truly -> ' shocked'
+57 The dog appears extremely -> ' happy'
+58 The cat seems incredibly -> ' happy'
+59 The baby appears genuinely -> ' happy'
+60 The child looks extremely -> ' happy'
+61 The student looks very -> ' much'
+62 The neighbor appears very -> ' upset'
+63 The dog looks genuinely -> ' happy'
+64 The cat looks truly -> ' happy'
+65 The baby looks remarkably -> ' healthy'
+66 The child seems really -> ' happy'
+67 The teacher seems very -> ' happy'
+68 The student appears extremely -> ' upset'
+69 The friend looks very -> ' much'
+70 The kitten seems very -> ' happy'
+71 The baby seems remarkably -> ' healthy'
+72 The child looks truly -> ' happy'
+73 The cat looks extremely -> ' happy'
+74 The student looks truly -> ' confused'
+75 The friend appears remarkably -> ' calm'
+76 The baby looks very -> ' healthy'
+77 The toddler appears genuinely -> ' happy'
+78 The dog looks extremely -> ' happy'
+79 The cat seems very -> ' happy'
+80 The teacher looks extremely -> ' uncomfortable'
+81 The student seems very -> ' happy'
+82 The friend looks truly -> ' surprised'
+83 The baby seems very -> ' happy'
+84 The dog appears very -> ' happy'
+85 The student looks extremely -> ' uncomfortable'
+86 The baby looks really -> ' cute'
+87 The toddler seems remarkably -> ' calm'
+88 The cat seems extremely -> ' happy'
+89 The puppy seems very -> ' happy'
+90 The kitten looks extremely -> ' happy'
+91 The baby appears quite -> ' healthy'
+92 The child feels really -> ' good'
+93 The dog looks unusually -> ' happy'
+94 The girl seems genuinely -> ' happy'
+95 The boy appears truly -> ' happy'
+96 The athlete appears very -> ' happy'
+97 The dancer seems very -> ' happy'
+98 The actor appears truly -> ' happy'
+99 The student looks really -> ' happy'
+topk_gene [(1, 0.2, 0.029), (2, 0.38, 0.047), (3, 0.51, 0.07), (5, 0.82, 0.131), (10, 0.99, 0.389), (15, 0.99, 0.644), (20, 1.0, 0.808), (30, 1.0, 0.944), (50, 1.0, 0.989), (100, 1.0, 0.997)]
+topk_abla [(1, 0.65, 0.095), (2, 0.56, 0.077), (3, 0.39, 0.061), (5, 0.21, 0.039), (10, 0.04, 0.014), (15, 0.0, 0.006), (20, 0.0, 0.003), (30, 0.0, 0.001), (50, 0.0, 0.0), (100, 0.0, 0.0)]
+random_gene [(1, 0.1, 0.016), (2, 0.1, 0.017), (3, 0.1, 0.017), (5, 0.1, 0.017), (10, 0.09, 0.019), (15, 0.09, 0.019), (20, 0.11, 0.02), (30, 0.13, 0.021), (50, 0.14, 0.024), (100, 0.12, 0.027)]
+random_abla [(1, 0.85, 0.121), (2, 0.84, 0.121), (3, 0.83, 0.12), (5, 0.82, 0.12), (10, 0.82, 0.119), (15, 0.81, 0.118), (20, 0.81, 0.115), (30, 0.82, 0.116), (50, 0.84, 0.115), (100, 0.75, 0.113)]
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E4_gene.json
+===== gene done in 187s =====
+===== cost =====
+{'full_interp_down_L15': {'subspaces': 1024, 'seconds': 8.0242440700531, 'peak_extra_GB': -0.3750796318054199}, 'full_interp_up_L15': {'subspaces': 1024, 'seconds': 8.027169227600098, 'peak_extra_GB': -0.3594546318054199}, 'pathway_extraction_and_top20_interp': {'layers': 17, 'extraction_seconds': 3.7385287284851074, 'total_seconds': 6.332818269729614, 'peak_extra_GB': -0.06054496765136719, 'model_weights_GB': 1.7830214500427246}}
+saved /workspace/S115065538/NaNA/qwen3/results_gpt2_medium/E7_cost.json
+===== cost done in 22s =====

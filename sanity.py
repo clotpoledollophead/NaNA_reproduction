@@ -18,9 +18,9 @@ print('clean top-10:', nn.top_tokens(logits, 10))
 print('clean target', nn.target_stats(logits, tid))
 
 # 1. SVD reconstructs W_down; sum_i c_i equals (W_down z) . t*
-for l in (10, 20, 35):
+for l in (layers[0], layers[len(layers) // 2], layers[-1]):
     U, S, Vh = nn.svd(l)
-    W = nn.mlp(l).down_proj.weight.float()
+    W = nn.W_down(l)
     rec = (U * S) @ Vh
     d, e, c = nn.sca(z[l], l, tid)
     direct = (W @ z[l]) @ nn.W_E[tid]
@@ -28,7 +28,7 @@ for l in (10, 20, 35):
           f'sum c={float(c.sum()):.4f} direct={float(direct):.4f} positive c={int((c > 0).sum())}')
 
 # 2. rebuilding with all subspaces (gene) / ablating none reproduces the clean model
-r = nn.svd(10)[1].numel()
+r = nn.svd(layers[0])[1].numel()
 all_idx = torch.arange(r)
 full = nn.run_with(text, {l: nn.rebuild_fn(l, all_idx, 'gene') for l in layers})
 none = nn.run_with(text, {l: nn.rebuild_fn(l, torch.tensor([], dtype=torch.long), 'abla') for l in layers})

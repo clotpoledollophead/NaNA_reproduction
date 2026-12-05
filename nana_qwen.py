@@ -11,6 +11,10 @@ Port of the official GPT-2 code (github.com/minxue29031/NaNA), same algorithm:
   * Interpretation: effector score S_i = W_emb u_i (Eq. 3); detector of W_up / W_gate with the
     RMSNorm weight folded in, S'_i = W_emb v_i (Eq. 4); both signs (SVD sign ambiguity).
 
+Supports GPT-2 (Conv1D, GELU MLP, LayerNorm; run in FP32 as the official code) and Qwen3/Llama-style
+models (gated MLP, RMSNorm; BF16). Interventions add no bias, as the official hooks (GPT-2's c_proj bias
+is therefore dropped from the last-token output, exactly as in the official runs).
+
 Differences forced by the architecture (documented in README.md):
   * Qwen3's MLP is gated: z = silu(W_gate x) * (W_up x). SCA only needs z, so it is unchanged.
     Up- AND gate-projection detectors are both interpreted.
@@ -30,13 +34,20 @@ MODEL_ID = os.environ.get('NANA_MODEL', 'Qwen/Qwen3-4B')  # path or Hub id
 
 
 class NaNA:
-    def __init__(self, model_id=MODEL_ID, device='cuda', dtype=torch.bfloat16):
+    def __init__(self, model_id=MODEL_ID, device='cuda', dtype=None):
         self.device = device
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(device).eval()
+        probe = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32) if dtype is None else None
+        self.arch = 'gpt2' if getattr(probe, 'transformer', None) is not None else 'llama'
+        if dtype is None:   # GPT-2 in FP32 like the official code; Qwen/Llama in BF16
+            dtype = torch.float32 if self.arch == 'gpt2' else torch.bfloat16
+        self.model = (probe if dtype == torch.float32 and probe is not None
+                      else AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype)).to(device).eval()
+        del probe
         cfg = self.model.config
         assert cfg.tie_word_embeddings, 'SCA uses W_emb[target] as the unembedding row; needs tied embeddings'
-        self.layers = self.model.model.layers
+        self.layers = self.model.transformer.h if self.arch == 'gpt2' else self.model.model.layers
+        self.kinds = ('down', 'up') if self.arch == 'gpt2' else ('down', 'up', 'gate')
         self.n_layers = len(self.layers)
         self.W_E = self.model.get_input_embeddings().weight.detach().float()  # [V, d]
         self._svd = {}
@@ -45,17 +56,29 @@ class NaNA:
     def mlp(self, layer):
         return self.layers[layer].mlp
 
+    def down(self, layer):
+        """The down-projection module (its forward input is z, the post-activation MLP state)."""
+        return self.mlp(layer).c_proj if self.arch == 'gpt2' else self.mlp(layer).down_proj
+
+    def W_down(self, layer):
+        """[d, n] in nn.Linear layout. GPT-2's Conv1D stores [n, d]."""
+        w = self.down(layer).weight.float()
+        return w.T if self.arch == 'gpt2' else w
+
+    def W_in(self, layer, kind):
+        """Up / gate projection [n, d] with the pre-MLP norm weight folded into its columns."""
+        if self.arch == 'gpt2':
+            assert kind == 'up'
+            return self.mlp(layer).c_fc.weight.float().T * self.layers[layer].ln_2.weight.float()
+        return getattr(self.mlp(layer), f'{kind}_proj').weight.float() * self.layers[layer].post_attention_layernorm.weight.float()
+
     @torch.no_grad()
     def svd(self, layer, kind='down'):
         """kind='down': W_down [d, n]. kind='up'/'gate': W [n, d] * RMSNorm weight (folded, as c_fc*ln_2 in the
         official code). Returns U [a, r], S [r], Vh [r, b] in fp32 on the device."""
         key = (layer, kind)
         if key not in self._svd:
-            mlp = self.mlp(layer)
-            if kind == 'down':
-                W = mlp.down_proj.weight.float()
-            else:
-                W = getattr(mlp, f'{kind}_proj').weight.float() * self.layers[layer].post_attention_layernorm.weight.float()
+            W = self.W_down(layer) if kind == 'down' else self.W_in(layer, kind)
             U, S, Vh = torch.linalg.svd(W, full_matrices=False)
             self._svd[key] = (U, S, Vh)
         return self._svd[key]
@@ -74,7 +97,7 @@ class NaNA:
         for l in layers:
             def hook(_m, inp, _out, l=l):
                 z[l] = inp[0][0, -1].detach().float()
-            handles.append(self.mlp(l).down_proj.register_forward_hook(hook))
+            handles.append(self.down(l).register_forward_hook(hook))
         try:
             logits = self.model(**self.encode(text)).logits[0, -1].float()
         finally:
@@ -106,7 +129,7 @@ class NaNA:
     @torch.no_grad()
     def run_with(self, text, layer_fns):
         """layer_fns: {layer: f(z [B, n]) -> y [B, d]} replacing the last-token down_proj output."""
-        handles = [self.mlp(l).down_proj.register_forward_hook(self._hook_last(f)) for l, f in layer_fns.items()]
+        handles = [self.down(l).register_forward_hook(self._hook_last(f)) for l, f in layer_fns.items()]
         try:
             return self.model(**self.encode(text)).logits[0, -1].float()
         finally:
@@ -117,7 +140,7 @@ class NaNA:
         """mode 'gene': y = sum_{i in idx} s_i u_i v_i^T z ; 'abla': y = W z - that."""
         U, S, Vh = self.svd(layer)
         Ui, Si, Vi = U[:, idx], S[idx], Vh[idx]
-        W = self.mlp(layer).down_proj.weight.float()
+        W = self.W_down(layer)
         if mode == 'gene':
             return lambda z: ((z @ Vi.T) * Si) @ Ui.T
         if mode == 'abla':
@@ -126,7 +149,7 @@ class NaNA:
 
     def scale_fn(self, layer, i, alpha):
         U, S, Vh = self.svd(layer)
-        W = self.mlp(layer).down_proj.weight.float()
+        W = self.W_down(layer)
         u, s, v = U[:, i], S[i], Vh[i]
         return lambda z: z @ W.T + alpha * s * (z @ v)[:, None] * u[None, :]
 
@@ -175,9 +198,12 @@ def seeded_random_idx(n_total, k, seed):
     return torch.tensor(sorted(rng.sample(range(n_total), k)))
 
 
+START = {12: 4, 24: 7, 36: 10, 48: 12}  # paper, App. I.1: GPT-2 4-11, Medium 7-23, Large 10-35, XL 12-47
+
+
 def default_layers(n_layers):
-    """Middle-to-late range: the paper starts at ~28% depth (GPT2-Large 10-35 of 36). Qwen3-4B has 36 layers."""
-    return list(range(10, n_layers))
+    """Middle-to-late range used by the paper for each GPT-2 size; Qwen3-4B (36 layers) uses GPT2-Large's."""
+    return list(range(START.get(n_layers, round(0.28 * n_layers)), n_layers))
 
 
 def setup_env():

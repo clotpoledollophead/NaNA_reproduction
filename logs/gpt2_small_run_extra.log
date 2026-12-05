@@ -1,0 +1,184 @@
+===== x1_cost =====
+{
+ "resident_GB(model bf16 + fp32 embedding copy)": 0.4760909080505371,
+ "full_interp_down_L8": {
+  "subspaces": 768,
+  "svd_seconds": 0.10199332237243652,
+  "total_seconds": 1.3158652782440186,
+  "peak_extra_GB": 0.03149747848510742
+ },
+ "full_interp_up_L8": {
+  "subspaces": 768,
+  "svd_seconds": 0.06063723564147949,
+  "total_seconds": 1.1715948581695557,
+  "peak_extra_GB": 0.04822111129760742
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 8,
+  "extraction_seconds_incl_svd": 0.5130198001861572,
+  "total_seconds": 0.7483389377593994,
+  "peak_extra_GB": 0.12190628051757812
+ }
+}
+saved X1_cost
+===== x2_posdir =====
+L9 SP23 sign-1 z=2.41 ['Excellent', 'perfect', ' by', 'respect', 'efficient', 'by', ' brilliantly', ' FANT', ' effortlessly', 'friendly', 'tight', ' wonderfully']
+L7 SP32 sign+1 z=2.30 [' Happy', ' cottage', ' lovely', 'Happy', ' footh', ' favorite', ' sleepy', ' quiet', ' calm', ' paradise', ' sunny', ' sleeper']
+L7 SP24 sign-1 z=2.14 [' diligent', ' relent', ' relaxed', ' diligence', ' calm', ' careful', ' mindful', ' cautious', ' heed', ' attentive', 'oof', ' uncomp']
+L8 SP14 sign+1 z=2.13 ['prise', ' worthwhile', ' invaluable', ' humankind', ' respected', ' great', 'important', ' deserves', ' deserve', 'vantage', 'Australian', ' better']
+L9 SP24 sign+1 z=1.72 ['vere', ' happiest', ' greatest', 'ilic', 'essential', ' hottest', ' hardest', 'bearing', ' too', ' richest', ' highest', ' inaccessible']
+L6 SP21 sign+1 z=1.69 [' forever', 'beaut', ' gradually', ' Valhalla', ' heaven', ' paradise', ' seamlessly', ' smoothly', ' elegance', ' flourish', ' sturdy', ' Forever']
+L5 SP17 sign+1 z=1.69 ['nered', 'lich', ' extraord', ' indispensable', 'assy', ' specialized', 'iser', ' indisp', 'IUM', ' educ', 'amps', 'hon']
+L6 SP25 sign+1 z=1.56 ['inion', 'nings', 'powerful', 'hran', 'ener', 'vous', 'esty', 'iance', 'venge', 'forts', 'oit', 'herty']
+-16 [' "', ' young', ',', " '", ' s', ' same', ' d', ' little'] | model [' much', ' similar', ' different', ' happy', ',', ' young', ' familiar', ' cute']
+-8 [' "', ' young', ' similar', ',', ' same', ' much', ' little', ' old'] | model [' much', ' similar', ' different', ' happy', ' cute', ' young', ',', ' familiar']
+-4 [' young', ' "', ' much', ' similar', ',', ' same', ' little', ' old'] | model [' much', ' similar', ' different', ' happy', ' cute', ' young', ',', ' familiar']
+-2 [' much', ' young', ' similar', ' "', ',', ' same', ' old', ' little'] | model [' much', ' different', ' similar', ' happy', ' cute', ' young', ' good', ' familiar']
+0 [' much', ' similar', ' young', ' "', ' old', ',', ' same', ' little'] | model [' much', ' different', ' similar', ' happy', ' cute', ' good', ' young', ' familiar']
+2 [' much', ' similar', ' young', ' old', ' "', ' same', ',', ' little'] | model [' much', ' different', ' similar', ' happy', ' cute', ' good', ' young', ' familiar']
+4 [' much', ' similar', ' young', ' old', ' same', ',', ' little', ' "'] | model [' much', ' different', ' similar', ' happy', ' cute', ' good', ' young', ' nice']
+8 [' much', ' similar', ' young', ' good', ' old', ' like', ' same', ' large'] | model [' much', ' different', ' happy', ' good', ' cute', ' similar', ' nice', ' young']
+16 [' much', ' good', ' similar', ' nice', ' great', ' like', ' young', ' strong'] | model [' much', ' good', ' cute', ' different', ' happy', ' nice', ' similar', ' young']
+saved X2_posdir
+===== x3_norms =====
+{
+ "embedding_norm": {
+  "mean": 3.958536148071289,
+  "p50": 3.947258710861206,
+  "p99": 5.043737411499023,
+  "max": 6.315504550933838
+ },
+ "most_repeated_tokens": [
+  {
+   "token": "soDeliveryDate",
+   "times": 5,
+   "norm": 6.214962005615234,
+   "norm_percentile": 0.9999402761459351
+  },
+  {
+   "token": " inexperienced",
+   "times": 3,
+   "norm": 3.8022212982177734,
+   "norm_percentile": 0.360765665769577
+  },
+  {
+   "token": "iage",
+   "times": 2,
+   "norm": 5.097086429595947,
+   "norm_percentile": 0.9924388527870178
+  },
+  {
+   "token": "ucket",
+   "times": 2,
+   "norm": 4.892760753631592,
+   "norm_percentile": 0.9792068600654602
+  },
+  {
+   "token": "etheless",
+   "times": 2,
+   "norm": 5.738490581512451,
+   "norm_percentile": 0.9996219277381897
+  },
+  {
+   "token": "gow",
+   "times": 2,
+   "norm": 5.136116981506348,
+   "norm_percentile": 0.9937918782234192
+  },
+  {
+   "token": "URA",
+   "times": 2,
+   "norm": 4.580997943878174,
+   "norm_percentile": 0.9217222929000854
+  },
+  {
+   "token": " Citiz",
+   "times": 2,
+   "norm": 5.055896282196045,
+   "norm_percentile": 0.9905286431312561
+  },
+  {
+   "token": "act",
+   "times": 2,
+   "norm": 3.9392776489257812,
+   "norm_percentile": 0.49199116230010986
+  },
+  {
+   "token": "al",
+   "times": 2,
+   "norm": 3.468146800994873,
+   "norm_percentile": 0.12091847509145737
+  },
+  {
+   "token": " surpr",
+   "times": 2,
+   "norm": 4.687781810760498,
+   "norm_percentile": 0.9487832188606262
+  },
+  {
+   "token": " guiActiveUnfocused",
+   "times": 2,
+   "norm": 5.427768230438232,
+   "norm_percentile": 0.998766303062439
+  },
+  {
+   "token": "EStream",
+   "times": 2,
+   "norm": 5.1479597091674805,
+   "norm_percentile": 0.9941301345825195
+  },
+  {
+   "token": " guiName",
+   "times": 2,
+   "norm": 4.951728343963623,
+   "norm_percentile": 0.9840818047523499
+  },
+  {
+   "token": " Dragonbound",
+   "times": 2,
+   "norm": 5.016373634338379,
+   "norm_percentile": 0.9886980652809143
+  }
+ ]
+}
+L4 SP44 cos+ [' word', ' lived', 'word', 'rated', ' blended', ' life', ' them', ' samples', ' Bud', ' communicated', ' flavored', 'vec'] 
+        cos- [' Optional', ' complication', 'April', ' Pt', ' beware', ' Sneak', ' postpone', 'aka', 'avis', ' Tunisia', ' Trouble', ' inevitable']
+L4 SP510 cos+ [' functioning', ' presupp', ' Talking', ' glass', ' mean', ' suggesting', ' Kra', ' Dinosaur', ' reprodu', ' reproduced', ' creature', ' Bapt'] 
+        cos- [' Hampton', 'IO', 'inese', 'erers', 'ouk', 'ql', ' hit', 'ats', ' inspector', 'events', 'omet', 'heny']
+L4 SP596 cos+ [' bureaucratic', ' bureaucracy', ' bureaucrats', ' PowerPoint', ' underside', ' bulb', ' manuscript', ' torpedo', 'Ed', ' subord', '66', 'universal'] 
+        cos- ['gur', 'ezvous', ' Brock', ' containment', ' recovery', ' recover', ' Returning', ' Reyes', ' returning', ' recapt', ' samples', ' Sang']
+L4 SP113 cos+ [' Pix', 'lated', 'arna', 'nn', ' dysfunction', 'livious', ' inn', ' prism', ' pixel', 'FOX', ' Jenn', ' Night'] 
+        cos- [' many', 'ties', ' affecting', 'lees', ' Recent', 'estic', ' ever', ' infringing', 'entials', 'secret', 'essions', ' Bie']
+L6 SP3 cos+ ['n', 'act', 'e', 'al', 'av', 'ar', 'c', 'level', 'ac', 'l', 'op', 'h'] 
+        cos- [' guiActiveUnfocused', 'EStream', ' guiName', ' Dragonbound', 'Allows', ' Ibid', ' guiIcon', ' Archdemon', ' likened', ' dstg', ' spearheaded', ' arrives']
+L6 SP700 cos+ [' ed', 'odynamic', ' concent', ' coloring', ' precious', ' drawings', ' Dance', ' hoard', ' Sph', 'odynam', 'lets', ' singing'] 
+        cos- [' Manny', ' Harper', ' Trudeau', ' Qualcomm', ' Manziel', ' Picard', 'screen', ' Nigel', ' Pakistan', ' reset', ' Starfleet', ' Hernandez']
+L6 SP16 cos+ [' units', ' buildings', ' bodies', ' countries', ' five', ' spans', ' households', ' populations', ' people', ' houses', ' Approximately', ' Each'] 
+        cos- [' impressed', 'Bring', ' underrated', ' enlight', ' justifying', ' Hanson', ' Imp', ' speculate', ' amaz', ' hint', ' vind', ' Import']
+L6 SP69 cos+ [' NAME', ' name', ' option', 'Generic', ' ONE', ' one', ' sensible', ' accepted', 'ummy', ' introductory', ' ambitious', ' acceptable'] 
+        cos- [' folding', 'wr', 'offic', 'lund', ' fines', 'acers', 'kn', 'writing', 'riv', ' slic', 'hands', ' motors']
+L8 SP15 cos+ [' of', ' advantage', ' idiot', ' advocate', ' researcher', ' inexperienced', ' owner', ' talented', ' disadvantage', ' Specialist', ' manager', ' administrator'] 
+        cos- [' five', ' several', ' six', ' four', ' three', ' eight', ' seven', ' nine', ' two', ' hundreds', ' everything', ' trillions']
+L8 SP14 cos+ [' great', ' good', ' better', ' excellent', ' important', ' respected', ' decent', ' worthwhile', ' fantastic', ' invaluable', ' community', ' humankind'] 
+        cos- [' 02', ' chopping', ' 980', ' 09', ' removing', ' decap', ' 03', 'Delete', ' 9', ' fals', ' dumping', ' deletion']
+L8 SP385 cos+ [' marvel', ' BM', ' POWER', ' Paper', 'Paper', ' heights', ' downright', ' morbid', ' tobacco', 'hh', ' JUST', ' Tobacco'] 
+        cos- [' tast', ' Draw', ' alternating', 'agan', 'onom', ' liquid', ' western', 'Lay', 'ocate', ' blues', 'ajor', ' signals']
+L8 SP156 cos+ [' amount', '050', '230', ' bec', ' overheard', ' whispered', ' wired', ' cryst', '320', 'Will', '350', '200'] 
+        cos- [' include', ' includes', 'INA', 'usra', 'ahi', ' emphasizes', 'ocy', ' highlighting', ' genesis', ' throughout', ' features', 'odi']
+L9 SP754 cos+ [' bat', 'ude', ' outdoors', ' Am', 'ban', ' fl', ' home', 'uit', ' Pavilion', ' Send', 'ories', 'ory'] 
+        cos- [' Citiz', ' antioxid', ' citiz', ' Grassley', ' Rao', ' detrim', ' conclud', ' reluct', ' Gerr', ' encount', ' Mueller', ' defic']
+L9 SP6 cos+ [' and', ' lots', ' two', ' AND', ' multiple', 'and', ' three', ' a', 'esome', ' Lots', ' an', ' superiority'] 
+        cos- [' in', ' on', 'in', ' In', 'In', ' for', 'IN', ' IN', ' within', ' therein', ' inside', ' during']
+L9 SP177 cos+ ['donald', ' liked', ' chuck', ' dreaming', ' lou', 'nel', ' hating', 'walking', 'bee', ' weekends', ' spending', ' stars'] 
+        cos- [' apparent', ' Pet', 'oval', 'ios', ' alternative', 'OSE', 'itutes', 'ial', ' personal', ' exact', 'personal', 'ogue']
+L9 SP20 cos+ [' they', ' six', ' you', ' it', ' two', ' three', ' four', ' we', ' five', ' things', ' one', 'he'] 
+        cos- ['awan', 'ataka', ' Better', ' excellent', ' incorrectly', ' comforting', ' affirm', 'ucing', ' correctly', 'ucket', 'ummy', 'Description']
+L11 SP3 cos+ [' the', ' a', ' in', ' and', ' to', ' of', ' The', ' on', ' an', ' is', ' for', ' that'] 
+        cos- ['Buyable', 'userc', ' Yanuk', ' externalToEVA', ' Azerb', 'embedreportprint', ' externalTo', 'quickShip', 'InstoreAndOnline', 'rawdownload', 'ActionCode', ' RandomRedditor']
+L11 SP101 cos+ [' Japanese', ' Office', ' Binding', ' office', ' Mexican', ' Chinese', ' Polish', ' Spanish', ' British', ' Small', ' From', 'yu'] 
+        cos- ['nets', ' die', 'put', 'more', 'system', 'ar', 'ANT', 'ant', 'ited', 'ITY', 'ice', 'I']
+L11 SP64 cos+ ['al', 'abil', 'ad', 'r', 'ads', ' fight', 'ri', ' pledge', 'abilities', 'ability', ' gun', 'abs'] 
+        cos- [' State', ' campus', ' Ground', 'ighth', 'Point', 'Ground', 'brook', ' Springs', ' City', ' Centre', 'point', ' Capitol']
+L11 SP86 cos+ [' Wrong', 'em', 'en', 'sh', ' Right', 'ell', ' Bottom', 'er', ' Col', 'ina', 'look', ' sees'] 
+        cos- [' percentage', ' advice', '551', ' reasoning', ' advise', 'performing', '951', '269', ' issue', ' pristine', ' planning', ' contribution']
+saved X3_norms

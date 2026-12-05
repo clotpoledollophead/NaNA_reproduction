@@ -68,7 +68,7 @@ def capture(nn, text, layer):
     got = {}
     mlp = nn.mlp(layer)
     h1 = mlp.register_forward_hook(lambda m, i, o: got.update(x=i[0][0, -1].float(), y=o[0, -1].float()))
-    h2 = mlp.down_proj.register_forward_hook(lambda m, i, o: got.update(z=i[0][0, -1].float()))
+    h2 = nn.down(layer).register_forward_hook(lambda m, i, o: got.update(z=i[0][0, -1].float()))
     try:
         logits = nn.model(**nn.encode(text)).logits[0, -1].float()
     finally:
@@ -92,7 +92,7 @@ def run_injected(nn, text, layer, y_new):
 
 def bases(nn, got, layer, tc, sae, sae_scale):
     U, S, Vh = nn.svd(layer)
-    W = nn.mlp(layer).down_proj.weight.float()                  # [d, n]
+    W = nn.W_down(layer)                                         # [d, n]
     out = {'MLP neurons': Basis(got['z'], W.T),
            'DEU (NaNA)': Basis(S * (Vh @ got['z']), U.T)}
     out['Transcoder'] = Basis(torch.relu(tc['W_enc'] @ got['x'] + tc['b_enc']), tc['W_dec'], tc['b_dec'])

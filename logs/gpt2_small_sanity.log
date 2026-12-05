@@ -1,0 +1,10 @@
+load 0.9s, layers=12, d=768
+target ids [3772] decoded ' happy'
+clean top-10: [(' much', -94.44898223876953), (' similar', -95.24665832519531), (' different', -95.29947662353516), (' happy', -95.4029541015625), (' cute', -95.5673828125), (' good', -95.72750854492188), (' young', -95.80139923095703), (',', -95.89326477050781), (' familiar', -95.90467834472656), (' nice', -96.09244537353516)]
+clean target {'rank': 4, 'prob': 0.03676324337720871, 'logit': -95.4029541015625, 'top1': False}
+L4: r=768 |W-USV|/|W|=2.17e-04 sum c=0.1923 direct=0.1921 positive c=396
+L8: r=768 |W-USV|/|W|=2.12e-04 sum c=1.8328 direct=1.8325 positive c=382
+L11: r=768 |W-USV|/|W|=2.05e-04 sum c=-37.9100 direct=-37.9098 positive c=393
+gene all: max |dlogit|=4.9281 target {'rank': 3, 'prob': 0.038655124604701996, 'logit': -99.05778503417969, 'top1': False}
+abla none: max |dlogit|=4.9297 target {'rank': 3, 'prob': 0.03865262120962143, 'logit': -99.06067657470703, 'top1': False}
+total 1.8s, peak 0.68 GB

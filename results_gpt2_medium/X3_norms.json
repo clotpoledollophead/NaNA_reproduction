@@ -1,0 +1,732 @@
+{
+ "embedding_norm": {
+  "mean": 3.6842033863067627,
+  "p50": 3.6676814556121826,
+  "p99": 4.662654399871826,
+  "max": 5.700867652893066
+ },
+ "most_repeated_tokens": [
+  {
+   "token": " the",
+   "times": 7,
+   "norm": 2.1698076725006104,
+   "norm_percentile": 0.00021887497860006988
+  },
+  {
+   "token": " to",
+   "times": 5,
+   "norm": 2.0428695678710938,
+   "norm_percentile": 3.979544999310747e-05
+  },
+  {
+   "token": "actionDate",
+   "times": 4,
+   "norm": 4.860133171081543,
+   "norm_percentile": 0.9973734617233276
+  },
+  {
+   "token": " The",
+   "times": 4,
+   "norm": 2.2946906089782715,
+   "norm_percentile": 0.0005969317280687392
+  },
+  {
+   "token": " of",
+   "times": 4,
+   "norm": 2.1251001358032227,
+   "norm_percentile": 0.0001790795213310048
+  },
+  {
+   "token": " in",
+   "times": 4,
+   "norm": 2.0122594833374023,
+   "norm_percentile": 0.0
+  },
+  {
+   "token": "iHUD",
+   "times": 3,
+   "norm": 4.709484577178955,
+   "norm_percentile": 0.9928367733955383
+  },
+  {
+   "token": "inventoryQuantity",
+   "times": 3,
+   "norm": 4.797492027282715,
+   "norm_percentile": 0.9959607124328613
+  },
+  {
+   "token": " despite",
+   "times": 3,
+   "norm": 2.8403708934783936,
+   "norm_percentile": 0.015440634451806545
+  },
+  {
+   "token": "that",
+   "times": 3,
+   "norm": 2.8590283393859863,
+   "norm_percentile": 0.016952861100435257
+  },
+  {
+   "token": " on",
+   "times": 3,
+   "norm": 2.097033977508545,
+   "norm_percentile": 0.0001193863499793224
+  },
+  {
+   "token": "the",
+   "times": 3,
+   "norm": 2.714219808578491,
+   "norm_percentile": 0.008496328257024288
+  },
+  {
+   "token": "thel",
+   "times": 3,
+   "norm": 3.904679536819458,
+   "norm_percentile": 0.7146466970443726
+  },
+  {
+   "token": " a",
+   "times": 3,
+   "norm": 2.124549150466919,
+   "norm_percentile": 0.00015918179997242987
+  },
+  {
+   "token": " and",
+   "times": 3,
+   "norm": 2.059338092803955,
+   "norm_percentile": 5.96931749896612e-05
+  }
+ ],
+ "cosine_interpretation": {
+  "7": [
+   {
+    "subspace": 108,
+    "positive": [
+     " bro",
+     " snail",
+     " Keen",
+     "rock",
+     " boss",
+     " Sponsor",
+     " fer",
+     "olla",
+     " Lear",
+     "aining",
+     "odder",
+     " erect"
+    ],
+    "negative": [
+     " incidental",
+     " innocent",
+     " Kathryn",
+     " set",
+     " def",
+     " Mul",
+     " unworthy",
+     " promise",
+     " Julia",
+     " conspiring",
+     " dataset",
+     "ils"
+    ]
+   },
+   {
+    "subspace": 136,
+    "positive": [
+     "inges",
+     " prints",
+     " Commission",
+     "zzle",
+     " effect",
+     " pauses",
+     "amo",
+     " signs",
+     " Ball",
+     "berg",
+     "ondo",
+     " prof"
+    ],
+    "negative": [
+     "Crew",
+     "LOG",
+     " chained",
+     " troublesome",
+     " placed",
+     " unreliable",
+     " trustworthy",
+     " Bigfoot",
+     "leading",
+     " trapped",
+     " Stru",
+     " Phi"
+    ]
+   },
+   {
+    "subspace": 61,
+    "positive": [
+     " Park",
+     " sells",
+     " selling",
+     " IN",
+     "Magic",
+     "activity",
+     " activating",
+     "Connect",
+     " activate",
+     "ocytes",
+     "Entry",
+     " connects"
+    ],
+    "negative": [
+     " version",
+     " footing",
+     " versions",
+     " teeth",
+     " wary",
+     " nails",
+     " wont",
+     " standardized",
+     " minds",
+     " botched",
+     " fared",
+     "rafted"
+    ]
+   },
+   {
+    "subspace": 46,
+    "positive": [
+     " demonstr",
+     " coherent",
+     "ivism",
+     " cockpit",
+     " yesterday",
+     " grasp",
+     " announ",
+     " unequivocally",
+     " remotely",
+     " positives",
+     " Hammond",
+     " broadcaster"
+    ],
+    "negative": [
+     " Additional",
+     " additional",
+     " supplement",
+     "Additional",
+     "ples",
+     "next",
+     " Supplement",
+     " aspiring",
+     "wid",
+     " investigates",
+     "special",
+     " next"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "subspace": 10,
+    "positive": [
+     " specializing",
+     " Quantity",
+     " pseud",
+     " ideal",
+     " maximizing",
+     " like",
+     " simplicity",
+     " meaning",
+     " simpl",
+     " thirst",
+     " distinction",
+     " distinctions"
+    ],
+    "negative": [
+     " Jake",
+     " Josh",
+     " Al",
+     " Anna",
+     " Z",
+     " Nick",
+     " Sky",
+     " Steve",
+     " Dave",
+     " Brendan",
+     " Jon",
+     " Danny"
+    ]
+   },
+   {
+    "subspace": 22,
+    "positive": [
+     " autumn",
+     " tragedies",
+     " Conclusion",
+     " disasters",
+     " tragedy",
+     "ymph",
+     " exploration",
+     " finale",
+     " foray",
+     " marches",
+     " beginnings",
+     " shootings"
+    ],
+    "negative": [
+     " knowledgeable",
+     " trusted",
+     " specified",
+     " endorsed",
+     " valued",
+     " proficient",
+     " consistent",
+     " fluent",
+     " valid",
+     " registered",
+     " trustworthy",
+     " able"
+    ]
+   },
+   {
+    "subspace": 63,
+    "positive": [
+     " style",
+     "mas",
+     "pod",
+     "physical",
+     " styl",
+     " manner",
+     "arr",
+     " tradition",
+     " persuasion",
+     " unfocusedRange",
+     " separation",
+     "USD"
+    ],
+    "negative": [
+     " Hungry",
+     " Worst",
+     " superflu",
+     " ripe",
+     " accessed",
+     " Death",
+     " Rookie",
+     " archived",
+     " Vertical",
+     " Expert",
+     " Greatest",
+     " expert"
+    ]
+   },
+   {
+    "subspace": 14,
+    "positive": [
+     " 0",
+     " nil",
+     " similarities",
+     " negatives",
+     " similarity",
+     "0",
+     " None",
+     " problematic",
+     " resemblance",
+     " obvious",
+     " Names",
+     " false"
+    ],
+    "negative": [
+     " college",
+     " university",
+     " overseas",
+     " travels",
+     " postseason",
+     " television",
+     " outdoor",
+     " collegiate",
+     " outside",
+     " postwar",
+     " finance",
+     " outdoors"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "subspace": 14,
+    "positive": [
+     " imagination",
+     " pleasant",
+     " pleasure",
+     " emotion",
+     " beauty",
+     " loving",
+     " intellect",
+     " gentle",
+     " conscious",
+     " curiosity",
+     " comfort",
+     " joy"
+    ],
+    "negative": [
+     "update",
+     "published",
+     "Update",
+     " update",
+     " restart",
+     " shutdown",
+     " UPDATE",
+     " termination",
+     " expired",
+     "UPDATE",
+     " Update",
+     " updates"
+    ]
+   },
+   {
+    "subspace": 54,
+    "positive": [
+     " planned",
+     " previously",
+     " Southern",
+     " southern",
+     "uled",
+     " originally",
+     " northern",
+     "clude",
+     " North",
+     " populous",
+     " populated",
+     " Northern"
+    ],
+    "negative": [
+     " stats",
+     " bloggers",
+     " rates",
+     " types",
+     " forms",
+     " providers",
+     " labels",
+     " winners",
+     " makers",
+     " contributors",
+     " advocates",
+     " leaders"
+    ]
+   },
+   {
+    "subspace": 307,
+    "positive": [
+     " marrying",
+     " Crime",
+     " awaken",
+     "ldom",
+     " awake",
+     " Homes",
+     " addition",
+     " Wedding",
+     " breakdown",
+     " cond",
+     " fuller",
+     "actor"
+    ],
+    "negative": [
+     " reached",
+     "ieft",
+     " ANC",
+     "efe",
+     "adin",
+     " Lad",
+     "managed",
+     "eca",
+     "Kay",
+     " Fiat",
+     " considered",
+     "ali"
+    ]
+   },
+   {
+    "subspace": 9,
+    "positive": [
+     " categories",
+     " similarities",
+     " variations",
+     " correlation",
+     " percentages",
+     " differences",
+     " quotations",
+     " varieties",
+     " similarity",
+     " definitions",
+     " antit",
+     " numbering"
+    ],
+    "negative": [
+     " engaged",
+     " hurried",
+     " confronted",
+     " pursue",
+     " recently",
+     " trying",
+     " pursued",
+     " doing",
+     " pursuing",
+     " attempted",
+     " entering",
+     " coming"
+    ]
+   }
+  ],
+  "19": [
+   {
+    "subspace": 19,
+    "positive": [
+     " one",
+     " with",
+     " each",
+     " With",
+     "with",
+     " One",
+     " for",
+     " WITH",
+     "one",
+     "With",
+     " ONE",
+     "One"
+    ],
+    "negative": [
+     " that",
+     "that",
+     " THAT",
+     " That",
+     "That",
+     "this",
+     "Online",
+     "itto",
+     " public",
+     "public",
+     "Public",
+     "orph"
+    ]
+   },
+   {
+    "subspace": 57,
+    "positive": [
+     " uses",
+     " had",
+     " do",
+     " Just",
+     " Nations",
+     " did",
+     " use",
+     " indul",
+     "7",
+     " give",
+     "11",
+     " contracts"
+    ],
+    "negative": [
+     "Face",
+     " face",
+     " mean",
+     " each",
+     " FACE",
+     " line",
+     " Face",
+     " Tracker",
+     "scription",
+     "FACE",
+     " front",
+     " range"
+    ]
+   },
+   {
+    "subspace": 342,
+    "positive": [
+     " titled",
+     "uld",
+     " Thieves",
+     "oubted",
+     "BLIC",
+     " Vessel",
+     " mother",
+     "YS",
+     "uncture",
+     " clandestine",
+     " Ens",
+     " commod"
+    ],
+    "negative": [
+     " intensity",
+     " ranges",
+     " Follow",
+     "iard",
+     "though",
+     "ail",
+     " alt",
+     " focus",
+     " jumps",
+     " Alt",
+     "04",
+     " climbs"
+    ]
+   },
+   {
+    "subspace": 3,
+    "positive": [
+     "A",
+     " 1940",
+     "ICH",
+     "An",
+     "avin",
+     " 400",
+     " 40",
+     " a",
+     "inda",
+     " 1950",
+     "AND",
+     " 12"
+    ],
+    "negative": [
+     " the",
+     "the",
+     " THE",
+     "The",
+     " tha",
+     " The",
+     "THE",
+     "thel",
+     "ethe",
+     " our",
+     " of",
+     " your"
+    ]
+   }
+  ],
+  "23": [
+   {
+    "subspace": 11,
+    "positive": [
+     " She",
+     " Her",
+     " My",
+     " We",
+     " I",
+     " German",
+     " Korean",
+     " Chinese",
+     " M",
+     " CO",
+     " Danish",
+     " Irish"
+    ],
+    "negative": [
+     " the",
+     "the",
+     "The",
+     " THE",
+     " The",
+     " tha",
+     "THE",
+     "thel",
+     "ethe",
+     "atos",
+     "fter",
+     " this"
+    ]
+   },
+   {
+    "subspace": 4,
+    "positive": [
+     " strutConnector",
+     "irlf",
+     " RandomRedditorWithNo",
+     " TheNitromeFan",
+     "Vaults",
+     "eredith",
+     " Lovely",
+     "untled",
+     " Shelby",
+     " Volunte",
+     " heartfelt",
+     "Disable"
+    ],
+    "negative": [
+     " the",
+     " a",
+     " and",
+     " in",
+     " to",
+     " is",
+     " or",
+     " that",
+     " an",
+     " The",
+     " for",
+     " as"
+    ]
+   },
+   {
+    "subspace": 10,
+    "positive": [
+     " of",
+     " Of",
+     "of",
+     "Of",
+     " OF",
+     " thereof",
+     " the",
+     " and",
+     "oft",
+     "OF",
+     "ofer",
+     " in"
+    ],
+    "negative": [
+     "She",
+     "Lv",
+     "G",
+     "<|endoftext|>",
+     "umi",
+     "Ws",
+     "Lo",
+     "c",
+     "gression",
+     "I",
+     "type",
+     "AMY"
+    ]
+   },
+   {
+    "subspace": 1,
+    "positive": [
+     "rawdownload",
+     "InstoreAndOnline",
+     " TheNitrome",
+     "reportprint",
+     "quickShip",
+     " externalToEVA",
+     "oreAndOnline",
+     " RandomRedditor",
+     "embedreportprint",
+     " externalTo",
+     "StreamerBot",
+     "ActionCode"
+    ],
+    "negative": [
+     " the",
+     " and",
+     " a",
+     " in",
+     " to",
+     " of",
+     " for",
+     " on",
+     " The",
+     " is",
+     " that",
+     " an"
+    ]
+   }
+  ]
+ }
+}

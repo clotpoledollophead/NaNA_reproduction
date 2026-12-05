@@ -29,6 +29,7 @@ def save(name, obj):
 
 
 def x1_cost(nn):
+    mid = default_layers(nn.n_layers)[len(default_layers(nn.n_layers)) // 2]
     nn._svd.clear()
     torch.cuda.empty_cache()
     nn.ascii_mask()
@@ -40,11 +41,11 @@ def x1_cost(nn):
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
         t = time.time()
-        r = nn.svd(20, kind)[1].numel()
+        r = nn.svd(mid, kind)[1].numel()
         t_svd = time.time() - t
-        nn.interpret(20, kind, range(r), k=20)
+        nn.interpret(mid, kind, range(r), k=20)
         torch.cuda.synchronize()
-        res[f'full_interp_{kind}_L20'] = {'subspaces': r, 'svd_seconds': t_svd, 'total_seconds': time.time() - t,
+        res[f'full_interp_{kind}_L{mid}'] = {'subspaces': r, 'svd_seconds': t_svd, 'total_seconds': time.time() - t,
                                           'peak_extra_GB': (torch.cuda.max_memory_allocated() - base) / 2**30}
     nn._svd.clear()
     torch.cuda.empty_cache()
@@ -127,7 +128,8 @@ def x3_norms(nn):
     print(json.dumps(res, indent=1, ensure_ascii=False))
     Wn = nn.W_E / norms[:, None]
     res['cosine_interpretation'] = {}
-    for l in (16, 20, 24, 26, 31):
+    layers = default_layers(nn.n_layers)
+    for l in sorted({layers[round(i * (len(layers) - 1) / 4)] for i in range(5)}):
         U = nn.svd(l)[0]
         idx = [s for s, _ in f['D_target']['top10_freq'][str(l)][:4]]
         rows = []

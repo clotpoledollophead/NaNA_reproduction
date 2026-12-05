@@ -1,0 +1,732 @@
+{
+ "embedding_norm": {
+  "mean": 3.958536148071289,
+  "p50": 3.947258710861206,
+  "p99": 5.043737411499023,
+  "max": 6.315504550933838
+ },
+ "most_repeated_tokens": [
+  {
+   "token": "soDeliveryDate",
+   "times": 5,
+   "norm": 6.214962005615234,
+   "norm_percentile": 0.9999402761459351
+  },
+  {
+   "token": " inexperienced",
+   "times": 3,
+   "norm": 3.8022212982177734,
+   "norm_percentile": 0.360765665769577
+  },
+  {
+   "token": "iage",
+   "times": 2,
+   "norm": 5.097086429595947,
+   "norm_percentile": 0.9924388527870178
+  },
+  {
+   "token": "ucket",
+   "times": 2,
+   "norm": 4.892760753631592,
+   "norm_percentile": 0.9792068600654602
+  },
+  {
+   "token": "etheless",
+   "times": 2,
+   "norm": 5.738490581512451,
+   "norm_percentile": 0.9996219277381897
+  },
+  {
+   "token": "gow",
+   "times": 2,
+   "norm": 5.136116981506348,
+   "norm_percentile": 0.9937918782234192
+  },
+  {
+   "token": "URA",
+   "times": 2,
+   "norm": 4.580997943878174,
+   "norm_percentile": 0.9217222929000854
+  },
+  {
+   "token": " Citiz",
+   "times": 2,
+   "norm": 5.055896282196045,
+   "norm_percentile": 0.9905286431312561
+  },
+  {
+   "token": "act",
+   "times": 2,
+   "norm": 3.9392776489257812,
+   "norm_percentile": 0.49199116230010986
+  },
+  {
+   "token": "al",
+   "times": 2,
+   "norm": 3.468146800994873,
+   "norm_percentile": 0.12091847509145737
+  },
+  {
+   "token": " surpr",
+   "times": 2,
+   "norm": 4.687781810760498,
+   "norm_percentile": 0.9487832188606262
+  },
+  {
+   "token": " guiActiveUnfocused",
+   "times": 2,
+   "norm": 5.427768230438232,
+   "norm_percentile": 0.998766303062439
+  },
+  {
+   "token": "EStream",
+   "times": 2,
+   "norm": 5.1479597091674805,
+   "norm_percentile": 0.9941301345825195
+  },
+  {
+   "token": " guiName",
+   "times": 2,
+   "norm": 4.951728343963623,
+   "norm_percentile": 0.9840818047523499
+  },
+  {
+   "token": " Dragonbound",
+   "times": 2,
+   "norm": 5.016373634338379,
+   "norm_percentile": 0.9886980652809143
+  }
+ ],
+ "cosine_interpretation": {
+  "4": [
+   {
+    "subspace": 44,
+    "positive": [
+     " word",
+     " lived",
+     "word",
+     "rated",
+     " blended",
+     " life",
+     " them",
+     " samples",
+     " Bud",
+     " communicated",
+     " flavored",
+     "vec"
+    ],
+    "negative": [
+     " Optional",
+     " complication",
+     "April",
+     " Pt",
+     " beware",
+     " Sneak",
+     " postpone",
+     "aka",
+     "avis",
+     " Tunisia",
+     " Trouble",
+     " inevitable"
+    ]
+   },
+   {
+    "subspace": 510,
+    "positive": [
+     " functioning",
+     " presupp",
+     " Talking",
+     " glass",
+     " mean",
+     " suggesting",
+     " Kra",
+     " Dinosaur",
+     " reprodu",
+     " reproduced",
+     " creature",
+     " Bapt"
+    ],
+    "negative": [
+     " Hampton",
+     "IO",
+     "inese",
+     "erers",
+     "ouk",
+     "ql",
+     " hit",
+     "ats",
+     " inspector",
+     "events",
+     "omet",
+     "heny"
+    ]
+   },
+   {
+    "subspace": 596,
+    "positive": [
+     " bureaucratic",
+     " bureaucracy",
+     " bureaucrats",
+     " PowerPoint",
+     " underside",
+     " bulb",
+     " manuscript",
+     " torpedo",
+     "Ed",
+     " subord",
+     "66",
+     "universal"
+    ],
+    "negative": [
+     "gur",
+     "ezvous",
+     " Brock",
+     " containment",
+     " recovery",
+     " recover",
+     " Returning",
+     " Reyes",
+     " returning",
+     " recapt",
+     " samples",
+     " Sang"
+    ]
+   },
+   {
+    "subspace": 113,
+    "positive": [
+     " Pix",
+     "lated",
+     "arna",
+     "nn",
+     " dysfunction",
+     "livious",
+     " inn",
+     " prism",
+     " pixel",
+     "FOX",
+     " Jenn",
+     " Night"
+    ],
+    "negative": [
+     " many",
+     "ties",
+     " affecting",
+     "lees",
+     " Recent",
+     "estic",
+     " ever",
+     " infringing",
+     "entials",
+     "secret",
+     "essions",
+     " Bie"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "subspace": 3,
+    "positive": [
+     "n",
+     "act",
+     "e",
+     "al",
+     "av",
+     "ar",
+     "c",
+     "level",
+     "ac",
+     "l",
+     "op",
+     "h"
+    ],
+    "negative": [
+     " guiActiveUnfocused",
+     "EStream",
+     " guiName",
+     " Dragonbound",
+     "Allows",
+     " Ibid",
+     " guiIcon",
+     " Archdemon",
+     " likened",
+     " dstg",
+     " spearheaded",
+     " arrives"
+    ]
+   },
+   {
+    "subspace": 700,
+    "positive": [
+     " ed",
+     "odynamic",
+     " concent",
+     " coloring",
+     " precious",
+     " drawings",
+     " Dance",
+     " hoard",
+     " Sph",
+     "odynam",
+     "lets",
+     " singing"
+    ],
+    "negative": [
+     " Manny",
+     " Harper",
+     " Trudeau",
+     " Qualcomm",
+     " Manziel",
+     " Picard",
+     "screen",
+     " Nigel",
+     " Pakistan",
+     " reset",
+     " Starfleet",
+     " Hernandez"
+    ]
+   },
+   {
+    "subspace": 16,
+    "positive": [
+     " units",
+     " buildings",
+     " bodies",
+     " countries",
+     " five",
+     " spans",
+     " households",
+     " populations",
+     " people",
+     " houses",
+     " Approximately",
+     " Each"
+    ],
+    "negative": [
+     " impressed",
+     "Bring",
+     " underrated",
+     " enlight",
+     " justifying",
+     " Hanson",
+     " Imp",
+     " speculate",
+     " amaz",
+     " hint",
+     " vind",
+     " Import"
+    ]
+   },
+   {
+    "subspace": 69,
+    "positive": [
+     " NAME",
+     " name",
+     " option",
+     "Generic",
+     " ONE",
+     " one",
+     " sensible",
+     " accepted",
+     "ummy",
+     " introductory",
+     " ambitious",
+     " acceptable"
+    ],
+    "negative": [
+     " folding",
+     "wr",
+     "offic",
+     "lund",
+     " fines",
+     "acers",
+     "kn",
+     "writing",
+     "riv",
+     " slic",
+     "hands",
+     " motors"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "subspace": 15,
+    "positive": [
+     " of",
+     " advantage",
+     " idiot",
+     " advocate",
+     " researcher",
+     " inexperienced",
+     " owner",
+     " talented",
+     " disadvantage",
+     " Specialist",
+     " manager",
+     " administrator"
+    ],
+    "negative": [
+     " five",
+     " several",
+     " six",
+     " four",
+     " three",
+     " eight",
+     " seven",
+     " nine",
+     " two",
+     " hundreds",
+     " everything",
+     " trillions"
+    ]
+   },
+   {
+    "subspace": 14,
+    "positive": [
+     " great",
+     " good",
+     " better",
+     " excellent",
+     " important",
+     " respected",
+     " decent",
+     " worthwhile",
+     " fantastic",
+     " invaluable",
+     " community",
+     " humankind"
+    ],
+    "negative": [
+     " 02",
+     " chopping",
+     " 980",
+     " 09",
+     " removing",
+     " decap",
+     " 03",
+     "Delete",
+     " 9",
+     " fals",
+     " dumping",
+     " deletion"
+    ]
+   },
+   {
+    "subspace": 385,
+    "positive": [
+     " marvel",
+     " BM",
+     " POWER",
+     " Paper",
+     "Paper",
+     " heights",
+     " downright",
+     " morbid",
+     " tobacco",
+     "hh",
+     " JUST",
+     " Tobacco"
+    ],
+    "negative": [
+     " tast",
+     " Draw",
+     " alternating",
+     "agan",
+     "onom",
+     " liquid",
+     " western",
+     "Lay",
+     "ocate",
+     " blues",
+     "ajor",
+     " signals"
+    ]
+   },
+   {
+    "subspace": 156,
+    "positive": [
+     " amount",
+     "050",
+     "230",
+     " bec",
+     " overheard",
+     " whispered",
+     " wired",
+     " cryst",
+     "320",
+     "Will",
+     "350",
+     "200"
+    ],
+    "negative": [
+     " include",
+     " includes",
+     "INA",
+     "usra",
+     "ahi",
+     " emphasizes",
+     "ocy",
+     " highlighting",
+     " genesis",
+     " throughout",
+     " features",
+     "odi"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "subspace": 754,
+    "positive": [
+     " bat",
+     "ude",
+     " outdoors",
+     " Am",
+     "ban",
+     " fl",
+     " home",
+     "uit",
+     " Pavilion",
+     " Send",
+     "ories",
+     "ory"
+    ],
+    "negative": [
+     " Citiz",
+     " antioxid",
+     " citiz",
+     " Grassley",
+     " Rao",
+     " detrim",
+     " conclud",
+     " reluct",
+     " Gerr",
+     " encount",
+     " Mueller",
+     " defic"
+    ]
+   },
+   {
+    "subspace": 6,
+    "positive": [
+     " and",
+     " lots",
+     " two",
+     " AND",
+     " multiple",
+     "and",
+     " three",
+     " a",
+     "esome",
+     " Lots",
+     " an",
+     " superiority"
+    ],
+    "negative": [
+     " in",
+     " on",
+     "in",
+     " In",
+     "In",
+     " for",
+     "IN",
+     " IN",
+     " within",
+     " therein",
+     " inside",
+     " during"
+    ]
+   },
+   {
+    "subspace": 177,
+    "positive": [
+     "donald",
+     " liked",
+     " chuck",
+     " dreaming",
+     " lou",
+     "nel",
+     " hating",
+     "walking",
+     "bee",
+     " weekends",
+     " spending",
+     " stars"
+    ],
+    "negative": [
+     " apparent",
+     " Pet",
+     "oval",
+     "ios",
+     " alternative",
+     "OSE",
+     "itutes",
+     "ial",
+     " personal",
+     " exact",
+     "personal",
+     "ogue"
+    ]
+   },
+   {
+    "subspace": 20,
+    "positive": [
+     " they",
+     " six",
+     " you",
+     " it",
+     " two",
+     " three",
+     " four",
+     " we",
+     " five",
+     " things",
+     " one",
+     "he"
+    ],
+    "negative": [
+     "awan",
+     "ataka",
+     " Better",
+     " excellent",
+     " incorrectly",
+     " comforting",
+     " affirm",
+     "ucing",
+     " correctly",
+     "ucket",
+     "ummy",
+     "Description"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "subspace": 3,
+    "positive": [
+     " the",
+     " a",
+     " in",
+     " and",
+     " to",
+     " of",
+     " The",
+     " on",
+     " an",
+     " is",
+     " for",
+     " that"
+    ],
+    "negative": [
+     "Buyable",
+     "userc",
+     " Yanuk",
+     " externalToEVA",
+     " Azerb",
+     "embedreportprint",
+     " externalTo",
+     "quickShip",
+     "InstoreAndOnline",
+     "rawdownload",
+     "ActionCode",
+     " RandomRedditor"
+    ]
+   },
+   {
+    "subspace": 101,
+    "positive": [
+     " Japanese",
+     " Office",
+     " Binding",
+     " office",
+     " Mexican",
+     " Chinese",
+     " Polish",
+     " Spanish",
+     " British",
+     " Small",
+     " From",
+     "yu"
+    ],
+    "negative": [
+     "nets",
+     " die",
+     "put",
+     "more",
+     "system",
+     "ar",
+     "ANT",
+     "ant",
+     "ited",
+     "ITY",
+     "ice",
+     "I"
+    ]
+   },
+   {
+    "subspace": 64,
+    "positive": [
+     "al",
+     "abil",
+     "ad",
+     "r",
+     "ads",
+     " fight",
+     "ri",
+     " pledge",
+     "abilities",
+     "ability",
+     " gun",
+     "abs"
+    ],
+    "negative": [
+     " State",
+     " campus",
+     " Ground",
+     "ighth",
+     "Point",
+     "Ground",
+     "brook",
+     " Springs",
+     " City",
+     " Centre",
+     "point",
+     " Capitol"
+    ]
+   },
+   {
+    "subspace": 86,
+    "positive": [
+     " Wrong",
+     "em",
+     "en",
+     "sh",
+     " Right",
+     "ell",
+     " Bottom",
+     "er",
+     " Col",
+     "ina",
+     "look",
+     " sees"
+    ],
+    "negative": [
+     " percentage",
+     " advice",
+     "551",
+     " reasoning",
+     " advise",
+     "performing",
+     "951",
+     "269",
+     " issue",
+     " pristine",
+     " planning",
+     " contribution"
+    ]
+   }
+  ]
+ }
+}

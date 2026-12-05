@@ -75,8 +75,10 @@ def intervene(nn, text, tid, layers, order, k, mode, rand_seed=None):
 # ------------------------------------------------------------------ E1
 def e1_interp(nn, args):
     res = {}
-    for l in args.interp_layers:
-        res[l] = {kind: nn.interpret(l, kind, range(args.n_sub), k=20) for kind in ('down', 'up', 'gate')}
+    layers = default_layers(nn.n_layers)
+    picks = args.interp_layers or sorted({layers[round(i * (len(layers) - 1) / 4)] for i in range(5)})
+    for l in picks:
+        res[l] = {kind: nn.interpret(l, kind, range(args.n_sub), k=20) for kind in nn.kinds}
     save('E1_interp', res)
 
 
@@ -202,7 +204,8 @@ def e7_cost(nn, args):
     torch.cuda.synchronize()
     base = torch.cuda.memory_allocated()
     res = {}
-    for kind, layer in (('down', 20), ('up', 20)):
+    mid = default_layers(nn.n_layers)[len(default_layers(nn.n_layers)) // 2]
+    for kind, layer in (('down', mid), ('up', mid)):
         nn._svd.clear()
         torch.cuda.reset_peak_memory_stats()
         t = time.time()
@@ -232,7 +235,7 @@ def e7_cost(nn, args):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('exps', nargs='+', choices=['interp', 'case', 'scale', 'gene', 'freq', 'anchors', 'cost'])
-    ap.add_argument('--interp_layers', type=int, nargs='+', default=[10, 18, 24, 30, 35])
+    ap.add_argument('--interp_layers', type=int, nargs='+', default=None, help='default: 5 layers spread over the intervened range')
     ap.add_argument('--n_sub', type=int, default=12)
     ap.add_argument('--scale_layer', type=int)
     ap.add_argument('--scale_sub', type=int)

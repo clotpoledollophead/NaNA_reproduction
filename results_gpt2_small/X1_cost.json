@@ -1,0 +1,21 @@
+{
+ "resident_GB(model bf16 + fp32 embedding copy)": 0.4760909080505371,
+ "full_interp_down_L8": {
+  "subspaces": 768,
+  "svd_seconds": 0.10199332237243652,
+  "total_seconds": 1.3158652782440186,
+  "peak_extra_GB": 0.03149747848510742
+ },
+ "full_interp_up_L8": {
+  "subspaces": 768,
+  "svd_seconds": 0.06063723564147949,
+  "total_seconds": 1.1715948581695557,
+  "peak_extra_GB": 0.04822111129760742
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 8,
+  "extraction_seconds_incl_svd": 0.5130198001861572,
+  "total_seconds": 0.7483389377593994,
+  "peak_extra_GB": 0.12190628051757812
+ }
+}

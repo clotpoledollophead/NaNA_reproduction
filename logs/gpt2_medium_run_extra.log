@@ -1,0 +1,184 @@
+===== x1_cost =====
+{
+ "resident_GB(model bf16 + fp32 embedding copy)": 1.3453154563903809,
+ "full_interp_down_L15": {
+  "subspaces": 1024,
+  "svd_seconds": 0.3102846145629883,
+  "total_seconds": 8.328281879425049,
+  "peak_extra_GB": 0.05469179153442383
+ },
+ "full_interp_up_L15": {
+  "subspaces": 1024,
+  "svd_seconds": 0.22664427757263184,
+  "total_seconds": 8.03416109085083,
+  "peak_extra_GB": 0.07825136184692383
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 17,
+  "extraction_seconds_incl_svd": 3.7885053157806396,
+  "total_seconds": 6.381165266036987,
+  "peak_extra_GB": 0.37709617614746094
+ }
+}
+saved X1_cost
+===== x2_posdir =====
+L16 SP7 sign+1 z=2.96 [' excellent', 'cellent', ' superb', ' brilliant', ' tremend', 'Excellent', ' terrific', ' fantastic', ' impressive', ' pleasant', ' genuinely', ' phenomenal']
+L13 SP24 sign+1 z=2.09 [' inspiring', ' beautiful', ' opportunity', ' rejuven', ' priceless', ' benefiting', ' genius', ' Awesome', ' insightful', ' stimulating', ' potent', ' goodness']
+L15 SP14 sign+1 z=2.05 [' imagination', ' pleasure', ' comfort', ' grit', ' curiosity', ' emotion', ' conscious', ' intellect', ' liking', ' loving', ' conscience', ' pleasant']
+L15 SP36 sign+1 z=1.96 [' lavish', ' lackluster', ' fancy', ' extravagant', ' lousy', ' unprepared', ' ambitious', ' secretive', ' enthusiastic', ' cozy', ' eager', ' comfortable']
+L14 SP27 sign-1 z=1.95 [' smile', ' salute', ' teenager', ' neigh', ' ribs', 'vous', ' suburb', ' welcoming', ' feeling', ' rejoice', ' rib', ' amen']
+L19 SP50 sign+1 z=1.79 [' GOOD', 'erate', ' Lovely', 'URES', 'Excellent', ' Excellent', 'UGE', 'rous', 'URE', 'HOU', '360', ' good']
+L14 SP22 sign-1 z=1.77 ['optim', 'luster', 'quiet', 'Shock', 'noxious', 'shock', 'oreal', ' vig', 'erity', 'rush', 'ners', 'NO']
+L17 SP49 sign+1 z=1.76 [' week', 'Required', ' month', 'appa', 'required', ' objectives', 'des', 'aro', ' requirements', ' goals', ' pleased', 'iw']
+-16 [' file', ' officers', '-', ',', ' owner', ' files', ' residents', ' owners'] | model [' much', ' happy', ',', ' cute', ' tired', ' young', ' sad', ' sick']
+-8 ['-', ',', 'n', ' or', 'o', ' file', ' the', ' resident'] | model [' much', ' happy', ' cute', ' healthy', ' tired', ' sad', ',', ' distressed']
+-4 ['-', ',', ' "', ' the', ' or', 'n', 'o', " '"] | model [' much', ' happy', ' cute', ' healthy', ' tired', ' sad', ',', ' well']
+-2 ['-', ',', ' "', ' the', " '", ' or', 'n', ' and'] | model [' happy', ' much', ' cute', ' healthy', ' tired', ' sad', ',', ' well']
+0 [' "', '-', ',', " '", ' the', ' or', ' new', ' happy'] | model [' happy', ' much', ' cute', ' healthy', ' tired', ' sad', ' well', ',']
+2 [' "', '-', ',', ' happy', " '", ' the', ' high', ' fast'] | model [' happy', ' much', ' healthy', ' cute', ' well', ' comfortable', ' tired', ' sad']
+4 [' happy', ' "', ' strong', ' good', ' high', " '", ' much', ' fast'] | model [' happy', ' much', ' healthy', ' cute', ' comfortable', ' well', ',', ' calm']
+8 [' happy', ' strong', ' good', ' healthy', ' aggressive', ' eager', ' much', ' impressive'] | model [' happy', ' much', ' healthy', ' cute', ' comfortable', ' well', ' good', ' calm']
+16 [' strong', ' good', ' impressive', ' happy', ' robust', ' excellent', ' healthy', ' keen'] | model [' happy', ' much', ' cute', ' healthy', ' good', ' well', ' comfortable', ',']
+saved X2_posdir
+===== x3_norms =====
+{
+ "embedding_norm": {
+  "mean": 3.6842033863067627,
+  "p50": 3.6676814556121826,
+  "p99": 4.662654399871826,
+  "max": 5.700867652893066
+ },
+ "most_repeated_tokens": [
+  {
+   "token": " the",
+   "times": 7,
+   "norm": 2.1698076725006104,
+   "norm_percentile": 0.00021887497860006988
+  },
+  {
+   "token": " to",
+   "times": 5,
+   "norm": 2.0428695678710938,
+   "norm_percentile": 3.979544999310747e-05
+  },
+  {
+   "token": "actionDate",
+   "times": 4,
+   "norm": 4.860133171081543,
+   "norm_percentile": 0.9973734617233276
+  },
+  {
+   "token": " The",
+   "times": 4,
+   "norm": 2.2946906089782715,
+   "norm_percentile": 0.0005969317280687392
+  },
+  {
+   "token": " of",
+   "times": 4,
+   "norm": 2.1251001358032227,
+   "norm_percentile": 0.0001790795213310048
+  },
+  {
+   "token": " in",
+   "times": 4,
+   "norm": 2.0122594833374023,
+   "norm_percentile": 0.0
+  },
+  {
+   "token": "iHUD",
+   "times": 3,
+   "norm": 4.709484577178955,
+   "norm_percentile": 0.9928367733955383
+  },
+  {
+   "token": "inventoryQuantity",
+   "times": 3,
+   "norm": 4.797492027282715,
+   "norm_percentile": 0.9959607124328613
+  },
+  {
+   "token": " despite",
+   "times": 3,
+   "norm": 2.8403708934783936,
+   "norm_percentile": 0.015440634451806545
+  },
+  {
+   "token": "that",
+   "times": 3,
+   "norm": 2.8590283393859863,
+   "norm_percentile": 0.016952861100435257
+  },
+  {
+   "token": " on",
+   "times": 3,
+   "norm": 2.097033977508545,
+   "norm_percentile": 0.0001193863499793224
+  },
+  {
+   "token": "the",
+   "times": 3,
+   "norm": 2.714219808578491,
+   "norm_percentile": 0.008496328257024288
+  },
+  {
+   "token": "thel",
+   "times": 3,
+   "norm": 3.904679536819458,
+   "norm_percentile": 0.7146466970443726
+  },
+  {
+   "token": " a",
+   "times": 3,
+   "norm": 2.124549150466919,
+   "norm_percentile": 0.00015918179997242987
+  },
+  {
+   "token": " and",
+   "times": 3,
+   "norm": 2.059338092803955,
+   "norm_percentile": 5.96931749896612e-05
+  }
+ ]
+}
+L7 SP108 cos+ [' bro', ' snail', ' Keen', 'rock', ' boss', ' Sponsor', ' fer', 'olla', ' Lear', 'aining', 'odder', ' erect'] 
+        cos- [' incidental', ' innocent', ' Kathryn', ' set', ' def', ' Mul', ' unworthy', ' promise', ' Julia', ' conspiring', ' dataset', 'ils']
+L7 SP136 cos+ ['inges', ' prints', ' Commission', 'zzle', ' effect', ' pauses', 'amo', ' signs', ' Ball', 'berg', 'ondo', ' prof'] 
+        cos- ['Crew', 'LOG', ' chained', ' troublesome', ' placed', ' unreliable', ' trustworthy', ' Bigfoot', 'leading', ' trapped', ' Stru', ' Phi']
+L7 SP61 cos+ [' Park', ' sells', ' selling', ' IN', 'Magic', 'activity', ' activating', 'Connect', ' activate', 'ocytes', 'Entry', ' connects'] 
+        cos- [' version', ' footing', ' versions', ' teeth', ' wary', ' nails', ' wont', ' standardized', ' minds', ' botched', ' fared', 'rafted']
+L7 SP46 cos+ [' demonstr', ' coherent', 'ivism', ' cockpit', ' yesterday', ' grasp', ' announ', ' unequivocally', ' remotely', ' positives', ' Hammond', ' broadcaster'] 
+        cos- [' Additional', ' additional', ' supplement', 'Additional', 'ples', 'next', ' Supplement', ' aspiring', 'wid', ' investigates', 'special', ' next']
+L11 SP10 cos+ [' specializing', ' Quantity', ' pseud', ' ideal', ' maximizing', ' like', ' simplicity', ' meaning', ' simpl', ' thirst', ' distinction', ' distinctions'] 
+        cos- [' Jake', ' Josh', ' Al', ' Anna', ' Z', ' Nick', ' Sky', ' Steve', ' Dave', ' Brendan', ' Jon', ' Danny']
+L11 SP22 cos+ [' autumn', ' tragedies', ' Conclusion', ' disasters', ' tragedy', 'ymph', ' exploration', ' finale', ' foray', ' marches', ' beginnings', ' shootings'] 
+        cos- [' knowledgeable', ' trusted', ' specified', ' endorsed', ' valued', ' proficient', ' consistent', ' fluent', ' valid', ' registered', ' trustworthy', ' able']
+L11 SP63 cos+ [' style', 'mas', 'pod', 'physical', ' styl', ' manner', 'arr', ' tradition', ' persuasion', ' unfocusedRange', ' separation', 'USD'] 
+        cos- [' Hungry', ' Worst', ' superflu', ' ripe', ' accessed', ' Death', ' Rookie', ' archived', ' Vertical', ' Expert', ' Greatest', ' expert']
+L11 SP14 cos+ [' 0', ' nil', ' similarities', ' negatives', ' similarity', '0', ' None', ' problematic', ' resemblance', ' obvious', ' Names', ' false'] 
+        cos- [' college', ' university', ' overseas', ' travels', ' postseason', ' television', ' outdoor', ' collegiate', ' outside', ' postwar', ' finance', ' outdoors']
+L15 SP14 cos+ [' imagination', ' pleasant', ' pleasure', ' emotion', ' beauty', ' loving', ' intellect', ' gentle', ' conscious', ' curiosity', ' comfort', ' joy'] 
+        cos- ['update', 'published', 'Update', ' update', ' restart', ' shutdown', ' UPDATE', ' termination', ' expired', 'UPDATE', ' Update', ' updates']
+L15 SP54 cos+ [' planned', ' previously', ' Southern', ' southern', 'uled', ' originally', ' northern', 'clude', ' North', ' populous', ' populated', ' Northern'] 
+        cos- [' stats', ' bloggers', ' rates', ' types', ' forms', ' providers', ' labels', ' winners', ' makers', ' contributors', ' advocates', ' leaders']
+L15 SP307 cos+ [' marrying', ' Crime', ' awaken', 'ldom', ' awake', ' Homes', ' addition', ' Wedding', ' breakdown', ' cond', ' fuller', 'actor'] 
+        cos- [' reached', 'ieft', ' ANC', 'efe', 'adin', ' Lad', 'managed', 'eca', 'Kay', ' Fiat', ' considered', 'ali']
+L15 SP9 cos+ [' categories', ' similarities', ' variations', ' correlation', ' percentages', ' differences', ' quotations', ' varieties', ' similarity', ' definitions', ' antit', ' numbering'] 
+        cos- [' engaged', ' hurried', ' confronted', ' pursue', ' recently', ' trying', ' pursued', ' doing', ' pursuing', ' attempted', ' entering', ' coming']
+L19 SP19 cos+ [' one', ' with', ' each', ' With', 'with', ' One', ' for', ' WITH', 'one', 'With', ' ONE', 'One'] 
+        cos- [' that', 'that', ' THAT', ' That', 'That', 'this', 'Online', 'itto', ' public', 'public', 'Public', 'orph']
+L19 SP57 cos+ [' uses', ' had', ' do', ' Just', ' Nations', ' did', ' use', ' indul', '7', ' give', '11', ' contracts'] 
+        cos- ['Face', ' face', ' mean', ' each', ' FACE', ' line', ' Face', ' Tracker', 'scription', 'FACE', ' front', ' range']
+L19 SP342 cos+ [' titled', 'uld', ' Thieves', 'oubted', 'BLIC', ' Vessel', ' mother', 'YS', 'uncture', ' clandestine', ' Ens', ' commod'] 
+        cos- [' intensity', ' ranges', ' Follow', 'iard', 'though', 'ail', ' alt', ' focus', ' jumps', ' Alt', '04', ' climbs']
+L19 SP3 cos+ ['A', ' 1940', 'ICH', 'An', 'avin', ' 400', ' 40', ' a', 'inda', ' 1950', 'AND', ' 12'] 
+        cos- [' the', 'the', ' THE', 'The', ' tha', ' The', 'THE', 'thel', 'ethe', ' our', ' of', ' your']
+L23 SP11 cos+ [' She', ' Her', ' My', ' We', ' I', ' German', ' Korean', ' Chinese', ' M', ' CO', ' Danish', ' Irish'] 
+        cos- [' the', 'the', 'The', ' THE', ' The', ' tha', 'THE', 'thel', 'ethe', 'atos', 'fter', ' this']
+L23 SP4 cos+ [' strutConnector', 'irlf', ' RandomRedditorWithNo', ' TheNitromeFan', 'Vaults', 'eredith', ' Lovely', 'untled', ' Shelby', ' Volunte', ' heartfelt', 'Disable'] 
+        cos- [' the', ' a', ' and', ' in', ' to', ' is', ' or', ' that', ' an', ' The', ' for', ' as']
+L23 SP10 cos+ [' of', ' Of', 'of', 'Of', ' OF', ' thereof', ' the', ' and', 'oft', 'OF', 'ofer', ' in'] 
+        cos- ['She', 'Lv', 'G', '<|endoftext|>', 'umi', 'Ws', 'Lo', 'c', 'gression', 'I', 'type', 'AMY']
+L23 SP1 cos+ ['rawdownload', 'InstoreAndOnline', ' TheNitrome', 'reportprint', 'quickShip', ' externalToEVA', 'oreAndOnline', ' RandomRedditor', 'embedreportprint', ' externalTo', 'StreamerBot', 'ActionCode'] 
+        cos- [' the', ' and', ' a', ' in', ' to', ' of', ' for', ' on', ' The', ' is', ' that', ' an']
+saved X3_norms
