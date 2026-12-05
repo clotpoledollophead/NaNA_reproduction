@@ -187,7 +187,7 @@ def main():
                         'logit_full': float(logits[tid]), 'logit_zero': float(zero[tid]),
                         'zero_stats': nn.target_stats(zero, tid)})
     methods = list(samples[0]['b'])
-    tstar = lambda s: nn.W_E[s['tid']]  # noqa: E731
+    tstar = lambda s: nn.W_U[s['tid']]  # noqa: E731
 
     # fidelity of each method's full reconstruction at this layer, on the D_gene last tokens
     res['fvu_dgene_last_token'] = {}

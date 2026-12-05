@@ -72,7 +72,7 @@ def x2_posdir(nn):
     cands = []
     for l in layers:
         U = nn.svd(l)[0]                                   # [d, r]
-        S = nn.W_E @ U                                     # [V, r] effector scores
+        S = nn.W_U @ U                                     # [V, r] effector scores
         z = (S - S.mean(0)) / S.std(0)                     # per-subspace z-score over the vocabulary
         zp = z[pos_ids].mean(0)                            # mean z of the positive adjectives
         for sign in (1, -1):
@@ -97,7 +97,7 @@ def x2_posdir(nn):
                      'alphas': {}}
     for a in [-16, -8, -4, -2, 0, 2, 4, 8, 16]:
         f = nn.scale_fn(l, i, a)
-        lens = nn.W_E @ f(z[l][None])[0]
+        lens = nn.W_U @ f(z[l][None])[0]
         lg = nn.run_with(text, {l: f})
         res['scaled']['alphas'][a] = {'mlp_lens_top15': nn.top_tokens(lens, 15), 'model_top15': nn.top_tokens(lg, 15),
                                       'happy': nn.target_stats(lg, tid)}
@@ -107,7 +107,7 @@ def x2_posdir(nn):
 
 
 def x3_norms(nn):
-    norms = nn.W_E.norm(dim=1)
+    norms = nn.W_U.norm(dim=1)
     f = json.loads((OUT / 'E5_freq.json').read_text())
     res = {'embedding_norm': {'mean': float(norms.mean()), 'p50': float(norms.median()),
                               'p99': float(norms.quantile(0.99)), 'max': float(norms.max())}}
@@ -126,7 +126,7 @@ def x3_norms(nn):
             res['most_repeated_tokens'].append({'token': t, 'times': cnt, 'norm': float(norms[ids[0]]),
                                                 'norm_percentile': pct(norms[ids[0]])})
     print(json.dumps(res, indent=1, ensure_ascii=False))
-    Wn = nn.W_E / norms[:, None]
+    Wn = nn.W_U / norms[:, None]
     res['cosine_interpretation'] = {}
     layers = default_layers(nn.n_layers)
     for l in sorted({layers[round(i * (len(layers) - 1) / 4)] for i in range(5)}):

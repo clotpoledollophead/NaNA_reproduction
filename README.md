@@ -6,12 +6,12 @@ This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Mi
 
 **The port is validated on the paper's own models first (§1.4):** on GPT-2 small and GPT2-Medium it reproduces the paper's numbers, figures and subspace tables, and it matches the official code. So the differences on Qwen are properties of the model, not of the port.
 
-The **main results (§3) use Qwen3-4B-Base.** Like the paper's GPT-2 models, it is a pretrained base model, and it is also the checkpoint where the paper's claims hold best. Every experiment was also run on the post-trained **Qwen3-4B** (§4), which serves as a contrast.
+The **main results (§3) use Qwen3-4B-Base.** Like the paper's GPT-2 models, it is a pretrained base model, and it is also the checkpoint where the paper's claims hold best. Every experiment was also run on the post-trained **Qwen3-4B** (§4), which serves as a contrast. A third model, **Llama-3-8B**, is in §5, and §6 reproduces the paper's remaining figures and appendix items on GPT-2, including Fig. 7 with the paper's own SAE and transcoder.
 
 - Paper: [PMLR 306:143063–143121](https://proceedings.mlr.press/v306/xue26a.html) (not included in this repository).
 - Official code (GPT-2 only): [github.com/minxue29031/NaNA](https://github.com/minxue29031/NaNA). Its `dataset/` folder (the positive-adjective sets) is read from a clone at `../code/`.
 - This port: [nana_qwen.py](nana_qwen.py) (method), [run_experiments.py](run_experiments.py) (E1–E7), [run_extra.py](run_extra.py) (follow-ups), [train_sae.py](train_sae.py) and [compare_sae_tc.py](compare_sae_tc.py) (SAE / transcoder comparison), [make_plots.py](make_plots.py).
-- Raw results: `results_base/*.json` (Qwen3-4B-Base), `results/*.json` (Qwen3-4B), `results_gpt2_small/` and `results_gpt2_medium/` (validation). Figures: `figures_base/`, `figures/`, `figures_gpt2_small/`, `figures_gpt2_medium/`.
+- Raw results: `results_base/` (Qwen3-4B-Base), `results/` (Qwen3-4B), `results_llama3_8b/`, `results_gpt2_small/` and `results_gpt2_medium/`. Figures: `figures_base/`, `figures/`, `figures_llama3_8b/`, `figures_gpt2_small/`, `figures_gpt2_medium/`, `figures_paper/`.
 
 ## 0. The paper in plain words
 
@@ -79,11 +79,11 @@ Each row is one of the paper's claims (§0), and what happened when it was teste
 | Claim in the paper (GPT-2 family) | Qwen3-4B-Base | Qwen3-4B (post-trained) | Verdict |
 |---|---|---|---|
 | Ablating the top-k SCA subspaces destroys the prediction; ablating random ones does not | Top-10 per layer: top-1 100% → **0%**. 10 random: **89%** | 0% vs 91% | **Reproduced** |
-| A few subspaces suffice: top-20 per layer recovers 97–99% top-1 | Top-20: **28%**; top-50: **94%**; top-100: 100% | 5%; 51%; 98% | **Partly reproduced.** It takes about 2.5× more subspaces, and the result is biased toward the target (§5.1) |
+| A few subspaces suffice: top-20 per layer recovers 97–99% top-1 | Top-20: **28%**; top-50: **94%**; top-100: 100% | 5%; 51%; 98% | **Partly reproduced.** It takes about 2.5× more subspaces, and the result is biased toward the target (§7.1) |
 | Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the per-sample top-10 for 50–90% of prompts in most layers | Same | **Reproduced**, but the recurring subspaces are not semantic |
 | High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly unreadable. A few clear ones: *plural nouns*, *nine ↔ six/four*, *four ↔ five* | Same token lists | **Not reproduced** |
 | Scaling one semantic subspace steers the output (Fig. 4) | No positive-semantics subspace exists. Scaling the top contributor steers *format*: −α gives adjectives, +α gives a fill-in blank `______` | Scaling only adds noise | **Not reproduced** for semantics |
-| SCA picks better components than SAEs, transcoders and raw neurons (Fig. 7) | Layer 30: DEUs best for k ≤ 10 under the paper's protocol (0.73 vs ≤ 0.72), then fall behind. Under the fair protocol they match neurons only at k ≈ 30–100 (§3.8) | Layer 30: DEUs worst under the paper's protocol, ~5× more components under a fair one. Layer 35: DEUs beat the transcoder and match raw neurons under the fair protocol, but lose to neurons and the SAE under the paper's | **Not reproduced** as stated; the proxies' saturation is reproduced |
+| SCA picks better components than SAEs, transcoders and raw neurons (Fig. 7) | Layer 30: DEUs best for k ≤ 10 under the paper's protocol (0.73 vs ≤ 0.72), then fall behind. Under the fair protocol they match neurons only at k ≈ 30–100 (§3.8) | Layer 30: DEUs worst under the paper's protocol, ~5× more components under a fair one. Layer 35: DEUs beat the transcoder and match raw neurons under the fair protocol, but lose to neurons and the SAE under the paper's | **Not reproduced** as stated. On GPT-2 small with the paper's own SAE and transcoder (§6.1), proxy saturation reproduces, but the transcoder, not SCA, has the best rank. SCA's subspaces are the best basis only with target-aware selection, and only on GPT-2 |
 | Training-free and cheap: < 2 min and < 1 GB per projection | 6.7 s and 0.42 GB for all 2,560 subspaces of one projection | Same | **Reproduced** |
 
 ---
@@ -142,7 +142,7 @@ Each row is one of the paper's claims (§0), and what happened when it was teste
 - **Proxy error.** The paper argues that SAEs and transcoders are lossy proxies. On Qwen3-4B, replacing one layer with the full transcoder or the full SAE already costs 14–18 points of top-1 accuracy.
 
 **What is weaker:**
-- **Sufficiency.** Qwen needs 50 subspaces per layer, not 20, to recover the prediction. Part of the recovery is target bias by construction (§5.1).
+- **Sufficiency.** Qwen needs 50 subspaces per layer, not 20, to recover the prediction. Part of the recovery is target bias by construction (§7.1).
 
 **What does not hold:**
 - **Readability.** The recurring subspaces are generic directions with no readable meaning; the semantic ones that exist (numbers, plurals) are not the ones driving the positive-adjective prompts.
@@ -506,7 +506,7 @@ Reference points: unmodified model 1.00; layer-30 MLP output set to zero 0.58; f
 **Reading:**
 - **The paper's result does not reproduce here.** Under its own protocol, DEUs are the weakest of the four methods and are close to random DEUs. Their top-1 accuracy never exceeds 0.70, while neurons, the SAE and the transcoder reach 0.82–0.88.
 - **Giving every method the target information does not reverse it.** Under protocol B, raw neurons, the SAE and the transcoder reach 95–97% with 10 components. DEUs need about 50. The rotation SVD provides does not concentrate the target-relevant output into fewer components than the neuron basis does.
-- **The proxies' approximation error is real.** The paper's point about it holds. The full transcoder alone drops top-1 to 0.82, and the full SAE to 0.86, while neurons and DEUs reconstruct the layer exactly. That caps protocol A for both proxies. Under B, target-aware selection hides it: the SAE reaches 1.00 even though its full reconstruction gives 0.86, the same target bias as in §5.1.
+- **The proxies' approximation error is real.** The paper's point about it holds. The full transcoder alone drops top-1 to 0.82, and the full SAE to 0.86, while neurons and DEUs reconstruct the layer exactly. That caps protocol A for both proxies. Under B, target-aware selection hides it: the SAE reaches 1.00 even though its full reconstruction gives 0.86, the same target bias as in §7.1.
 - **One layer has a narrow range.** Zeroing the whole layer-30 MLP output still leaves 58% top-1, because the other layers compensate (`results/X5_layer_zero_mlp.json` has every layer). Mean target probability barely moves under protocol A (0.17–0.20 for every method), so top-1 accuracy is the informative metric. The raw target logit is not reliable here, because the final RMSNorm rescales every logit when the residual norm changes; the logit-recovery numbers in the JSON should be read with that in mind.
 
 
@@ -536,9 +536,142 @@ Reference points: unmodified model 1.00; layer-35 MLP output set to zero 0.42; f
 
 <sub>**Settings:** Qwen3-4B (BF16), layer 30, last token only, the other layers untouched · $`D_\mathrm{gene}`$ as §3.2 (100 prompts, target = model's own top-1) · transcoder: ReLU, no skip connection, input = MLP input after RMSNorm · SAE: TopK k = 64, 81,920 latents, Adam lr 8.9e-5, batch 4,096, AuxK on latents dead for 10M tokens (0.1% dead at the end), activations scaled to mean norm √d, position 0 skipped · FVU on Pile: 32 × 127 tokens from the start of the validation split (in-sample for the SAE) · random DEU: one fixed draw per k · 1× A100 80GB (GPU 0)</sub>
 
-## 5. Discussion
+## 5. A third model: Llama-3-8B
 
-### 5.1 Why reconstruction needs more subspaces, and a caveat on the metric
+> **Why this section exists.** The paper's claims are stated for Transformers in general but tested only on GPT-2. Llama-3-8B is a widely used base model, twice the size of Qwen3-4B, with 4,096 subspaces per layer. Unlike GPT-2 and Qwen3, it also uses separate input and output embeddings.
+
+**Port change for separate (untied) embeddings.** SCA's target vector $`t^*`$ must be the *output* (unembedding) row, so that $`c_i`$ stays exactly the piece's direct push on the target's score. Effectors are read through the output embedding, and detectors through the input embedding. For tied models the two are the same matrix, so nothing changes there. The sanity check holds: $`\sum_i c_i`$ = direct contribution (layer 31: 2.829 against 2.828), and keeping all subspaces reproduces the model to within 0.13 logits.
+
+![E4 Llama](figures_llama3_8b/E4_gene.png)
+
+| | GPT2-Medium | Qwen3-4B-Base | **Llama-3-8B** |
+|---|---|---|---|
+| Subspaces per layer | 1,024 | 2,560 | 4,096 |
+| $`D_\mathrm{gene}`$ top-1, keep top-20 / 100 / 500 / 1000 | 1.00 / 1.00 / — / — | 0.28 / 1.00 / — / — | **0.00 / 0.01 / 0.82 / 1.00** |
+| $`D_\mathrm{gene}`$ top-1, remove top-10 (random 10) | 0.04 (0.82) | 0.00 (0.89) | **0.01 (0.98)** |
+| Case study: k at which " happy" is restored | 5 | 30 | **500** (p = 0.97) |
+| Anchor targets at rank 1 with the top-50 kept | 20 / 20 | 19 / 20 | **1 / 20** |
+| Best positive-adjective effector (mean z) | — | 1.62 | 2.08, but its tokens are *and, the, a, in* |
+| Top-1 when one layer's MLP output is zeroed | — | 0.42–0.95 | 0.47–0.94; **0.13 at the last layer** |
+
+- **Necessity is the cleanest of any model.** Removing the top-10 subspaces per layer leaves 1% top-1, removing 10 random ones leaves 98%.
+- **Sufficiency fails until k is very large.** With up to 100 subspaces kept per layer the output is junk (*…, …\n, ://*). Recovery starts at k = 200 (20%) and is complete at k = 1,000, a quarter of each matrix.
+- **At that point the result is pure target bias.** With 1,000 kept, P(target) is 1.00 and the top predictions are all variants of the target: *happy, Happy, happiness, happier, unhappy*. The kept subspaces were chosen for pushing " happy", and nothing else survives.
+- **The trend across models** is that the number of subspaces needed to recover a prediction grows much faster than the matrix: about 1–2% of each layer's subspaces for GPT-2, 2% for Qwen3-4B-Base, 4% for the post-trained Qwen3-4B, and 12–25% for Llama-3-8B.
+
+<sub>**Settings:** `meta-llama/Meta-Llama-3-8B` (base), BF16 · layers 9–31 (from 28% depth, as in the paper) · the tokenizer adds `<|begin_of_text|>` · k grid extended to 2,000 for §3.1/§3.2-style runs · results `results_llama3_8b/`, figures `figures_llama3_8b/` · 1× A100 80GB (GPU 1)</sub>
+
+## 6. The remaining paper experiments (GPT-2)
+
+These reproduce the paper's last figures and appendix items in their original setting, on GPT-2 small and GPT2-Medium. Figures are in `figures_paper/`.
+
+### 6.1 Paper Fig. 7 in its original setting: GPT-2 small, layer 10, the paper's own SAE and transcoder
+
+> **What the paper claims (Fig. 7).** At GPT-2 small's layer 10, keeping the top-k SCA subspaces recovers the model's prediction better than keeping the top-k SAE features, transcoder features or MLP neurons (chosen by activation variance). SCA gives the lowest average target rank and the highest average target probability. The SAE and transcoder stop improving past about 60 components, while SCA keeps improving. Random subspaces do much worse.
+
+The baselines are exactly the paper's: [`tommmcgrath/gpt2-small-mlp-out-saes`](https://huggingface.co/tommmcgrath/gpt2-small-mlp-out-saes) (layer 10, 24,576 features) and [`pchlenski/gpt2-transcoders`](https://huggingface.co/pchlenski/gpt2-transcoders) (layer 10, 24,576 features), loaded with the official repository's `sae_training` code.
+
+![X4 GPT-2 small](figures_gpt2_small/X4_sae_tc_L10.png)
+
+| Proxy fit | Transcoder | SAE |
+|---|---|---|
+| FVU on Pile / on $`D_\mathrm{gene}`$ last tokens | 0.28 / 0.72 | 0.38 / 1.14 |
+| Top-1 when the layer is replaced by the full proxy | 0.81 | 0.73 |
+
+Reference points: unmodified 1.00; layer-10 MLP output zeroed 0.69.
+
+| Protocol · method | k = 1 | 5 | 10 | 20 | 50 | 100 | 500 |
+|---|---|---|---|---|---|---|---|
+| A · DEU (NaNA): top-1 / mean rank | 0.69 / 1.8 | **0.74** / 1.8 | 0.71 / 1.8 | 0.71 / 1.7 | 0.62 / 1.9 | 0.57 / 1.8 | 0.64 / 1.6 |
+| A · Transcoder | 0.70 / 1.6 | **0.78 / 1.5** | **0.78 / 1.5** | 0.76 / 1.4 | 0.78 / 1.3 | 0.79 / 1.3 | **0.81 / 1.2** |
+| A · SAE | 0.70 / 1.6 | 0.70 / 1.6 | 0.72 / 1.5 | 0.75 / 1.4 | 0.74 / 1.4 | 0.74 / 1.4 | 0.73 / 1.4 |
+| A · MLP neurons | 0.71 / 1.7 | 0.63 / 2.0 | 0.59 / 2.2 | 0.60 / 2.1 | 0.63 / 2.1 | 0.72 / 1.9 | 0.78 / 1.4 |
+| A · Random DEU | 0.71 / 1.7 | 0.73 / 1.7 | 0.73 / 1.6 | 0.71 / 1.7 | 0.73 / 1.6 | 0.72 / 1.6 | 0.79 / 1.4 |
+| B · DEU (NaNA): top-1 | 0.73 | **0.85** | **0.90** | **0.96** | **1.00** | 1.00 | 1.00 |
+| B · MLP neurons | 0.67 | 0.76 | 0.84 | 0.93 | 0.99 | 1.00 | 1.00 |
+| B · Transcoder | 0.74 | 0.83 | 0.86 | 0.88 | 0.89 | 0.89 | 0.89 |
+| B · SAE | 0.76 | 0.78 | 0.78 | 0.78 | 0.78 | 0.79 | 0.79 |
+
+**Reading:**
+- **Proxy saturation reproduces exactly.** The transcoder levels off at 0.78–0.81 top-1 and the SAE at 0.73–0.75, at or below their full reconstructions. This is the paper's "saturation beyond k > 60".
+- **With the paper's selection rule, SCA is *not* best on rank or top-1.** The transcoder has the lowest (or tied-lowest) mean rank at every k ≥ 2. SCA's top-1 peaks at k = 5 (0.74) and then *falls* below the zero-MLP baseline (0.55–0.64 for k = 50–500). The frequency ranking adds subspaces that help few prompts and hurt the rest.
+- **SCA does have the highest mean probability at large k** (0.079 at k = 100 and 0.100 at k = 500, against 0.074–0.075 for the transcoder and 0.082 for the unmodified model). That matches the paper's Fig. 7b, but it overshoots the real model, which is the target bias of §7.1.
+- **With target-aware selection (B), DEUs are the best basis on GPT-2 small.** They reach 0.90 at k = 10 and 1.00 at k = 30, ahead of neurons (0.84, 0.96), the transcoder (capped at 0.89) and the SAE (capped at 0.79). This is the strongest support for "SVD subspaces are a better basis" found anywhere in this reproduction. It holds on GPT-2 small, but not on Qwen3 (§3.8, §4.2), where neurons match or beat DEUs.
+
+<sub>**Settings:** GPT-2 small FP32, layer 10, last token · $`D_\mathrm{gene}`$ (100 prompts, target = model's top-1) · baselines run on TransformerLens-equivalent activations: transcoder input = LayerNorm-normalised residual before ln_2's affine; targets = MLP output minus its mean (a constant added to the residual is removed by every later LayerNorm, so injecting it is exact) · SAE input scale √d / mean norm = 0.362, estimated on Pile text (a grid search confirms it minimises the SAE's error) · neurons and DEUs include c_proj's bias · [compare_gpt2_paper.py](compare_gpt2_paper.py)</sub>
+
+### 6.2 Paper Fig. 3 and Fig. 4 as figures
+
+> **What the paper shows (Fig. 3, 4).** Grids of the model's top-15 predictions. Fig. 3: as more top subspaces are kept, the list fills with positive adjectives; as more are removed, it turns into generic words. Fig. 4: as one "positive qualities" subspace is scaled up, the layer's output favours *happy, strong, healthy*; scaled down, *file, resident, the, or*.
+
+GPT2-Medium (dark: target; light: positive adjectives from $`D_\mathrm{target}`$):
+
+![Fig. 3 GPT2-Medium](figures_paper/fig3_results_gpt2_medium.png)
+
+![Fig. 4 GPT2-Medium](figures_paper/fig4_results_gpt2_medium.png)
+
+Both match the paper. The same grids for the other models are in `figures_paper/fig3_*.png` and `fig4_*.png`. On Qwen3-4B-Base and Llama-3-8B, small k fills the grid with punctuation and fragments instead of adjectives (§3.1, §5).
+
+### 6.3 App. I.4: two weak subspaces, L16 SP5 and SP9
+
+> **What the paper claims (App. I.4).** Subspaces that contribute little to " happy" still carry their own meaning, and scaling them shifts the output toward it. GPT2-Medium L16 SP5 reads as "insufficiency concepts" / "inspection actions" and SP9 as "criticism and feedback" / "historical decades". Their contributions are only 0.073 and 0.0623, so larger scaling factors are needed than for SP7.
+
+| | Paper | This port |
+|---|---|---|
+| SP5 contribution / rank in layer | 0.073 | **0.0732** / 141st |
+| SP5 directions | insufficiency / inspection | *fewer, lack, weak, lacking, deficient* / *inspecting, inspect, Discuss, organizing* |
+| SP9 contribution / rank in layer | 0.0623 | **0.0625** / 161st |
+| SP9 directions | criticism and feedback / historical decades | *notices, comments, complaints, accusations, criticism* / *1900, 1970, circa, 1880, XIV* |
+
+The contributions and readings match the paper to three digits. Scaling reproduces only weakly. At α = −32, SP5 brings *low, weak, only* into the layer's top tokens. SP9 never surfaces criticism or year tokens, even at ±32 (`figures_paper/figI4_*.png`).
+
+### 6.4 App. I.3: "The capital of Germany is"
+
+> **What the paper claims (App. I.3).** GPT2-Medium predicts " Frankfurt" instead of the correct " Berlin". SCA can trace the pathway of this wrong answer: keeping it restores " Frankfurt", and removing it demotes " Frankfurt".
+
+![I.3](figures_paper/figI3_germany.png)
+
+- **The model's answer differs from the paper's.** Here GPT2-Medium (the official Hugging Face checkpoint) predicts **" Berlin"** (p = 0.13); " Frankfurt" is 12th. The paper's setup must differ in some detail not given in the text.
+- **The pathway analysis still works for both targets.** For " Frankfurt", keeping the top-10 subspaces makes it rank 1, and removing them sends it to rank 61 while " Berlin" stays first. For " Berlin", keeping 10 restores it and removing 50 sends it to rank 94. The kept-subspace outputs are city words (*city, capital, Frankfurt, Berlin, Cologne, Munich*), a coherent "German city" pathway.
+
+### 6.5 App. L: which layer the intervention starts at
+
+> **What the paper claims (App. L).** On GPT2-Medium, starting the intervened range at layer 5, 6, 7 or 8 (always ending at 23) gives nearly the same recovery curves. The choice of starting layer does not matter.
+
+![App. L](figures_paper/figL_start_layer.png)
+
+**Reproduced.** Top-1 with the top-5 kept is 0.79 / 0.83 / 0.82 / 0.80 for starts 5–8, and 0.99 for all four at k = 10.
+
+### 6.6 App. I.2: which subspaces make the top-20
+
+> **What the paper claims (App. I.2).** The most important subspaces sit at low indices, the directions with the largest singular values. Higher-index subspaces add smaller, complementary contributions.
+
+![I.2](figures_paper/figI2_top20_indices.png)
+
+**Partly reproduced on GPT-2, not on Qwen3 or Llama.** On GPT2-Medium, the largest contributions (big dots) are often among the first 20 subspaces (layers 9–16, 23), but most of each top-20 lies between index 20 and 1,000. On Qwen3-4B-Base and Llama-3-8B, nearly all of the top-20 have indices in the hundreds or thousands; only the last layers use the top few (e.g. Base's SP1 at layers 23–35). Prediction-relevant directions are not the high-variance ones.
+
+### 6.7 App. G.1 / Fig. 8 and G.2: cost across models and across k
+
+> **What the paper claims (App. G).** G.1: interpreting every subspace of a layer takes time and memory that grow linearly with the matrix size, about 7 min and 6.5 GB per layer for GPT2-XL. G.2: pathway extraction takes about the same time whether 1 or 100 subspaces are kept.
+
+![G](figures_paper/figG_cost.png)
+
+| Model | d × n | All subspaces of $`W_\mathrm{down}`$ + $`W_\mathrm{up}`$ interpreted | Peak extra memory | Pathway, k = 1 → 100 (cold SVD) |
+|---|---|---|---|---|
+| GPT-2 small | 2.4M | 2.5 s | 0.05 GB | 0.7 → 1.6 s |
+| GPT2-Medium | 4.2M | 16.3 s | 0.08 GB | 1.6 → 4.2 s |
+| Qwen3-4B-Base | 24.9M | 13.1 s | 0.43 GB | 16.0 → 21.6 s |
+| Llama-3-8B | 58.7M | 25.4 s | 1.01 GB | 46.7 → 52.7 s |
+
+- **Memory grows with matrix size,** roughly linearly, and stays small: 1 GB for a Llama-3-8B layer, against the paper's 6.5 GB for GPT2-XL.
+- **Runtime does not follow matrix size here,** because this port's runtime is dominated by decoding token strings for the word lists, not by the SVD. GPT2-Medium is slower than Qwen3-4B-Base because GPT-2 runs in FP32. Every model takes well under the paper's 7 minutes.
+- **G.2 reproduces.** When the SVDs are computed on the fly, as in the official code, extraction time is nearly flat in k for the large models: +35% for Qwen and +13% for Llama from k = 1 to 100. With the SVDs cached, only the interpretation part grows, linearly with k.
+
+<sub>**Settings:** one prompt ("The cat looks very" → " happy"), all intervened layers · "cold" recomputes every layer's SVD, "warm" reuses it · [paper_extras.py](paper_extras.py), [make_paper_figs.py](make_paper_figs.py) · 1× A100 80GB (GPU 1)</sub>
+
+## 7. Discussion
+
+### 7.1 Why reconstruction needs more subspaces, and a caveat on the metric
 
 > **The paper's position.** Keeping the top-20 pieces per layer recovers the prediction, so the pathway is sufficient on its own (§3.2). This section explains why Qwen needs more pieces, and why the test itself overstates sufficiency for any model.
 
@@ -548,7 +681,7 @@ Reference points: unmodified model 1.00; layer-35 MLP output set to zero 0.42; f
 - **Gene is biased toward the target.** The kept subspaces are chosen *because* they push the target up. At k = 100, mean P(target) on Base is 0.72, against about 0.12 for the unmodified model. On the post-trained model, P(" happy") reaches 0.98 although the model's own answer is " tired". So "recovery" partly measures selection bias, not only sufficiency. The paper's top-1 numbers are subject to the same bias.
 - **Ablation is the cleaner test,** and it reproduces on both checkpoints.
 
-### 5.2 Why the subspaces read less clearly than in GPT-2
+### 7.2 Why the subspaces read less clearly than in GPT-2
 
 > **The paper's position.** The pieces that drive a prediction are semantically meaningful (§3.4), and the SVD basis is special because each piece is a separate input-to-output channel (paper App. D). This section discusses why that does not show on Qwen.
 
@@ -557,7 +690,7 @@ Reference points: unmodified model 1.00; layer-35 MLP output set to zero 0.42; f
 - **Vocabulary, not post-training.** Qwen3's 152k-token vocabulary is multilingual and heavy on code, which makes raw token lists noisier than GPT-2's 50k English BPE. Post-training is not the cause: both checkpoints give nearly the same lists.
 - **Semantic directions do exist,** but for other concepts: noun categories (L26 SP7) and numbers (L31 SP5, SP7).
 
-## 6. Deviations and limitations
+## 8. Deviations and limitations
 
 > **The paper's own caveats (App. B, C).** SAE and transcoder features are not the same kind of object as SVD pieces, so the paper limits every method to the same number of components to compare them fairly. Its semantic labels depend on the LLM that produced them. It studies only MLP layers and only next-word prediction.
 
@@ -567,10 +700,10 @@ Reference points: unmodified model 1.00; layer-35 MLP output set to zero 0.42; f
 - **$`D_\mathrm{gene}`$ is rebuilt** from the $`D_\mathrm{prefix}`$ prefixes, because the paper's file is not in the repository. On Base, a quarter of the targets are the blank ` ______`.
 - **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
 - **Readability is judged by eye** from token lists. The paper used an LLM to label directions and assign High/Med/Low levels (App. K, M).
-- **Not yet run:** the paper's App. J tasks (gender pronouns, subject–verb agreement), App. L (starting layer), G.2 (runtime vs k), I.2–I.3, and other model sizes for the scaling figure.
+- **Not yet run:** the paper's App. J tasks (gender pronouns, subject–verb agreement), GPT2-Large and GPT2-XL, and the LLM-graded interpretability counts (App. K, M).
 - **One run, greedy.** Random baselines use 5 seeds in §3.1 and one seed per prompt in §3.2.
 
-## 7. Reproduce
+## 9. Reproduce
 
 Qwen3-4B-Base runs used GPU 1; Qwen3-4B runs used GPU 0:
 
@@ -589,6 +722,15 @@ $PY make_plots.py
 # SAE / transcoder comparison (needs ../assets/val.jsonl.zst and ../assets/layer_<L>.safetensors; zstandard)
 NANA_SAE_DIR=assets_sae_base $PY train_sae.py --layer 30 --tokens 50000000   # ~77 min
 NANA_SAE_DIR=assets_sae_base $PY compare_sae_tc.py --layer 30                 # ~15 min
+
+# Llama-3-8B (untied embeddings handled automatically); wider k grid for reconstruction
+#   NANA_MODEL=/path/to/Meta-Llama-3-8B NANA_RESULTS=results_llama3_8b NANA_FIGURES=figures_llama3_8b NANA_LABEL=Llama-3-8B
+#   NANA_KS=1,2,5,10,20,50,100,200,500,1000,2000 $PY run_experiments.py case gene
+
+# Paper Fig. 7 on GPT-2 small with the paper's SAE / transcoder (in ../assets/gpt2_paper_baselines/), and App. G.2, I.3, I.4, L
+#   NANA_MODEL=/path/to/gpt2-small NANA_RESULTS=results_gpt2_small $PY compare_gpt2_paper.py
+#   NANA_MODEL=/path/to/gpt2-medium NANA_RESULTS=results_gpt2_medium $PY paper_extras.py i4 i3 lstart g2
+#   $PY make_paper_figs.py
 
 # GPT-2 validation: same scripts, local checkpoints of openai-community/gpt2 and gpt2-medium
 #   NANA_MODEL=/path/to/gpt2-medium NANA_RESULTS=results_gpt2_medium NANA_FIGURES=figures_gpt2_medium NANA_LABEL=GPT2-medium

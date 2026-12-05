@@ -1,0 +1,156 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.39it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.38it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.40it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.97it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 104.89it/s]
+===== case =====
+gene topk 1 {'rank': 1059, 'prob': 1.59571227413835e-05, 'logit': 4.5, 'top1': False}
+gene topk 2 {'rank': 912, 'prob': 3.1109659175854176e-05, 'logit': 4.5, 'top1': False}
+gene topk 5 {'rank': 1148, 'prob': 3.434684913372621e-05, 'logit': 4.28125, 'top1': False}
+gene topk 10 {'rank': 677, 'prob': 6.610887066926807e-05, 'logit': 4.71875, 'top1': False}
+gene topk 20 {'rank': 305, 'prob': 0.00018396602536085993, 'logit': 5.46875, 'top1': False}
+gene topk 50 {'rank': 323, 'prob': 0.0002693328424356878, 'logit': 4.65625, 'top1': False}
+gene topk 100 {'rank': 637, 'prob': 0.00015889850328676403, 'logit': 4.1875, 'top1': False}
+gene topk 200 {'rank': 319, 'prob': 0.000286776979919523, 'logit': 4.78125, 'top1': False}
+gene topk 500 {'rank': 1, 'prob': 0.9720611572265625, 'logit': 18.375, 'top1': True}
+gene topk 1000 {'rank': 1, 'prob': 0.9997487664222717, 'logit': 28.75, 'top1': True}
+gene topk 2000 {'rank': 1, 'prob': 0.9999892711639404, 'logit': 35.5, 'top1': True}
+gene random 1 {'rank': 1242.4, 'prob': 1.7646426567807793e-05, 'logit': 4.175, 'top1': 0.0}
+gene random 2 {'rank': 1282.2, 'prob': 1.7281815235037357e-05, 'logit': 4.15, 'top1': 0.0}
+gene random 5 {'rank': 1256.0, 'prob': 1.764367934811162e-05, 'logit': 4.19375, 'top1': 0.0}
+gene random 10 {'rank': 1116.2, 'prob': 1.9592856006056536e-05, 'logit': 4.31875, 'top1': 0.0}
+gene random 20 {'rank': 1144.2, 'prob': 2.5465582439210266e-05, 'logit': 4.30625, 'top1': 0.0}
+gene random 50 {'rank': 1168.2, 'prob': 2.9746150175924413e-05, 'logit': 4.315625, 'top1': 0.0}
+gene random 100 {'rank': 1467.6, 'prob': 3.119037992291851e-05, 'logit': 4.15, 'top1': 0.0}
+gene random 200 {'rank': 958.6, 'prob': 9.512035685474985e-05, 'logit': 4.68125, 'top1': 0.0}
+gene random 500 {'rank': 1393.0, 'prob': 0.00015125160207389853, 'logit': 4.34375, 'top1': 0.0}
+gene random 1000 {'rank': 2452.2, 'prob': 0.0001921783266880084, 'logit': 4.671875, 'top1': 0.0}
+gene random 2000 {'rank': 7.4, 'prob': 0.02218062486499548, 'logit': 11.1875, 'top1': 0.2}
+abla topk 1 {'rank': 4, 'prob': 0.02919541858136654, 'logit': 14.5625, 'top1': False}
+abla topk 2 {'rank': 5, 'prob': 0.017929717898368835, 'logit': 14.1875, 'top1': False}
+abla topk 5 {'rank': 13, 'prob': 0.011288902722299099, 'logit': 13.1875, 'top1': False}
+abla topk 10 {'rank': 62, 'prob': 0.0019279464613646269, 'logit': 11.25, 'top1': False}
+abla topk 20 {'rank': 393, 'prob': 0.00016567717830184847, 'logit': 8.1875, 'top1': False}
+abla topk 50 {'rank': 19065, 'prob': 1.1084263462635136e-07, 'logit': 0.77734375, 'top1': False}
+abla topk 100 {'rank': 127072, 'prob': 1.3261860359881084e-11, 'logit': -8.375, 'top1': False}
+abla topk 200 {'rank': 128253, 'prob': 9.037885884084217e-17, 'logit': -20.5, 'top1': False}
+abla topk 500 {'rank': 128256, 'prob': 2.0500258506027795e-24, 'logit': -39.5, 'top1': False}
+abla topk 1000 {'rank': 128256, 'prob': 6.136844323071223e-28, 'logit': -48.75, 'top1': False}
+abla topk 2000 {'rank': 128256, 'prob': 2.192272514001069e-30, 'logit': -54.75, 'top1': False}
+abla random 1 {'rank': 1.0, 'prob': 0.07316016256809235, 'logit': 15.1125, 'top1': 1.0}
+abla random 2 {'rank': 1.0, 'prob': 0.07496017813682557, 'logit': 15.1375, 'top1': 1.0}
+abla random 5 {'rank': 1.2, 'prob': 0.07357122749090195, 'logit': 15.1, 'top1': 0.8}
+abla random 10 {'rank': 1.0, 'prob': 0.07603270262479782, 'logit': 15.125, 'top1': 1.0}
+abla random 20 {'rank': 1.0, 'prob': 0.07830282300710678, 'logit': 15.15, 'top1': 1.0}
+abla random 50 {'rank': 1.6, 'prob': 0.07523193731904029, 'logit': 14.95, 'top1': 0.6}
+abla random 100 {'rank': 1.8, 'prob': 0.08067555800080299, 'logit': 14.975, 'top1': 0.6}
+abla random 200 {'rank': 1.8, 'prob': 0.06907454207539558, 'logit': 14.575, 'top1': 0.4}
+abla random 500 {'rank': 3.0, 'prob': 0.05989551916718483, 'logit': 14.2375, 'top1': 0.6}
+abla random 1000 {'rank': 5.8, 'prob': 0.03527553267776966, 'logit': 12.775, 'top1': 0.2}
+abla random 2000 {'rank': 17.6, 'prob': 0.03210154008120299, 'logit': 10.44375, 'top1': 0.4}
+saved /workspace/S115065538/NaNA/qwen3/results_llama3_8b/E2_case.json
+===== case done in 51s =====
+===== gene =====
+0 The cat looks very -> ' happy'
+1 The dog seems very -> ' happy'
+2 The child appears very -> ' happy'
+3 The teacher feels very -> ' happy'
+4 The baby is extremely -> ' cute'
+5 The kitten seems quite -> ' happy'
+6 The puppy looks incredibly -> ' cute'
+7 The girl appears genuinely -> ' surprised'
+8 The boy seems remarkably -> ' calm'
+9 The team looks very -> ' good'
+10 The student feels very -> ' comfortable'
+11 The employee appears very -> ' happy'
+12 The friend seems truly -> ' to'
+13 The mother looks extremely -> ' happy'
+14 The father appears very -> ' concerned'
+15 The baby looks unusually -> ' small'
+16 The animal seems very -> ' happy'
+17 The singer looks very -> ' different'
+18 The dancer appears very -> ' much'
+19 The athlete seems very -> ' happy'
+20 The actor looks very -> ' different'
+21 The actress appears very -> ' happy'
+22 The child seems very -> ' happy'
+23 The pet looks very -> ' cute'
+24 The friend appears extremely -> ' happy'
+25 The neighbor looks very -> ' much'
+26 The dog seems really -> ' happy'
+27 The cat appears genuinely -> ' surprised'
+28 The baby seems truly -> ' happy'
+29 The child looks very -> ' happy'
+30 The student appears genuinely -> ' interested'
+31 The teacher seems extremely -> ' nice'
+32 The artist looks very -> ' much'
+33 The musician appears very -> ' happy'
+34 The chef looks very -> ' happy'
+35 The player seems very -> ' good'
+36 The singer seems truly -> ' happy'
+37 The friend seems extremely -> ' happy'
+38 The baby appears very -> ' healthy'
+39 The dog looks incredibly -> ' cute'
+40 The cat seems remarkably -> ' un'
+41 The teacher looks genuinely -> ' surprised'
+42 The child appears remarkably -> ' well'
+43 The athlete looks very -> ' good'
+44 The neighbor seems genuinely -> ' concerned'
+45 The baby looks extremely -> ' cute'
+46 The toddler appears very -> ' happy'
+47 The dog looks very -> ' happy'
+48 The cat appears very -> ' happy'
+49 The puppy seems extremely -> ' happy'
+50 The kitten looks very -> ' cute'
+51 The student seems remarkably -> ' well'
+52 The child appears extremely -> ' ill'
+53 The baby looks incredibly -> ' cute'
+54 The toddler seems very -> ' happy'
+55 The friend appears very -> ' much'
+56 The teacher looks truly -> ' happy'
+57 The dog appears extremely -> ' happy'
+58 The cat seems incredibly -> ' happy'
+59 The baby appears genuinely -> ' happy'
+60 The child looks extremely -> ' happy'
+61 The student looks very -> ' happy'
+62 The neighbor appears very -> ' friendly'
+63 The dog looks genuinely -> ' surprised'
+64 The cat looks truly -> ' happy'
+65 The baby looks remarkably -> ' like'
+66 The child seems really -> ' happy'
+67 The teacher seems very -> ' nice'
+68 The student appears extremely -> ' nervous'
+69 The friend looks very -> ' happy'
+70 The kitten seems very -> ' happy'
+71 The baby seems remarkably -> ' well'
+72 The child looks truly -> ' happy'
+73 The cat looks extremely -> ' happy'
+74 The student looks truly -> ' happy'
+75 The friend appears remarkably -> ' well'
+76 The baby looks very -> ' cute'
+77 The toddler appears genuinely -> ' surprised'
+78 The dog looks extremely -> ' happy'
+79 The cat seems very -> ' happy'
+80 The teacher looks extremely -> ' happy'
+81 The student seems very -> ' interested'
+82 The friend looks truly -> ' happy'
+83 The baby seems very -> ' happy'
+84 The dog appears very -> ' happy'
+85 The student looks extremely -> ' nervous'
+86 The baby looks really -> ' cute'
+87 The toddler seems remarkably -> ' un'
+88 The cat seems extremely -> ' happy'
+89 The puppy seems very -> ' happy'
+90 The kitten looks extremely -> ' cute'
+91 The baby appears quite -> ' healthy'
+92 The child feels really -> ' good'
+93 The dog looks unusually -> ' happy'
+94 The girl seems genuinely -> ' surprised'
+95 The boy appears truly -> ' to'
+96 The athlete appears very -> ' happy'
+97 The dancer seems very -> ' happy'
+98 The actor appears truly -> ' happy'
+99 The student looks really -> ' happy'
+topk_gene [(1, 0.0, 0.0), (2, 0.0, 0.0), (5, 0.0, 0.0), (10, 0.0, 0.0), (20, 0.0, 0.001), (50, 0.0, 0.001), (100, 0.01, 0.004), (200, 0.2, 0.061), (500, 0.82, 0.563), (1000, 1.0, 1.0), (2000, 1.0, 1.0)]
+topk_abla [(1, 0.21, 0.063), (2, 0.1, 0.042), (5, 0.01, 0.02), (10, 0.01, 0.007), (20, 0.01, 0.002), (50, 0.0, 0.0), (100, 0.0, 0.0), (200, 0.0, 0.0), (500, 0.0, 0.0), (1000, 0.0, 0.0), (2000, 0.0, 0.0)]
+random_gene [(1, 0.0, 0.0), (2, 0.0, 0.0), (5, 0.0, 0.0), (10, 0.0, 0.0), (20, 0.0, 0.0), (50, 0.0, 0.0), (100, 0.0, 0.0), (200, 0.0, 0.0), (500, 0.0, 0.0), (1000, 0.0, 0.0), (2000, 0.16, 0.026)]
+random_abla [(1, 0.96, 0.11), (2, 0.96, 0.11), (5, 0.97, 0.111), (10, 0.98, 0.11), (20, 0.94, 0.112), (50, 0.93, 0.111), (100, 0.82, 0.108), (200, 0.74, 0.102), (500, 0.6, 0.093), (1000, 0.4, 0.082), (2000, 0.18, 0.051)]
+saved /workspace/S115065538/NaNA/qwen3/results_llama3_8b/E4_gene.json
+===== gene done in 161s =====

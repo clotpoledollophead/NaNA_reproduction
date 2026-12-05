@@ -23,7 +23,7 @@ for l in (layers[0], layers[len(layers) // 2], layers[-1]):
     W = nn.W_down(l)
     rec = (U * S) @ Vh
     d, e, c = nn.sca(z[l], l, tid)
-    direct = (W @ z[l]) @ nn.W_E[tid]
+    direct = (W @ z[l]) @ nn.W_U[tid]
     print(f'L{l}: r={S.numel()} |W-USV|/|W|={float((W - rec).norm() / W.norm()):.2e} '
           f'sum c={float(c.sum()):.4f} direct={float(direct):.4f} positive c={int((c > 0).sum())}')
 

@@ -1,0 +1,2322 @@
+[
+ {
+  "text": "The cat looks very",
+  "target": " happy",
+  "target_token": " happy",
+  "model_top1": " happy",
+  "original": {
+   "rank": 1,
+   "prob": 0.07291940599679947,
+   "logit": 15.125,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 1148,
+   "prob": 3.434684913372621e-05,
+   "logit": 4.28125,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…\n",
+   "…",
+   "…”",
+   "….",
+   "……"
+  ],
+  "abla5": {
+   "rank": 13,
+   "prob": 0.011288902722299099,
+   "logit": 13.1875,
+   "top1": false
+  },
+  "abla5_top5": [
+   " much",
+   ",",
+   " cute",
+   " similar",
+   " content"
+  ],
+  "gene10": {
+   "rank": 677,
+   "prob": 6.610887066926807e-05,
+   "logit": 4.71875,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…\n",
+   "…",
+   "….",
+   "……",
+   "…”"
+  ],
+  "abla10": {
+   "rank": 62,
+   "prob": 0.0019279464613646269,
+   "logit": 11.25,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " much",
+   " cute",
+   " similar",
+   " content"
+  ],
+  "gene20": {
+   "rank": 305,
+   "prob": 0.00018396602536085993,
+   "logit": 5.46875,
+   "top1": false
+  },
+  "gene20_top5": [
+   "…\n",
+   "…",
+   "….",
+   "……",
+   "…”"
+  ],
+  "abla20": {
+   "rank": 393,
+   "prob": 0.00016567717830184847,
+   "logit": 8.1875,
+   "top1": false
+  },
+  "abla20_top5": [
+   " much",
+   ",",
+   " cute",
+   " similar",
+   " interested"
+  ],
+  "gene50": {
+   "rank": 323,
+   "prob": 0.0002693328424356878,
+   "logit": 4.65625,
+   "top1": false
+  },
+  "gene50_top5": [
+   "ador",
+   "://",
+   "ines",
+   "iced",
+   "adores"
+  ],
+  "abla50": {
+   "rank": 19065,
+   "prob": 1.1084263462635136e-07,
+   "logit": 0.77734375,
+   "top1": false
+  },
+  "abla50_top5": [
+   ",",
+   " much",
+   " similar",
+   " cute",
+   " like"
+  ]
+ },
+ {
+  "text": "Code snippet: for i in range(5): print",
+  "target": "(",
+  "target_token": "(",
+  "model_top1": "(i",
+  "original": {
+   "rank": 5,
+   "prob": 0.03051946684718132,
+   "logit": 12.4375,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 7734,
+   "prob": 9.963978300220333e-06,
+   "logit": 1.0390625,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…”",
+   "…\n",
+   " […]\n",
+   "….",
+   "…"
+  ],
+  "abla5": {
+   "rank": 12,
+   "prob": 0.013214979320764542,
+   "logit": 10.375,
+   "top1": false
+  },
+  "abla5_top5": [
+   "(i",
+   " i",
+   "(chr",
+   "(str",
+   "(\""
+  ],
+  "gene10": {
+   "rank": 79003,
+   "prob": 8.224038197113259e-07,
+   "logit": -1.9375,
+   "top1": false
+  },
+  "gene10_top5": [
+   "….\n\n",
+   "…)\n\n",
+   "…\"\n\n",
+   " Pink",
+   " pink"
+  ],
+  "abla10": {
+   "rank": 13,
+   "prob": 0.008526643738150597,
+   "logit": 10.0,
+   "top1": false
+  },
+  "abla10_top5": [
+   "(i",
+   " i",
+   "(\"*",
+   "(str",
+   "(chr"
+  ],
+  "gene20": {
+   "rank": 73546,
+   "prob": 1.0119022135768319e-06,
+   "logit": -1.7265625,
+   "top1": false
+  },
+  "gene20_top5": [
+   "….\n\n",
+   "…)\n\n",
+   " pink",
+   "…\"\n\n",
+   " Pink"
+  ],
+  "abla20": {
+   "rank": 26,
+   "prob": 0.0028354963287711143,
+   "logit": 8.6875,
+   "top1": false
+  },
+  "abla20_top5": [
+   "(i",
+   " i",
+   "(\"*",
+   "(chr",
+   "(str"
+  ],
+  "gene50": {
+   "rank": 77263,
+   "prob": 8.070211379163084e-07,
+   "logit": -1.9296875,
+   "top1": false
+  },
+  "gene50_top5": [
+   "….\n\n",
+   " pink",
+   "…)\n\n",
+   " sleek",
+   " Pink"
+  ],
+  "abla50": {
+   "rank": 502,
+   "prob": 8.483381679980084e-05,
+   "logit": 5.125,
+   "top1": false
+  },
+  "abla50_top5": [
+   "(chr",
+   "(i",
+   "(str",
+   "(\"*",
+   " i"
+  ]
+ },
+ {
+  "text": "The square root of 64 is",
+  "target": " 8",
+  "target_token": " ",
+  "model_top1": " ",
+  "original": {
+   "rank": 1,
+   "prob": 0.46489885449409485,
+   "logit": 19.125,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 12,
+   "prob": 0.00942840427160263,
+   "logit": 8.6875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "1",
+   "2",
+   "0",
+   "8",
+   "000"
+  ],
+  "abla5": {
+   "rank": 2,
+   "prob": 0.1872481107711792,
+   "logit": 17.0,
+   "top1": false
+  },
+  "abla5_top5": [
+   " equal",
+   " ",
+   " the",
+   " a",
+   " an"
+  ],
+  "gene10": {
+   "rank": 4,
+   "prob": 0.0344308465719223,
+   "logit": 9.125,
+   "top1": false
+  },
+  "gene10_top5": [
+   "1",
+   "2",
+   "000",
+   " ",
+   "0"
+  ],
+  "abla10": {
+   "rank": 6,
+   "prob": 0.04806148633360863,
+   "logit": 15.375,
+   "top1": false
+  },
+  "abla10_top5": [
+   " the",
+   " equal",
+   " expressed",
+   " a",
+   " an"
+  ],
+  "gene20": {
+   "rank": 1,
+   "prob": 0.06253866106271744,
+   "logit": 9.5,
+   "top1": true
+  },
+  "gene20_top5": [
+   " ",
+   "000",
+   "1",
+   "2",
+   "0"
+  ],
+  "abla20": {
+   "rank": 23,
+   "prob": 0.0043703303672373295,
+   "logit": 12.5625,
+   "top1": false
+  },
+  "abla20_top5": [
+   " equal",
+   " a",
+   " expressed",
+   " the",
+   " an"
+  ],
+  "gene50": {
+   "rank": 1,
+   "prob": 0.03241248428821564,
+   "logit": 8.5625,
+   "top1": true
+  },
+  "gene50_top5": [
+   " ",
+   "000",
+   "1",
+   "2",
+   "0"
+  ],
+  "abla50": {
+   "rank": 251,
+   "prob": 0.00014815726899541914,
+   "logit": 8.6875,
+   "top1": false
+  },
+  "abla50_top5": [
+   " equal",
+   " a",
+   " represented",
+   " written",
+   " the"
+  ]
+ },
+ {
+  "text": "The dogs in the park",
+  "target": " are",
+  "target_token": " are",
+  "model_top1": " are",
+  "original": {
+   "rank": 1,
+   "prob": 0.2013043463230133,
+   "logit": 13.6875,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 1182,
+   "prob": 5.877750663785264e-05,
+   "logit": 2.609375,
+   "top1": false
+  },
+  "gene5_top5": [
+   ",",
+   "…\n",
+   ",",
+   "…",
+   "…."
+  ],
+  "abla5": {
+   "rank": 1,
+   "prob": 0.13463781774044037,
+   "logit": 12.5625,
+   "top1": true
+  },
+  "abla5_top5": [
+   " are",
+   " were",
+   ",",
+   "\n",
+   " have"
+  ],
+  "gene10": {
+   "rank": 5927,
+   "prob": 1.3784119801130146e-05,
+   "logit": 1.1171875,
+   "top1": false
+  },
+  "gene10_top5": [
+   ",",
+   ",",
+   ",\n",
+   "-,",
+   "…\n"
+  ],
+  "abla10": {
+   "rank": 2,
+   "prob": 0.06400273740291595,
+   "logit": 11.6875,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " are",
+   "\n",
+   " were",
+   ":"
+  ],
+  "gene20": {
+   "rank": 8247,
+   "prob": 1.9979161152150482e-05,
+   "logit": 1.0,
+   "top1": false
+  },
+  "gene20_top5": [
+   ",",
+   ",\n",
+   "uu",
+   "_,",
+   ","
+  ],
+  "abla20": {
+   "rank": 4,
+   "prob": 0.023052848875522614,
+   "logit": 10.4375,
+   "top1": false
+  },
+  "abla20_top5": [
+   ",",
+   "\n",
+   " sniff",
+   " are",
+   " were"
+  ],
+  "gene50": {
+   "rank": 14457,
+   "prob": 1.0541209121583961e-05,
+   "logit": 1.0546875,
+   "top1": false
+  },
+  "gene50_top5": [
+   ",",
+   "uu",
+   "://",
+   "ador",
+   ",\n"
+  ],
+  "abla50": {
+   "rank": 81,
+   "prob": 0.001684551709331572,
+   "logit": 8.25,
+   "top1": false
+  },
+  "abla50_top5": [
+   ",",
+   " sniff",
+   " greet",
+   "ide",
+   "\n"
+  ]
+ },
+ {
+  "text": "The capital of Germany is",
+  "target": " Berlin",
+  "target_token": " Berlin",
+  "model_top1": " Berlin",
+  "original": {
+   "rank": 1,
+   "prob": 0.4742775559425354,
+   "logit": 17.625,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 6147,
+   "prob": 3.4815730032278225e-05,
+   "logit": 1.53125,
+   "top1": false
+  },
+  "gene5_top5": [
+   "….\n\n",
+   " thousand",
+   " jaw",
+   "…\"\n\n",
+   "oooooooo"
+  ],
+  "abla5": {
+   "rank": 3,
+   "prob": 0.08883760869503021,
+   "logit": 16.0,
+   "top1": false
+  },
+  "abla5_top5": [
+   " the",
+   " a",
+   " Berlin",
+   " in",
+   " also"
+  ],
+  "gene10": {
+   "rank": 40593,
+   "prob": 4.126297426410019e-06,
+   "logit": -0.220703125,
+   "top1": false
+  },
+  "gene10_top5": [
+   " &[",
+   " CIF",
+   "….\n\n",
+   " moistur",
+   " Haskell"
+  ],
+  "abla10": {
+   "rank": 5,
+   "prob": 0.03207332268357277,
+   "logit": 14.75,
+   "top1": false
+  },
+  "abla10_top5": [
+   " the",
+   " a",
+   " in",
+   " also",
+   ","
+  ],
+  "gene20": {
+   "rank": 36715,
+   "prob": 4.834093942918116e-06,
+   "logit": -0.06494140625,
+   "top1": false
+  },
+  "gene20_top5": [
+   " &[",
+   " CIF",
+   "….\n\n",
+   " Haskell",
+   " moistur"
+  ],
+  "abla20": {
+   "rank": 30,
+   "prob": 0.003147273324429989,
+   "logit": 12.25,
+   "top1": false
+  },
+  "abla20_top5": [
+   " the",
+   " a",
+   " in",
+   ",",
+   " also"
+  ],
+  "gene50": {
+   "rank": 32229,
+   "prob": 5.4376905609387904e-06,
+   "logit": 0.0145263671875,
+   "top1": false
+  },
+  "gene50_top5": [
+   " CIF",
+   " &[",
+   " #+#",
+   " SSD",
+   " HQ"
+  ],
+  "abla50": {
+   "rank": 721,
+   "prob": 1.7465310520492494e-05,
+   "logit": 6.84375,
+   "top1": false
+  },
+  "abla50_top5": [
+   " the",
+   ",",
+   " a",
+   " also",
+   " in"
+  ]
+ },
+ {
+  "text": "Water boils at 100 degrees",
+  "target": " Celsius",
+  "target_token": " Celsius",
+  "model_top1": " Celsius",
+  "original": {
+   "rank": 1,
+   "prob": 0.608330488204956,
+   "logit": 20.375,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 38,
+   "prob": 0.0016206636792048812,
+   "logit": 7.75,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…\n",
+   "�",
+   "\n",
+   "…",
+   "°"
+  ],
+  "abla5": {
+   "rank": 1,
+   "prob": 0.19544970989227295,
+   "logit": 18.0,
+   "top1": true
+  },
+  "abla5_top5": [
+   " Celsius",
+   " C",
+   ",",
+   " cent",
+   "."
+  ],
+  "gene10": {
+   "rank": 28,
+   "prob": 0.0030274339951574802,
+   "logit": 8.1875,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…\n",
+   "�",
+   "°",
+   "…",
+   "\n"
+  ],
+  "abla10": {
+   "rank": 7,
+   "prob": 0.016475411131978035,
+   "logit": 16.5,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " C",
+   ".",
+   " cent",
+   " c"
+  ],
+  "gene20": {
+   "rank": 5,
+   "prob": 0.0065777599811553955,
+   "logit": 8.3125,
+   "top1": false
+  },
+  "gene20_top5": [
+   " cent",
+   " degrees",
+   " C",
+   "�",
+   "107"
+  ],
+  "abla20": {
+   "rank": 27,
+   "prob": 0.0010501366341486573,
+   "logit": 13.9375,
+   "top1": false
+  },
+  "abla20_top5": [
+   ",",
+   " C",
+   ".",
+   " c",
+   " and"
+  ],
+  "gene50": {
+   "rank": 44,
+   "prob": 0.0017024351982399821,
+   "logit": 7.25,
+   "top1": false
+  },
+  "gene50_top5": [
+   "in",
+   " cent",
+   "cm",
+   "C",
+   "c"
+  ],
+  "abla50": {
+   "rank": 620,
+   "prob": 2.5472306788287824e-06,
+   "logit": 7.65625,
+   "top1": false
+  },
+  "abla50_top5": [
+   ",",
+   ".",
+   " C",
+   " and",
+   " c"
+  ]
+ },
+ {
+  "text": "Code snippet: for char in 'hello': print",
+  "target": "(char",
+  "target_token": "(char",
+  "model_top1": "(char",
+  "original": {
+   "rank": 1,
+   "prob": 0.5606812238693237,
+   "logit": 16.75,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 37254,
+   "prob": 1.3975792398923659e-06,
+   "logit": -1.3828125,
+   "top1": false
+  },
+  "gene5_top5": [
+   "X",
+   "v",
+   "m",
+   "F",
+   "FT"
+  ],
+  "abla5": {
+   "rank": 1,
+   "prob": 0.23733684420585632,
+   "logit": 13.1875,
+   "top1": true
+  },
+  "abla5_top5": [
+   "(char",
+   " (",
+   " char",
+   "('",
+   "(ord"
+  ],
+  "gene10": {
+   "rank": 27431,
+   "prob": 3.002900712090195e-06,
+   "logit": -0.52734375,
+   "top1": false
+  },
+  "gene10_top5": [
+   "v",
+   "m",
+   "X",
+   "V",
+   "x"
+  ],
+  "abla10": {
+   "rank": 3,
+   "prob": 0.08371087163686752,
+   "logit": 11.75,
+   "top1": false
+  },
+  "abla10_top5": [
+   " (",
+   " char",
+   "(char",
+   "('",
+   " '"
+  ],
+  "gene20": {
+   "rank": 20641,
+   "prob": 3.290002723588259e-06,
+   "logit": 0.275390625,
+   "top1": false
+  },
+  "gene20_top5": [
+   "v",
+   "m",
+   "d",
+   "X",
+   "x"
+  ],
+  "abla20": {
+   "rank": 10,
+   "prob": 0.016707034781575203,
+   "logit": 9.75,
+   "top1": false
+  },
+  "abla20_top5": [
+   " (",
+   " '",
+   "('",
+   "(",
+   " char"
+  ],
+  "gene50": {
+   "rank": 60200,
+   "prob": 7.273943083418999e-07,
+   "logit": -1.296875,
+   "top1": false
+  },
+  "gene50_top5": [
+   "m",
+   "d",
+   "b",
+   "mh",
+   "w"
+  ],
+  "abla50": {
+   "rank": 230,
+   "prob": 0.00017791269056033343,
+   "logit": 4.875,
+   "top1": false
+  },
+  "abla50_top5": [
+   " (",
+   " ",
+   " '",
+   "(",
+   "('"
+  ]
+ },
+ {
+  "text": "John and Mary went to the",
+  "target": " church",
+  "target_token": " church",
+  "model_top1": " store",
+  "original": {
+   "rank": 36,
+   "prob": 0.003717307932674885,
+   "logit": 9.875,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 133,
+   "prob": 0.0005229946691542864,
+   "logit": 6.625,
+   "top1": false
+  },
+  "gene5_top5": [
+   " testimony",
+   " ceremony",
+   " sales",
+   " movies",
+   " materials"
+  ],
+  "abla5": {
+   "rank": 766,
+   "prob": 9.061544551514089e-05,
+   "logit": 5.25,
+   "top1": false
+  },
+  "abla5_top5": [
+   "\n",
+   " ",
+   " ",
+   " \"",
+   " “"
+  ],
+  "gene10": {
+   "rank": 9469,
+   "prob": 2.2991360310697928e-05,
+   "logit": 0.859375,
+   "top1": false
+  },
+  "gene10_top5": [
+   ",",
+   " &[",
+   ",",
+   " Cathy",
+   ",\n"
+  ],
+  "abla10": {
+   "rank": 2837,
+   "prob": 3.0364582926267758e-05,
+   "logit": 3.28125,
+   "top1": false
+  },
+  "abla10_top5": [
+   " movies",
+   " ",
+   "\n",
+   " ",
+   " store"
+  ],
+  "gene20": {
+   "rank": 60199,
+   "prob": 2.1932391973678023e-06,
+   "logit": -0.98046875,
+   "top1": false
+  },
+  "gene20_top5": [
+   "://",
+   "116",
+   "76",
+   " skipping",
+   "000"
+  ],
+  "abla20": {
+   "rank": 16077,
+   "prob": 1.8351589687881642e-06,
+   "logit": 0.51953125,
+   "top1": false
+  },
+  "abla20_top5": [
+   " ",
+   " movies",
+   "\n",
+   " same",
+   " store"
+  ],
+  "gene50": {
+   "rank": 42182,
+   "prob": 3.218038500563125e-06,
+   "logit": -0.89453125,
+   "top1": false
+  },
+  "gene50_top5": [
+   "://",
+   " sloppy",
+   "000",
+   " infinitely",
+   "oooo"
+  ],
+  "abla50": {
+   "rank": 111749,
+   "prob": 5.1205693019085174e-09,
+   "logit": -5.5,
+   "top1": false
+  },
+  "abla50_top5": [
+   " ",
+   " movies",
+   " same",
+   "\n",
+   " local"
+  ]
+ },
+ {
+  "text": "She didn't see the sign, so she",
+  "target": " didn",
+  "target_token": " didn",
+  "model_top1": " didn",
+  "original": {
+   "rank": 1,
+   "prob": 0.10232992470264435,
+   "logit": 16.25,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 107609,
+   "prob": 4.4977994662076526e-08,
+   "logit": -0.60546875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "aci",
+   "agi",
+   "icos",
+   "ilton",
+   "icas"
+  ],
+  "abla5": {
+   "rank": 3,
+   "prob": 0.051445309072732925,
+   "logit": 14.8125,
+   "top1": false
+  },
+  "abla5_top5": [
+   " drove",
+   " ran",
+   " didn",
+   " parked",
+   " went"
+  ],
+  "gene10": {
+   "rank": 87099,
+   "prob": 1.834496430319632e-07,
+   "logit": 0.416015625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "itors",
+   "aines",
+   "anners",
+   "anes",
+   "ores"
+  ],
+  "abla10": {
+   "rank": 7,
+   "prob": 0.030950993299484253,
+   "logit": 13.6875,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " drove",
+   " parked",
+   " ran",
+   " was"
+  ],
+  "gene20": {
+   "rank": 90710,
+   "prob": 1.470667996272823e-07,
+   "logit": 0.1875,
+   "top1": false
+  },
+  "gene20_top5": [
+   "aines",
+   "itors",
+   "anners",
+   "osph",
+   "atives"
+  ],
+  "abla20": {
+   "rank": 28,
+   "prob": 0.007823764346539974,
+   "logit": 11.8125,
+   "top1": false
+  },
+  "abla20_top5": [
+   " drove",
+   " was",
+   "'s",
+   " just",
+   " crashed"
+  ],
+  "gene50": {
+   "rank": 85344,
+   "prob": 1.9439987397618097e-07,
+   "logit": 0.408203125,
+   "top1": false
+  },
+  "gene50_top5": [
+   "anners",
+   "aines",
+   "anes",
+   "atives",
+   "ains"
+  ],
+  "abla50": {
+   "rank": 266,
+   "prob": 0.0003814047377090901,
+   "logit": 8.1875,
+   "top1": false
+  },
+  "abla50_top5": [
+   "'s",
+   " just",
+   " drove",
+   " pl",
+   " was"
+  ]
+ },
+ {
+  "text": "She quickly ran to the",
+  "target": " door",
+  "target_token": " door",
+  "model_top1": " door",
+  "original": {
+   "rank": 1,
+   "prob": 0.06896527856588364,
+   "logit": 12.625,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 2006,
+   "prob": 3.123706119367853e-05,
+   "logit": 3.71875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…\n",
+   "…",
+   "……",
+   " She",
+   "…."
+  ],
+  "abla5": {
+   "rank": 58,
+   "prob": 0.0017073528142645955,
+   "logit": 8.8125,
+   "top1": false
+  },
+  "abla5_top5": [
+   ",",
+   ".",
+   " other",
+   ",",
+   "\n"
+  ],
+  "gene10": {
+   "rank": 9738,
+   "prob": 1.4152477888274007e-05,
+   "logit": 2.390625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…\n",
+   "…",
+   "……",
+   "…and",
+   " She"
+  ],
+  "abla10": {
+   "rank": 174,
+   "prob": 0.00025627471040934324,
+   "logit": 7.0625,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " ",
+   ",",
+   ".",
+   "\n"
+  ],
+  "gene20": {
+   "rank": 49434,
+   "prob": 1.8450454035701114e-06,
+   "logit": 0.6953125,
+   "top1": false
+  },
+  "gene20_top5": [
+   " audiences",
+   " activities",
+   " clients",
+   " catalogs",
+   "_coordinates"
+  ],
+  "abla20": {
+   "rank": 1048,
+   "prob": 1.905315184558276e-05,
+   "logit": 4.3125,
+   "top1": false
+  },
+  "abla20_top5": [
+   ",",
+   " ",
+   ".",
+   "\n",
+   " other"
+  ],
+  "gene50": {
+   "rank": 101691,
+   "prob": 2.8662296358561434e-07,
+   "logit": -0.8984375,
+   "top1": false
+  },
+  "gene50_top5": [
+   " academics",
+   " audiences",
+   " catalogs",
+   " practitioners",
+   " consumers"
+  ],
+  "abla50": {
+   "rank": 39040,
+   "prob": 3.098575618309951e-08,
+   "logit": -2.78125,
+   "top1": false
+  },
+  "abla50_top5": [
+   " ",
+   ",",
+   "\n",
+   " “",
+   " other"
+  ]
+ },
+ {
+  "text": "The sun rises in the",
+  "target": " east",
+  "target_token": " east",
+  "model_top1": " east",
+  "original": {
+   "rank": 1,
+   "prob": 0.5820443034172058,
+   "logit": 15.4375,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 556,
+   "prob": 0.00017898078658618033,
+   "logit": 3.515625,
+   "top1": false
+  },
+  "gene5_top5": [
+   "�",
+   " solar",
+   "….\n\n",
+   "…………",
+   " Gast"
+  ],
+  "abla5": {
+   "rank": 1,
+   "prob": 0.4790256917476654,
+   "logit": 14.5625,
+   "top1": true
+  },
+  "abla5_top5": [
+   " east",
+   " East",
+   " sky",
+   " west",
+   " morning"
+  ],
+  "gene10": {
+   "rank": 813,
+   "prob": 0.00014663492038380355,
+   "logit": 3.234375,
+   "top1": false
+  },
+  "gene10_top5": [
+   "….\n\n",
+   "�",
+   " solar",
+   " Haskell",
+   "…………"
+  ],
+  "abla10": {
+   "rank": 1,
+   "prob": 0.2907194495201111,
+   "logit": 13.6875,
+   "top1": true
+  },
+  "abla10_top5": [
+   " east",
+   " sky",
+   " morning",
+   " East",
+   " "
+  ],
+  "gene20": {
+   "rank": 1040,
+   "prob": 0.00012558815069496632,
+   "logit": 3.09375,
+   "top1": false
+  },
+  "gene20_top5": [
+   "….\n\n",
+   "�",
+   " Haskell",
+   " solar",
+   " Gast"
+  ],
+  "abla20": {
+   "rank": 3,
+   "prob": 0.07430586218833923,
+   "logit": 11.75,
+   "top1": false
+  },
+  "abla20_top5": [
+   " sky",
+   " morning",
+   " east",
+   " ",
+   " m"
+  ],
+  "gene50": {
+   "rank": 1690,
+   "prob": 9.069433144759387e-05,
+   "logit": 2.84375,
+   "top1": false
+  },
+  "gene50_top5": [
+   " Crom",
+   " Juliet",
+   " Cameron",
+   " Cody",
+   "….\n\n"
+  ],
+  "abla50": {
+   "rank": 100,
+   "prob": 0.0008847419521771371,
+   "logit": 7.46875,
+   "top1": false
+  },
+  "abla50_top5": [
+   " morning",
+   " ",
+   " sky",
+   " distance",
+   " m"
+  ]
+ },
+ {
+  "text": "The food was not bad, it was",
+  "target": " good",
+  "target_token": " good",
+  "model_top1": " just",
+  "original": {
+   "rank": 2,
+   "prob": 0.05966705456376076,
+   "logit": 15.0,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 54,
+   "prob": 0.0004420002514962107,
+   "logit": 3.9375,
+   "top1": false
+  },
+  "gene5_top5": [
+   "�",
+   " Haskell",
+   " jaw",
+   "….\n\n",
+   " thousand"
+  ],
+  "abla5": {
+   "rank": 13,
+   "prob": 0.011212135665118694,
+   "logit": 13.5,
+   "top1": false
+  },
+  "abla5_top5": [
+   " the",
+   " just",
+   " a",
+   " actually",
+   " not"
+  ],
+  "gene10": {
+   "rank": 19698,
+   "prob": 1.0580896741885226e-05,
+   "logit": 0.9921875,
+   "top1": false
+  },
+  "gene10_top5": [
+   ",",
+   "icas",
+   "antino",
+   " Haskell",
+   "ador"
+  ],
+  "abla10": {
+   "rank": 37,
+   "prob": 0.0027893567457795143,
+   "logit": 12.125,
+   "top1": false
+  },
+  "abla10_top5": [
+   " the",
+   " just",
+   " a",
+   " actually",
+   " in"
+  ],
+  "gene20": {
+   "rank": 2017,
+   "prob": 6.350563489831984e-05,
+   "logit": 3.09375,
+   "top1": false
+  },
+  "gene20_top5": [
+   "oooo",
+   "anol",
+   "ores",
+   "ately",
+   "oret"
+  ],
+  "abla20": {
+   "rank": 129,
+   "prob": 0.00024067725462373346,
+   "logit": 9.8125,
+   "top1": false
+  },
+  "abla20_top5": [
+   " the",
+   " just",
+   " in",
+   " a",
+   ","
+  ],
+  "gene50": {
+   "rank": 2984,
+   "prob": 4.768614599015564e-05,
+   "logit": 2.65625,
+   "top1": false
+  },
+  "gene50_top5": [
+   "oooo",
+   "ately",
+   "anol",
+   "://",
+   "aines"
+  ],
+  "abla50": {
+   "rank": 2193,
+   "prob": 2.0077775388926966e-06,
+   "logit": 4.6875,
+   "top1": false
+  },
+  "abla50_top5": [
+   " the",
+   ",",
+   " just",
+   " in",
+   " a"
+  ]
+ },
+ {
+  "text": "The boy who cried wolf finally",
+  "target": " got",
+  "target_token": " got",
+  "model_top1": " got",
+  "original": {
+   "rank": 1,
+   "prob": 0.24789030849933624,
+   "logit": 16.75,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 5197,
+   "prob": 1.4850214029138442e-05,
+   "logit": 3.34375,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…\n",
+   "…”",
+   "……",
+   "…",
+   "...\n"
+  ],
+  "abla5": {
+   "rank": 2,
+   "prob": 0.1399558186531067,
+   "logit": 15.25,
+   "top1": false
+  },
+  "abla5_top5": [
+   ",",
+   " got",
+   " gets",
+   " had",
+   " cried"
+  ],
+  "gene10": {
+   "rank": 2246,
+   "prob": 2.501349626982119e-05,
+   "logit": 3.40625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…\n",
+   "…”",
+   "……",
+   "…",
+   "…."
+  ],
+  "abla10": {
+   "rank": 4,
+   "prob": 0.052530862390995026,
+   "logit": 14.125,
+   "top1": false
+  },
+  "abla10_top5": [
+   " gets",
+   " cried",
+   ",",
+   " got",
+   " found"
+  ],
+  "gene20": {
+   "rank": 65759,
+   "prob": 1.4015643046150217e-06,
+   "logit": -1.0234375,
+   "top1": false
+  },
+  "gene20_top5": [
+   ",",
+   "://",
+   ",\n",
+   "uu",
+   ","
+  ],
+  "abla20": {
+   "rank": 12,
+   "prob": 0.017486972734332085,
+   "logit": 12.5,
+   "top1": false
+  },
+  "abla20_top5": [
+   " gets",
+   " cried",
+   " succeeds",
+   " convinced",
+   " meets"
+  ],
+  "gene50": {
+   "rank": 29190,
+   "prob": 4.860396529693389e-06,
+   "logit": 0.53125,
+   "top1": false
+  },
+  "gene50_top5": [
+   "://",
+   "urch",
+   "ately",
+   "osoph",
+   "oooo"
+  ],
+  "abla50": {
+   "rank": 235,
+   "prob": 0.0003646416880656034,
+   "logit": 8.1875,
+   "top1": false
+  },
+  "abla50_top5": [
+   " meets",
+   " cried",
+   " gets",
+   ",",
+   " convin"
+  ]
+ },
+ {
+  "text": "The committee decided to postpone the",
+  "target": " vote",
+  "target_token": " vote",
+  "model_top1": " meeting",
+  "original": {
+   "rank": 4,
+   "prob": 0.021898243576288223,
+   "logit": 10.125,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 109877,
+   "prob": 2.370239400306673e-07,
+   "logit": -1.15625,
+   "top1": false
+  },
+  "gene5_top5": [
+   "ules",
+   "omorphic",
+   "�",
+   "uzzle",
+   "�"
+  ],
+  "abla5": {
+   "rank": 173,
+   "prob": 0.0001431006530765444,
+   "logit": 5.90625,
+   "top1": false
+  },
+  "abla5_top5": [
+   " ",
+   " “",
+   ",",
+   " \"",
+   "\n"
+  ],
+  "gene10": {
+   "rank": 127055,
+   "prob": 7.489054709708398e-09,
+   "logit": -3.296875,
+   "top1": false
+  },
+  "gene10_top5": [
+   "aines",
+   "antes",
+   "ores",
+   "ules",
+   "atives"
+  ],
+  "abla10": {
+   "rank": 582,
+   "prob": 1.774938755261246e-05,
+   "logit": 3.96875,
+   "top1": false
+  },
+  "abla10_top5": [
+   " ",
+   " “",
+   ",",
+   " \"",
+   "\n"
+  ],
+  "gene20": {
+   "rank": 127764,
+   "prob": 3.6870397845945035e-09,
+   "logit": -4.125,
+   "top1": false
+  },
+  "gene20_top5": [
+   "anol",
+   "anes",
+   "aines",
+   "ores",
+   "oles"
+  ],
+  "abla20": {
+   "rank": 3269,
+   "prob": 2.5682679734018166e-06,
+   "logit": 1.6796875,
+   "top1": false
+  },
+  "abla20_top5": [
+   " ",
+   " “",
+   " \"",
+   "\n",
+   " "
+  ],
+  "gene50": {
+   "rank": 128081,
+   "prob": 2.1850661280353734e-09,
+   "logit": -4.6875,
+   "top1": false
+  },
+  "gene50_top5": [
+   "omorphic",
+   "anol",
+   "osph",
+   "oles",
+   "ores"
+  ],
+  "abla50": {
+   "rank": 45836,
+   "prob": 6.424057286125162e-09,
+   "logit": -4.5625,
+   "top1": false
+  },
+  "abla50_top5": [
+   " ",
+   " “",
+   " \"",
+   "\n",
+   " ‘"
+  ]
+ },
+ {
+  "text": "During the thunderstorm, the lights",
+  "target": " of",
+  "target_token": " of",
+  "model_top1": " went",
+  "original": {
+   "rank": 4,
+   "prob": 0.06448832154273987,
+   "logit": 16.5,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 97,
+   "prob": 0.00045159657020121813,
+   "logit": 5.875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…\n",
+   "…",
+   "….",
+   "……",
+   "…”"
+  ],
+  "abla5": {
+   "rank": 11,
+   "prob": 0.014163711108267307,
+   "logit": 14.5,
+   "top1": false
+  },
+  "abla5_top5": [
+   " went",
+   " flick",
+   " go",
+   " in",
+   " were"
+  ],
+  "gene10": {
+   "rank": 263,
+   "prob": 0.00027501568547450006,
+   "logit": 4.3125,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…\n",
+   "…",
+   "….",
+   "”",
+   "…”"
+  ],
+  "abla10": {
+   "rank": 13,
+   "prob": 0.007052939850836992,
+   "logit": 13.4375,
+   "top1": false
+  },
+  "abla10_top5": [
+   " flick",
+   " went",
+   " go",
+   " in",
+   " were"
+  ],
+  "gene20": {
+   "rank": 959,
+   "prob": 0.0001289665378862992,
+   "logit": 2.90625,
+   "top1": false
+  },
+  "gene20_top5": [
+   ",",
+   " ‘",
+   " “",
+   "”",
+   ","
+  ],
+  "abla20": {
+   "rank": 66,
+   "prob": 0.0010468849213793874,
+   "logit": 11.1875,
+   "top1": false
+  },
+  "abla20_top5": [
+   " went",
+   " flick",
+   " go",
+   " suddenly",
+   " dim"
+  ],
+  "gene50": {
+   "rank": 1635,
+   "prob": 8.900355169316754e-05,
+   "logit": 2.5625,
+   "top1": false
+  },
+  "gene50_top5": [
+   ",",
+   " the",
+   ",\n",
+   ",",
+   ",\n\n"
+  ],
+  "abla50": {
+   "rank": 634,
+   "prob": 3.658419882413e-05,
+   "logit": 7.09375,
+   "top1": false
+  },
+  "abla50_top5": [
+   " flick",
+   " went",
+   " go",
+   " dim",
+   " suddenly"
+  ]
+ },
+ {
+  "text": "The movie was thrilling but also",
+  "target": " sad",
+  "target_token": " sad",
+  "model_top1": " very",
+  "original": {
+   "rank": 4,
+   "prob": 0.03776238486170769,
+   "logit": 14.6875,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 2205,
+   "prob": 7.960463699419051e-05,
+   "logit": 1.6875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "oooo",
+   " Haskell",
+   "oooooooo",
+   "ooo",
+   " thousand"
+  ],
+  "abla5": {
+   "rank": 22,
+   "prob": 0.0039819832891225815,
+   "logit": 11.3125,
+   "top1": false
+  },
+  "abla5_top5": [
+   " a",
+   ",",
+   " had",
+   " very",
+   " I"
+  ],
+  "gene10": {
+   "rank": 14969,
+   "prob": 1.3378198673308361e-05,
+   "logit": 0.59765625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "iana",
+   "aaaa",
+   " Haskell",
+   "oooo",
+   "aaaaaaaa"
+  ],
+  "abla10": {
+   "rank": 90,
+   "prob": 0.000790842343121767,
+   "logit": 9.75,
+   "top1": false
+  },
+  "abla10_top5": [
+   " a",
+   ",",
+   " had",
+   " very",
+   " I"
+  ],
+  "gene20": {
+   "rank": 15761,
+   "prob": 1.2729092304653022e-05,
+   "logit": 0.7109375,
+   "top1": false
+  },
+  "gene20_top5": [
+   "aaaa",
+   "aaaaaaaa",
+   "ivan",
+   " Haskell",
+   "aa"
+  ],
+  "abla20": {
+   "rank": 511,
+   "prob": 7.870754052419215e-05,
+   "logit": 7.25,
+   "top1": false
+  },
+  "abla20_top5": [
+   " a",
+   ",",
+   " had",
+   " very",
+   " I"
+  ],
+  "gene50": {
+   "rank": 1141,
+   "prob": 0.00010284055315423757,
+   "logit": 3.3125,
+   "top1": false
+  },
+  "gene50_top5": [
+   " Angeles",
+   "anol",
+   "ane",
+   "aaaa",
+   "anes"
+  ],
+  "abla50": {
+   "rank": 22163,
+   "prob": 8.190387745798944e-08,
+   "logit": 0.5859375,
+   "top1": false
+  },
+  "abla50_top5": [
+   " a",
+   ",",
+   " very",
+   " had",
+   " I"
+  ]
+ },
+ {
+  "text": "The recipe calls for two cups of",
+  "target": " sugar",
+  "target_token": " sugar",
+  "model_top1": " flour",
+  "original": {
+   "rank": 2,
+   "prob": 0.05623951926827431,
+   "logit": 14.3125,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 17659,
+   "prob": 7.694447958783712e-06,
+   "logit": 1.25,
+   "top1": false
+  },
+  "gene5_top5": [
+   " attributes",
+   " ingredients",
+   " alternatives",
+   " qualities",
+   " techniques"
+  ],
+  "abla5": {
+   "rank": 74,
+   "prob": 0.0020337107125669718,
+   "logit": 10.0,
+   "top1": false
+  },
+  "abla5_top5": [
+   " but",
+   " all",
+   " ",
+   " “",
+   " "
+  ],
+  "gene10": {
+   "rank": 78207,
+   "prob": 5.48564855762379e-07,
+   "logit": -0.8671875,
+   "top1": false
+  },
+  "gene10_top5": [
+   "hr",
+   "re",
+   "pt",
+   "dd",
+   "ST"
+  ],
+  "abla10": {
+   "rank": 273,
+   "prob": 0.0003084407071582973,
+   "logit": 8.0625,
+   "top1": false
+  },
+  "abla10_top5": [
+   " but",
+   " ",
+   " “",
+   " ",
+   " all"
+  ],
+  "gene20": {
+   "rank": 72771,
+   "prob": 6.964885415072786e-07,
+   "logit": -0.62109375,
+   "top1": false
+  },
+  "gene20_top5": [
+   "hr",
+   "dd",
+   "DD",
+   "pt",
+   "re"
+  ],
+  "abla20": {
+   "rank": 1433,
+   "prob": 1.9014940335182473e-05,
+   "logit": 5.09375,
+   "top1": false
+  },
+  "abla20_top5": [
+   " ",
+   " but",
+   " “",
+   " all",
+   " "
+  ],
+  "gene50": {
+   "rank": 115548,
+   "prob": 1.3966976553092536e-07,
+   "logit": -1.3359375,
+   "top1": false
+  },
+  "gene50_top5": [
+   "gi",
+   "osph",
+   "ores",
+   "Directed",
+   "zie"
+  ],
+  "abla50": {
+   "rank": 47138,
+   "prob": 1.2122246317858298e-08,
+   "logit": -2.5,
+   "top1": false
+  },
+  "abla50_top5": [
+   " ",
+   " but",
+   " “",
+   " ",
+   " un"
+  ]
+ },
+ {
+  "text": "To solve the equation, one must first",
+  "target": " simplify",
+  "target_token": " simplify",
+  "model_top1": " isolate",
+  "original": {
+   "rank": 6,
+   "prob": 0.026472164317965508,
+   "logit": 15.5,
+   "top1": false
+  },
+  "gene5": {
+   "rank": 127050,
+   "prob": 2.454021652553706e-09,
+   "logit": -3.453125,
+   "top1": false
+  },
+  "gene5_top5": [
+   "alan",
+   "aris",
+   "alin",
+   "iar",
+   "idas"
+  ],
+  "abla5": {
+   "rank": 65,
+   "prob": 0.0019556644838303328,
+   "logit": 10.125,
+   "top1": false
+  },
+  "abla5_top5": [
+   ",",
+   " ",
+   " find",
+   " \"",
+   " of"
+  ],
+  "gene10": {
+   "rank": 128069,
+   "prob": 1.3289935818505683e-09,
+   "logit": -4.84375,
+   "top1": false
+  },
+  "gene10_top5": [
+   "idas",
+   "inea",
+   "aci",
+   "inia",
+   "iability"
+  ],
+  "abla10": {
+   "rank": 205,
+   "prob": 8.851969323586673e-05,
+   "logit": 8.1875,
+   "top1": false
+  },
+  "abla10_top5": [
+   ",",
+   " \"",
+   " ",
+   " “",
+   " "
+  ],
+  "gene20": {
+   "rank": 127979,
+   "prob": 1.6805734581737397e-09,
+   "logit": -4.71875,
+   "top1": false
+  },
+  "gene20_top5": [
+   "idas",
+   "aci",
+   "ami",
+   "anca",
+   "anol"
+  ],
+  "abla20": {
+   "rank": 1022,
+   "prob": 6.0256393226154614e-06,
+   "logit": 5.125,
+   "top1": false
+  },
+  "abla20_top5": [
+   ",",
+   " ",
+   " \"",
+   " ",
+   "\n"
+  ],
+  "gene50": {
+   "rank": 128028,
+   "prob": 9.432650216467664e-10,
+   "logit": -5.15625,
+   "top1": false
+  },
+  "gene50_top5": [
+   "atives",
+   "antine",
+   "acies",
+   "ativity",
+   "aters"
+  ],
+  "abla50": {
+   "rank": 30439,
+   "prob": 1.8677170032788126e-08,
+   "logit": -1.15625,
+   "top1": false
+  },
+  "abla50_top5": [
+   ",",
+   "\n",
+   " ",
+   " \"",
+   " "
+  ]
+ },
+ {
+  "text": "Alice gave Bob the book because she",
+  "target": " wanted",
+  "target_token": " wanted",
+  "model_top1": " wanted",
+  "original": {
+   "rank": 1,
+   "prob": 0.12206044793128967,
+   "logit": 15.1875,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 25287,
+   "prob": 4.873726084042573e-06,
+   "logit": 1.1875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "agg",
+   "…\n",
+   ",",
+   "…",
+   "in"
+  ],
+  "abla5": {
+   "rank": 6,
+   "prob": 0.03606926277279854,
+   "logit": 13.0625,
+   "top1": false
+  },
+  "abla5_top5": [
+   " knew",
+   " liked",
+   " was",
+   " loved",
+   " loves"
+  ],
+  "gene10": {
+   "rank": 25752,
+   "prob": 4.018596882815473e-06,
+   "logit": 1.65625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "ci",
+   "agg",
+   "ys",
+   "ct",
+   "iz"
+  ],
+  "abla10": {
+   "rank": 15,
+   "prob": 0.013538808561861515,
+   "logit": 11.6875,
+   "top1": false
+  },
+  "abla10_top5": [
+   " was",
+   " knew",
+   " loved",
+   " is",
+   " liked"
+  ],
+  "gene20": {
+   "rank": 30353,
+   "prob": 3.3179831007146277e-06,
+   "logit": 1.359375,
+   "top1": false
+  },
+  "gene20_top5": [
+   "agg",
+   "ci",
+   "agi",
+   "aci",
+   "ice"
+  ],
+  "abla20": {
+   "rank": 40,
+   "prob": 0.0024469485506415367,
+   "logit": 9.9375,
+   "top1": false
+  },
+  "abla20_top5": [
+   " was",
+   " loves",
+   " loved",
+   ",",
+   " is"
+  ],
+  "gene50": {
+   "rank": 84682,
+   "prob": 5.234907689555257e-07,
+   "logit": -0.4140625,
+   "top1": false
+  },
+  "gene50_top5": [
+   "ci",
+   "agg",
+   "ml",
+   "aci",
+   "imu"
+  ],
+  "abla50": {
+   "rank": 738,
+   "prob": 3.3768465073080733e-05,
+   "logit": 5.375,
+   "top1": false
+  },
+  "abla50_top5": [
+   " was",
+   ",",
+   " loves",
+   " knew",
+   " is"
+  ]
+ },
+ {
+  "text": "If I had studied harder, I",
+  "target": " would",
+  "target_token": " would",
+  "model_top1": " would",
+  "original": {
+   "rank": 1,
+   "prob": 0.46760284900665283,
+   "logit": 20.75,
+   "top1": true
+  },
+  "gene5": {
+   "rank": 63,
+   "prob": 0.0006640792125836015,
+   "logit": 7.46875,
+   "top1": false
+  },
+  "gene5_top5": [
+   "…",
+   "…\n",
+   "……",
+   "….",
+   "…”"
+  ],
+  "abla5": {
+   "rank": 1,
+   "prob": 0.34193310141563416,
+   "logit": 18.625,
+   "top1": true
+  },
+  "abla5_top5": [
+   " would",
+   " could",
+   " might",
+   " wouldn",
+   "’d"
+  ],
+  "gene10": {
+   "rank": 91,
+   "prob": 0.00043839376303367317,
+   "logit": 6.625,
+   "top1": false
+  },
+  "gene10_top5": [
+   "…",
+   "…\n",
+   "……",
+   ",",
+   "…."
+  ],
+  "abla10": {
+   "rank": 1,
+   "prob": 0.24564895033836365,
+   "logit": 17.625,
+   "top1": true
+  },
+  "abla10_top5": [
+   " would",
+   " wouldn",
+   " could",
+   "’d",
+   "'d"
+  ],
+  "gene20": {
+   "rank": 467,
+   "prob": 0.00012718439393211156,
+   "logit": 4.5,
+   "top1": false
+  },
+  "gene20_top5": [
+   ",",
+   "…",
+   "uu",
+   "…\n",
+   ","
+  ],
+  "abla20": {
+   "rank": 2,
+   "prob": 0.15790735185146332,
+   "logit": 16.625,
+   "top1": false
+  },
+  "abla20_top5": [
+   " wouldn",
+   " would",
+   " could",
+   "’d",
+   " might"
+  ],
+  "gene50": {
+   "rank": 139,
+   "prob": 0.000626611988991499,
+   "logit": 6.09375,
+   "top1": false
+  },
+  "gene50_top5": [
+   ",",
+   "…",
+   "…\n",
+   "uu",
+   "\n"
+  ],
+  "abla50": {
+   "rank": 7,
+   "prob": 0.03451364487409592,
+   "logit": 13.8125,
+   "top1": false
+  },
+  "abla50_top5": [
+   " wouldn",
+   " probably",
+   " could",
+   " might",
+   "'d"
+  ]
+ }
+]

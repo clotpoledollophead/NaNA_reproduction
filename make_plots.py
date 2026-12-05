@@ -94,7 +94,7 @@ print('figures written to', F)
 
 # SAE / transcoder comparison (paper Fig. 7), one figure per layer that has results
 CMP = {'MLP neurons': ('#7a7a7a', '-', 'o'), 'DEU (NaNA)': ('#2a6fdb', '-', 's'), 'Transcoder': ('#e08a1e', '-', '^'),
-       'SAE (TopK)': ('#2f9e6e', '-', 'D'), 'Random DEU': ('#2a6fdb', '--', '')}
+       'SAE (TopK)': ('#2f9e6e', '-', 'D'), 'SAE': ('#2f9e6e', '-', 'D'), 'Random DEU': ('#2a6fdb', '--', '')}
 for path in sorted(R.glob('X4_sae_tc_L*.json')):
     x4 = json.loads(path.read_text())
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
@@ -106,7 +106,7 @@ for path in sorted(R.glob('X4_sae_tc_L*.json')):
             ax.plot([r['k'] for r in rows], [r['top1_acc'] for r in rows], ls, color=c, marker=mk or None, ms=4,
                     lw=1.8, label=m)
         refs = {}
-        for name, ls in (('Full MLP', ':'), ('Zero MLP (lower)', ':'), ('Full Transcoder', '-.'), ('Full SAE (TopK)', '-.')):
+        for name, ls in (('Full MLP', ':'), ('Zero MLP (lower)', ':'), ('Full Transcoder', '-.'), ('Full SAE (TopK)', '-.'), ('Full SAE', '-.')):
             if name in x4['upper']:
                 v = round(x4['upper'][name]['top1_acc'], 3)
                 ax.axhline(v, color='#999999', lw=0.9, ls=ls)

@@ -45,11 +45,14 @@ class NaNA:
                       else AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype)).to(device).eval()
         del probe
         cfg = self.model.config
-        assert cfg.tie_word_embeddings, 'SCA uses W_emb[target] as the unembedding row; needs tied embeddings'
+        self.tied = bool(cfg.tie_word_embeddings)
         self.layers = self.model.transformer.h if self.arch == 'gpt2' else self.model.model.layers
         self.kinds = ('down', 'up') if self.arch == 'gpt2' else ('down', 'up', 'gate')
         self.n_layers = len(self.layers)
-        self.W_E = self.model.get_input_embeddings().weight.detach().float()  # [V, d]
+        self.W_E = self.model.get_input_embeddings().weight.detach().float()  # [V, d] input side (detectors)
+        # Output side (effectors, SCA's t*): the unembedding. Same tensor when embeddings are tied (GPT-2, Qwen3);
+        # Llama-3 unties them, and SCA's c_i is the direct target-logit contribution only with the unembedding row.
+        self.W_U = self.W_E if self.tied else self.model.get_output_embeddings().weight.detach().float()
         self._svd = {}
 
     # ---------------------------------------------------------------- weights / SVD
@@ -111,7 +114,7 @@ class NaNA:
         """Return detector d, effector e, contribution c (each [r])."""
         U, S, Vh = self.svd(layer)
         d = S * (Vh @ z)
-        e = self.W_E[target_id] @ U
+        e = self.W_U[target_id] @ U
         return d, e, d * e
 
     def top_subspaces(self, c, k):
@@ -178,7 +181,7 @@ class NaNA:
         out = []
         for i in indices:
             vec = U[:, i] if kind == 'down' else Vh[i]
-            sc = self.W_E @ vec
+            sc = (self.W_U if kind == 'down' else self.W_E) @ vec
             out.append({'subspace': int(i) + 1, 'sigma': float(S[i]),
                         'positive': self.top_tokens(sc, k, ascii_only),
                         'negative': [(t, -v) for t, v in self.top_tokens(-sc, k, ascii_only)]})

@@ -24,7 +24,7 @@ from nana_qwen import NaNA, default_layers, seeded_random_idx, setup_env
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / 'code' / 'dataset'  # clone of github.com/minxue29031/NaNA next to this repository
 OUT = ROOT / os.environ.get('NANA_RESULTS', 'results')
-KS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100]
+KS = [int(k) for k in os.environ.get('NANA_KS', '1,2,3,5,10,15,20,30,50,100').split(',')]  # override for wide models
 
 ANCHORS = [  # paper Table 8
     ('The cat looks very', ' happy'), ('Code snippet: for i in range(5): print', '('),
@@ -125,7 +125,7 @@ def e3_scale(nn, args):
            'effector': nn.interpret(layer, 'down', [i], k=20)[0], 'alphas': {}}
     for a in [-8, -4, -2, -1, 0, 1, 2, 4, 8]:
         f = nn.scale_fn(layer, i, a)
-        lens = nn.W_E @ f(z[layer][None])[0]          # logit lens of the modified MLP output (official code)
+        lens = nn.W_U @ f(z[layer][None])[0]          # logit lens of the modified MLP output (official code)
         lg = nn.run_with(text, {layer: f})
         res['alphas'][a] = {'mlp_lens_top15': nn.top_tokens(lens, 15), 'model_top15': nn.top_tokens(lg, 15),
                             'target': nn.target_stats(lg, tid)}

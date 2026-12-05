@@ -1,0 +1,186 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.43it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.44it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.46it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.03it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 106.11it/s]
+===== x1_cost =====
+{
+ "resident_GB(model bf16 + fp32 embedding copy)": 18.8717098236084,
+ "full_interp_down_L20": {
+  "subspaces": 4096,
+  "svd_seconds": 2.048328161239624,
+  "total_seconds": 12.760882139205933,
+  "peak_extra_GB": 1.0000157356262207
+ },
+ "full_interp_up_L20": {
+  "subspaces": 4096,
+  "svd_seconds": 2.022742986679077,
+  "total_seconds": 12.639561891555786,
+  "peak_extra_GB": 1.0079503059387207
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 23,
+  "extraction_seconds_incl_svd": 46.73268008232117,
+  "total_seconds": 47.93309688568115,
+  "peak_extra_GB": 7.1981635093688965
+ }
+}
+saved X1_cost
+===== x2_posdir =====
+L30 SP4095 sign-1 z=2.08 [' and', ' the', ' a', ' in', ' as', ' to', ' an', ' for', ' or', ' of', '1', ' at']
+L25 SP4093 sign-1 z=2.00 [' aforementioned', ' downright', ' madd', 'INCLUDED', ' just', ' goofy', ' infinitely', ' delight', ' upside', ' incom', ' unmistak', '/me']
+L30 SP4096 sign-1 z=1.95 [' diligent', ' today', ' upbeat', ' wish', ' dread', ' swear', ' ecstatic', ' eup', ' filthy', 'ieber', ' emin', ' this']
+L27 SP4091 sign-1 z=1.91 [' and', ' in', '<|end_of_text|>', ' of', ' at', ' or', ' to', ' on', ' h', '1', ' s', ' en']
+L21 SP4091 sign-1 z=1.84 ['<|end_of_text|>', ' in', ' at', ' as', ' en', ' c', ' per', ' to', ' aforementioned', ' sim', ' or', ' forever']
+L30 SP4093 sign+1 z=1.83 [' and', '1', ' the', '2', ' in', ' a', ' is', ' to', ' as', ' for', ' I', ' of']
+L18 SP4095 sign-1 z=1.83 [' and', ' aforementioned', ' in', '<|end_of_text|>', ' just', ' at', ' a', ' to', ' not', ' c', ' s', '(and']
+L31 SP8 sign+1 z=1.82 [' drop', ' solve', ' fix', ' pull', ' squeeze', ' smash', ' fend', ' replace', ' shove', ' bring', ' save', ' stay']
+-16 [',', ' (', ' ', ' d', ' divided', ' "', ' g', '_________________\n\n'] | model [' happy', ',', ' cute', ' much', ' sad', ' good', ' similar', ' comfortable']
+-8 ['_________________\n\n', ' --------------------------------------------------------------------------\n', '!!!!\n\n', ' obed', '.Dictionary', ' stron', '_OCCURRED', '.Serial'] | model [' happy', ' cute', ' much', ' sad', ' comfortable', ' similar', ' relaxed', ' nice']
+-4 ['_________________\n\n', '!!!!\n\n', ' --------------------------------------------------------------------------\n', '_OCCURRED', ' obed', '.Serial', '.Formatter', ' stron'] | model [' happy', ' cute', ' much', ' comfortable', ' relaxed', ' sad', ' similar', ' nice']
+-2 ['_________________\n\n', '!!!!\n\n', ' --------------------------------------------------------------------------\n', '_OCCURRED', ' obed', '.Formatter', '.Serial', ' stron'] | model [' happy', ' cute', ' much', ' relaxed', ' comfortable', ' sad', ' similar', ' nice']
+0 ['_________________\n\n', '!!!!\n\n', ' --------------------------------------------------------------------------\n', '_OCCURRED', '.Formatter', ' obed', '.Serial', ' lidi'] | model [' happy', ' cute', ' much', ' comfortable', ' relaxed', ' sad', ' similar', ' nice']
+2 ['_________________\n\n', '!!!!\n\n', '_OCCURRED', ' --------------------------------------------------------------------------\n', '.Formatter', '.Serial', ' obed', ' lidi'] | model [' cute', ' happy', ' much', ' relaxed', ' comfortable', ' sad', ' similar', ' nice']
+4 ['_________________\n\n', '!!!!\n\n', '_OCCURRED', ' --------------------------------------------------------------------------\n', '.Formatter', '.Serial', '��', ' obed'] | model [' cute', ' happy', ' much', ' relaxed', ' comfortable', ' nice', ' sad', ' similar']
+8 ['!!!!\n\n', '_________________\n\n', '_OCCURRED', ' --------------------------------------------------------------------------\n', '��', '.Formatter', 'podob', '---</'] | model [' cute', ' happy', ' much', ' relaxed', ' comfortable', ' nice', ' pleased', ' sad']
+16 ['!!!!\n\n', '_OCCURRED', 'podob', '��', '_________________\n\n', '.MixedReality', 'jedn', '!\n\n\n\n'] | model [' cute', ' much', ' happy', ' relaxed', ' comfortable', ' nice', ' pleased', ' pretty']
+saved X2_posdir
+===== x3_norms =====
+{
+ "embedding_norm": {
+  "mean": 0.8644216656684875,
+  "p50": 0.8571915626525879,
+  "p99": 1.1582164764404297,
+  "max": 1.7390848398208618
+ },
+ "most_repeated_tokens": [
+  {
+   "token": " in",
+   "times": 19,
+   "norm": 0.5405691266059875,
+   "norm_percentile": 0.006939246319234371
+  },
+  {
+   "token": ".DropDown",
+   "times": 17,
+   "norm": 1.0868943929672241,
+   "norm_percentile": 0.9561501741409302
+  },
+  {
+   "token": ".Dictionary",
+   "times": 15,
+   "norm": 0.9949459433555603,
+   "norm_percentile": 0.8519913554191589
+  },
+  {
+   "token": "_exempt",
+   "times": 13,
+   "norm": 1.1401112079620361,
+   "norm_percentile": 0.9844529628753662
+  },
+  {
+   "token": ".Currency",
+   "times": 12,
+   "norm": 0.882774293422699,
+   "norm_percentile": 0.582826554775238
+  },
+  {
+   "token": ".Serial",
+   "times": 12,
+   "norm": 0.9822043776512146,
+   "norm_percentile": 0.8290060758590698
+  },
+  {
+   "token": ",eg",
+   "times": 12,
+   "norm": 1.1280592679977417,
+   "norm_percentile": 0.9796032905578613
+  },
+  {
+   "token": "#ad",
+   "times": 11,
+   "norm": 1.1751362085342407,
+   "norm_percentile": 0.9934895634651184
+  },
+  {
+   "token": ".Reporting",
+   "times": 11,
+   "norm": 1.0890628099441528,
+   "norm_percentile": 0.9575926065444946
+  },
+  {
+   "token": ":UIAlert",
+   "times": 10,
+   "norm": 1.152464747428894,
+   "norm_percentile": 0.988421618938446
+  },
+  {
+   "token": ".Formatter",
+   "times": 9,
+   "norm": 1.1231273412704468,
+   "norm_percentile": 0.9771082997322083
+  },
+  {
+   "token": "#ab",
+   "times": 8,
+   "norm": 1.1893296241760254,
+   "norm_percentile": 0.9957194924354553
+  },
+  {
+   "token": "-wsj",
+   "times": 8,
+   "norm": 1.114220380783081,
+   "norm_percentile": 0.9728901386260986
+  },
+  {
+   "token": "UpInside",
+   "times": 8,
+   "norm": 1.1809476613998413,
+   "norm_percentile": 0.9944642186164856
+  },
+  {
+   "token": "\\Migration",
+   "times": 8,
+   "norm": 1.1058924198150635,
+   "norm_percentile": 0.9681963920593262
+  }
+ ]
+}
+L9 SP1 cos+ [' applauded', ' crave', ' eagerly', ' stumble', ' cautiously', ' enthusiastically', ' startling', ' admired', ' stumbled', ' applaud', ' protested', ' admire'] 
+        cos- ['\xa0in', ' climbing', ',and', ' sparking', '\tin', ' replacing', '_d', ' presenting', ' Bringing', ' sharing', ',but', ',in']
+L9 SP9 cos+ [' Philly', 'athing', ' FormBuilder', '.IsEnabled', 'roud', 'retched', 'const', ' sts', ' Volvo', 'atically', "'er", ' deserves'] 
+        cos- [' Band', ' genuine', '.Inter', ' sleeve', 'Band', ' Lifetime', ' Eli', ' knockout', ' Peace', ' Sleeve', ' sleeves', ' stripping']
+L9 SP21 cos+ ['ucumber', 'redits', '_UDP', ' Hiro', '.Yellow', 'logged', '_OR', 'ainless', '_nc', 'setCellValue', ' entr', ' DA'] 
+        cos- [' Dok', ' Stark', '9', '14', '8', ' corners', 'Ex', 'private', '407', ' private', 'pe', '330']
+L9 SP26 cos+ [' Greenland', 'UR', ' turquoise', 'bara', '324', ' enjoys', ' passer', ' drib', 'they', ' zm', 'JS', ' Managing'] 
+        cos- [' Endpoint', 'endency', 'ornecedor', 'KY', 'ghan', 'iske', ' passive', '.nodes', 'ishlist', ' phy', ' gum', '/modules']
+L15 SP1 cos+ [' crave', ' enthusiastically', ' effortlessly', ' stumbled', ' applauded', ' diligently', ' stumble', '.createParallelGroup', ' eagerly', ' diligent', ' impeccable', 'MMdd'] 
+        cos- ['\xa0in', ',in', ' levitra', ' cialis', '\tin', ' qi', ',int', '\xa0p', ',and', ' Bringing', ',U', ',event']
+L15 SP30 cos+ [' Palo', 'overrides', "'class", '.fixture', 'debit', ' tunes', 'teborg', ' nearing', "'I", '_cred', ' salon', ' correctamente'] 
+        cos- ['Choose', ' fuse', ' choose', 'onth', 'ocs', ' latitude', ' receivers', ' Recording', 'ivo', 'irlines', ' recipient', ' disciples']
+L15 SP1412 cos+ [' grows', 'fk', ' growing', ' grow', ' ire', ' database', ' Cross', ' plain', ' balloon', 'sem', 'Growing', ' grew'] 
+        cos- [' permutations', ' pendant', ' campaigners', ' vot', ' Simulation', 'aters', 'callable', 'Simulation', ' vat', '.findall', 'onclick', '_BO']
+L15 SP374 cos+ [' utilities', ' spark', ' GOT', ' Root', ' ROOT', '\trequire', ' whole', ' OM', ' UTIL', ' drivers', ' ami', ' utils'] 
+        cos- ['strip', ' setInput', 'inux', ' bloodstream', ' nanoparticles', ' contends', 'doctor', ' Symptoms', 'ffi', '=pd', '.firebase', ' surgeries']
+L20 SP1 cos+ [' ironically', '\xa0in', ' Particularly', ' enthusiastically', ' immensely', ' consciously', ' passionately', ' rightfully', ' hardships', ' densely', ' ostensibly', ' flawless'] 
+        cos- ['.Currency', '.Dictionary', '.DropDown', '.accounts', '.Serial', '_redis', '.partial', '.attachment', ',eg', '.Driver', '.IsEmpty', '.Orientation']
+L20 SP10 cos+ [' Kons', ' elephant', '(localStorage', ' peoples', '\\Exceptions', ' twentieth', ' Taiwanese', 'straints', ' fur', ' merger', ' Ik', ' Kub'] 
+        cos- ['sprites', 'ilver', 'OPS', 'pip', 'edicine', ' beans', '.One', 'mist', '(ident', '.bad', ' geomet', ' Civilization']
+L20 SP11 cos+ ['onio', '.IsSuccess', ' toDate', 'Registered', ' Shaun', '-equipped', '.Memory', 'ienza', ' unle', 'encv', '981', '691'] 
+        cos- [' this', ' numerous', ' questa', ' retrieval', ' things', ' several', ' myriad', ' takeover', 'agan', ' coupled', ' it', '100']
+L20 SP4 cos+ ['Stick', ' lem', ' esta', ' glamorous', ' dessa', "'d", "'r", 'Dim', 'imating', ' handset', '.assertEqual', ' ilgili'] 
+        cos- [' JW', ' Ivy', ' RANDOM', ' adjoining', ' mish', ' perfected', ' Rencontre', ' wrongly', 'ACTION', 'erro', 'please', ' parchment']
+L25 SP146 cos+ ['\tal', ' Tiffany', ' Alaska', ' Algebra', ' cervical', ' alk', 'ismo', '_AL', '(av', "'al", ' evolved', '_DE'] 
+        cos- ['Top', ' Top', '-top', ' TOP', ' D', '_top', ' top', ' Six', '\xa0D', 'ET', ' Ig', 'top']
+L25 SP108 cos+ ['six', 'Six', ' ten', ' Mac', '-six', ' Six', ' Macro', '_mac', ' mac', ' six', ' Ten', ' Elo'] 
+        cos- ['Re', ' Re', 'At', 'Sh', '_Re', '.Re', ' At', '-Re', ' Rebecca', 're', '\\Repository', 'Se']
+L25 SP2432 cos+ [' Heller', ' intrigued', ' worried', '-available', ' remembered', ' curse', '.setEmail', '.End', 'brush', ' hailed', ' forgot', 'azioni'] 
+        cos- [' certains', ' Sund', ' Project', ' Tor', 'Project', ' certain', 'iset', 'app', ' revision', ' revolving', ' Pell', 'Revision']
+L25 SP469 cos+ [' never', '_sat', 'yyy', ' nice', ' thoughts', 'criptor', ' nunca', ' clinicians', ' Hills', ' abandon', ' vets', ' Notes'] 
+        cos- [' imagePath', ' Hospital', '.handle', ' hospital', 'ires', 'die', 'Long', ' apprent', ' Libraries', '<Long', '_sn', 'dent']
+L31 SP1 cos+ [' zvuky', ' naprost', '.DropDown', ' vybav', '_redis', '.Currency', '.Dictionary', ' onemoc', ' dlouhodob', '.Reporting', ' soubor', '.getElements'] 
+        cos- ['\xa0in', '.The', '<|end_of_text|>', '.S', '.A', '.J', ' and', "'s", '.H', '.It', 'The', '.I']
+L31 SP5 cos+ [' files', ' products', ' tools', ' movies', ' items', ' devices', ' messages', ' stories', ' resources', ' services', ' games', ' images'] 
+        cos- ['afb', 'edeyse', 'bfd', ' belirlen', ' uygu', 'efd', 'acf', ' hexatrigesimal', 'acb', 'fef', 'iyi', 'ffb']
+L31 SP21 cos+ [' esteemed', ' admired', ' coveted', ' touted', ' acclaimed', ' cherished', ' applauded', ' praised', ' crafted', ' prized', ' showcased', ' classy'] 
+        cos- [' inhibition', ' inertia', ' suppressing', ' inhibitors', ' termination', ' dehydration', ' depletion', ' inhibitor', ' preventing', ' suppression', ' irrespective', ' disabling']
+L31 SP29 cos+ [',the', '\tthe', '_the', '.the', ' the', ' THE', 'the', '\tThe', ' The', '>The', '(the', 'The'] 
+        cos- [' overarching', '-c', ' debacle', '"C', 'Connor', '_c', 'ou', 'em', '-co', 'oh', '-C', '/c']
+saved X3_norms

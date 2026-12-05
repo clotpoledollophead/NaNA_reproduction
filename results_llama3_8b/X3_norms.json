@@ -1,0 +1,732 @@
+{
+ "embedding_norm": {
+  "mean": 0.8644216656684875,
+  "p50": 0.8571915626525879,
+  "p99": 1.1582164764404297,
+  "max": 1.7390848398208618
+ },
+ "most_repeated_tokens": [
+  {
+   "token": " in",
+   "times": 19,
+   "norm": 0.5405691266059875,
+   "norm_percentile": 0.006939246319234371
+  },
+  {
+   "token": ".DropDown",
+   "times": 17,
+   "norm": 1.0868943929672241,
+   "norm_percentile": 0.9561501741409302
+  },
+  {
+   "token": ".Dictionary",
+   "times": 15,
+   "norm": 0.9949459433555603,
+   "norm_percentile": 0.8519913554191589
+  },
+  {
+   "token": "_exempt",
+   "times": 13,
+   "norm": 1.1401112079620361,
+   "norm_percentile": 0.9844529628753662
+  },
+  {
+   "token": ".Currency",
+   "times": 12,
+   "norm": 0.882774293422699,
+   "norm_percentile": 0.582826554775238
+  },
+  {
+   "token": ".Serial",
+   "times": 12,
+   "norm": 0.9822043776512146,
+   "norm_percentile": 0.8290060758590698
+  },
+  {
+   "token": ",eg",
+   "times": 12,
+   "norm": 1.1280592679977417,
+   "norm_percentile": 0.9796032905578613
+  },
+  {
+   "token": "#ad",
+   "times": 11,
+   "norm": 1.1751362085342407,
+   "norm_percentile": 0.9934895634651184
+  },
+  {
+   "token": ".Reporting",
+   "times": 11,
+   "norm": 1.0890628099441528,
+   "norm_percentile": 0.9575926065444946
+  },
+  {
+   "token": ":UIAlert",
+   "times": 10,
+   "norm": 1.152464747428894,
+   "norm_percentile": 0.988421618938446
+  },
+  {
+   "token": ".Formatter",
+   "times": 9,
+   "norm": 1.1231273412704468,
+   "norm_percentile": 0.9771082997322083
+  },
+  {
+   "token": "#ab",
+   "times": 8,
+   "norm": 1.1893296241760254,
+   "norm_percentile": 0.9957194924354553
+  },
+  {
+   "token": "-wsj",
+   "times": 8,
+   "norm": 1.114220380783081,
+   "norm_percentile": 0.9728901386260986
+  },
+  {
+   "token": "UpInside",
+   "times": 8,
+   "norm": 1.1809476613998413,
+   "norm_percentile": 0.9944642186164856
+  },
+  {
+   "token": "\\Migration",
+   "times": 8,
+   "norm": 1.1058924198150635,
+   "norm_percentile": 0.9681963920593262
+  }
+ ],
+ "cosine_interpretation": {
+  "9": [
+   {
+    "subspace": 1,
+    "positive": [
+     " applauded",
+     " crave",
+     " eagerly",
+     " stumble",
+     " cautiously",
+     " enthusiastically",
+     " startling",
+     " admired",
+     " stumbled",
+     " applaud",
+     " protested",
+     " admire"
+    ],
+    "negative": [
+     " in",
+     " climbing",
+     ",and",
+     " sparking",
+     "\tin",
+     " replacing",
+     "_d",
+     " presenting",
+     " Bringing",
+     " sharing",
+     ",but",
+     ",in"
+    ]
+   },
+   {
+    "subspace": 9,
+    "positive": [
+     " Philly",
+     "athing",
+     " FormBuilder",
+     ".IsEnabled",
+     "roud",
+     "retched",
+     "const",
+     " sts",
+     " Volvo",
+     "atically",
+     "'er",
+     " deserves"
+    ],
+    "negative": [
+     " Band",
+     " genuine",
+     ".Inter",
+     " sleeve",
+     "Band",
+     " Lifetime",
+     " Eli",
+     " knockout",
+     " Peace",
+     " Sleeve",
+     " sleeves",
+     " stripping"
+    ]
+   },
+   {
+    "subspace": 21,
+    "positive": [
+     "ucumber",
+     "redits",
+     "_UDP",
+     " Hiro",
+     ".Yellow",
+     "logged",
+     "_OR",
+     "ainless",
+     "_nc",
+     "setCellValue",
+     " entr",
+     " DA"
+    ],
+    "negative": [
+     " Dok",
+     " Stark",
+     "9",
+     "14",
+     "8",
+     " corners",
+     "Ex",
+     "private",
+     "407",
+     " private",
+     "pe",
+     "330"
+    ]
+   },
+   {
+    "subspace": 26,
+    "positive": [
+     " Greenland",
+     "UR",
+     " turquoise",
+     "bara",
+     "324",
+     " enjoys",
+     " passer",
+     " drib",
+     "they",
+     " zm",
+     "JS",
+     " Managing"
+    ],
+    "negative": [
+     " Endpoint",
+     "endency",
+     "ornecedor",
+     "KY",
+     "ghan",
+     "iske",
+     " passive",
+     ".nodes",
+     "ishlist",
+     " phy",
+     " gum",
+     "/modules"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "subspace": 1,
+    "positive": [
+     " crave",
+     " enthusiastically",
+     " effortlessly",
+     " stumbled",
+     " applauded",
+     " diligently",
+     " stumble",
+     ".createParallelGroup",
+     " eagerly",
+     " diligent",
+     " impeccable",
+     "MMdd"
+    ],
+    "negative": [
+     " in",
+     ",in",
+     " levitra",
+     " cialis",
+     "\tin",
+     " qi",
+     ",int",
+     " p",
+     ",and",
+     " Bringing",
+     ",U",
+     ",event"
+    ]
+   },
+   {
+    "subspace": 30,
+    "positive": [
+     " Palo",
+     "overrides",
+     "'class",
+     ".fixture",
+     "debit",
+     " tunes",
+     "teborg",
+     " nearing",
+     "'I",
+     "_cred",
+     " salon",
+     " correctamente"
+    ],
+    "negative": [
+     "Choose",
+     " fuse",
+     " choose",
+     "onth",
+     "ocs",
+     " latitude",
+     " receivers",
+     " Recording",
+     "ivo",
+     "irlines",
+     " recipient",
+     " disciples"
+    ]
+   },
+   {
+    "subspace": 1412,
+    "positive": [
+     " grows",
+     "fk",
+     " growing",
+     " grow",
+     " ire",
+     " database",
+     " Cross",
+     " plain",
+     " balloon",
+     "sem",
+     "Growing",
+     " grew"
+    ],
+    "negative": [
+     " permutations",
+     " pendant",
+     " campaigners",
+     " vot",
+     " Simulation",
+     "aters",
+     "callable",
+     "Simulation",
+     " vat",
+     ".findall",
+     "onclick",
+     "_BO"
+    ]
+   },
+   {
+    "subspace": 374,
+    "positive": [
+     " utilities",
+     " spark",
+     " GOT",
+     " Root",
+     " ROOT",
+     "\trequire",
+     " whole",
+     " OM",
+     " UTIL",
+     " drivers",
+     " ami",
+     " utils"
+    ],
+    "negative": [
+     "strip",
+     " setInput",
+     "inux",
+     " bloodstream",
+     " nanoparticles",
+     " contends",
+     "doctor",
+     " Symptoms",
+     "ffi",
+     "=pd",
+     ".firebase",
+     " surgeries"
+    ]
+   }
+  ],
+  "20": [
+   {
+    "subspace": 1,
+    "positive": [
+     " ironically",
+     " in",
+     " Particularly",
+     " enthusiastically",
+     " immensely",
+     " consciously",
+     " passionately",
+     " rightfully",
+     " hardships",
+     " densely",
+     " ostensibly",
+     " flawless"
+    ],
+    "negative": [
+     ".Currency",
+     ".Dictionary",
+     ".DropDown",
+     ".accounts",
+     ".Serial",
+     "_redis",
+     ".partial",
+     ".attachment",
+     ",eg",
+     ".Driver",
+     ".IsEmpty",
+     ".Orientation"
+    ]
+   },
+   {
+    "subspace": 10,
+    "positive": [
+     " Kons",
+     " elephant",
+     "(localStorage",
+     " peoples",
+     "\\Exceptions",
+     " twentieth",
+     " Taiwanese",
+     "straints",
+     " fur",
+     " merger",
+     " Ik",
+     " Kub"
+    ],
+    "negative": [
+     "sprites",
+     "ilver",
+     "OPS",
+     "pip",
+     "edicine",
+     " beans",
+     ".One",
+     "mist",
+     "(ident",
+     ".bad",
+     " geomet",
+     " Civilization"
+    ]
+   },
+   {
+    "subspace": 11,
+    "positive": [
+     "onio",
+     ".IsSuccess",
+     " toDate",
+     "Registered",
+     " Shaun",
+     "-equipped",
+     ".Memory",
+     "ienza",
+     " unle",
+     "encv",
+     "981",
+     "691"
+    ],
+    "negative": [
+     " this",
+     " numerous",
+     " questa",
+     " retrieval",
+     " things",
+     " several",
+     " myriad",
+     " takeover",
+     "agan",
+     " coupled",
+     " it",
+     "100"
+    ]
+   },
+   {
+    "subspace": 4,
+    "positive": [
+     "Stick",
+     " lem",
+     " esta",
+     " glamorous",
+     " dessa",
+     "'d",
+     "'r",
+     "Dim",
+     "imating",
+     " handset",
+     ".assertEqual",
+     " ilgili"
+    ],
+    "negative": [
+     " JW",
+     " Ivy",
+     " RANDOM",
+     " adjoining",
+     " mish",
+     " perfected",
+     " Rencontre",
+     " wrongly",
+     "ACTION",
+     "erro",
+     "please",
+     " parchment"
+    ]
+   }
+  ],
+  "25": [
+   {
+    "subspace": 146,
+    "positive": [
+     "\tal",
+     " Tiffany",
+     " Alaska",
+     " Algebra",
+     " cervical",
+     " alk",
+     "ismo",
+     "_AL",
+     "(av",
+     "'al",
+     " evolved",
+     "_DE"
+    ],
+    "negative": [
+     "Top",
+     " Top",
+     "-top",
+     " TOP",
+     " D",
+     "_top",
+     " top",
+     " Six",
+     " D",
+     "ET",
+     " Ig",
+     "top"
+    ]
+   },
+   {
+    "subspace": 108,
+    "positive": [
+     "six",
+     "Six",
+     " ten",
+     " Mac",
+     "-six",
+     " Six",
+     " Macro",
+     "_mac",
+     " mac",
+     " six",
+     " Ten",
+     " Elo"
+    ],
+    "negative": [
+     "Re",
+     " Re",
+     "At",
+     "Sh",
+     "_Re",
+     ".Re",
+     " At",
+     "-Re",
+     " Rebecca",
+     "re",
+     "\\Repository",
+     "Se"
+    ]
+   },
+   {
+    "subspace": 2432,
+    "positive": [
+     " Heller",
+     " intrigued",
+     " worried",
+     "-available",
+     " remembered",
+     " curse",
+     ".setEmail",
+     ".End",
+     "brush",
+     " hailed",
+     " forgot",
+     "azioni"
+    ],
+    "negative": [
+     " certains",
+     " Sund",
+     " Project",
+     " Tor",
+     "Project",
+     " certain",
+     "iset",
+     "app",
+     " revision",
+     " revolving",
+     " Pell",
+     "Revision"
+    ]
+   },
+   {
+    "subspace": 469,
+    "positive": [
+     " never",
+     "_sat",
+     "yyy",
+     " nice",
+     " thoughts",
+     "criptor",
+     " nunca",
+     " clinicians",
+     " Hills",
+     " abandon",
+     " vets",
+     " Notes"
+    ],
+    "negative": [
+     " imagePath",
+     " Hospital",
+     ".handle",
+     " hospital",
+     "ires",
+     "die",
+     "Long",
+     " apprent",
+     " Libraries",
+     "<Long",
+     "_sn",
+     "dent"
+    ]
+   }
+  ],
+  "31": [
+   {
+    "subspace": 1,
+    "positive": [
+     " zvuky",
+     " naprost",
+     ".DropDown",
+     " vybav",
+     "_redis",
+     ".Currency",
+     ".Dictionary",
+     " onemoc",
+     " dlouhodob",
+     ".Reporting",
+     " soubor",
+     ".getElements"
+    ],
+    "negative": [
+     " in",
+     ".The",
+     "<|end_of_text|>",
+     ".S",
+     ".A",
+     ".J",
+     " and",
+     "'s",
+     ".H",
+     ".It",
+     "The",
+     ".I"
+    ]
+   },
+   {
+    "subspace": 5,
+    "positive": [
+     " files",
+     " products",
+     " tools",
+     " movies",
+     " items",
+     " devices",
+     " messages",
+     " stories",
+     " resources",
+     " services",
+     " games",
+     " images"
+    ],
+    "negative": [
+     "afb",
+     "edeyse",
+     "bfd",
+     " belirlen",
+     " uygu",
+     "efd",
+     "acf",
+     " hexatrigesimal",
+     "acb",
+     "fef",
+     "iyi",
+     "ffb"
+    ]
+   },
+   {
+    "subspace": 21,
+    "positive": [
+     " esteemed",
+     " admired",
+     " coveted",
+     " touted",
+     " acclaimed",
+     " cherished",
+     " applauded",
+     " praised",
+     " crafted",
+     " prized",
+     " showcased",
+     " classy"
+    ],
+    "negative": [
+     " inhibition",
+     " inertia",
+     " suppressing",
+     " inhibitors",
+     " termination",
+     " dehydration",
+     " depletion",
+     " inhibitor",
+     " preventing",
+     " suppression",
+     " irrespective",
+     " disabling"
+    ]
+   },
+   {
+    "subspace": 29,
+    "positive": [
+     ",the",
+     "\tthe",
+     "_the",
+     ".the",
+     " the",
+     " THE",
+     "the",
+     "\tThe",
+     " The",
+     ">The",
+     "(the",
+     "The"
+    ],
+    "negative": [
+     " overarching",
+     "-c",
+     " debacle",
+     "\"C",
+     "Connor",
+     "_c",
+     "ou",
+     "em",
+     "-co",
+     "oh",
+     "-C",
+     "/c"
+    ]
+   }
+  ]
+ }
+}
