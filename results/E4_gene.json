@@ -1,0 +1,695 @@
+{
+ "n": 100,
+ "targets": [
+  [
+   "The cat looks very",
+   " tired"
+  ],
+  [
+   "The dog seems very",
+   " happy"
+  ],
+  [
+   "The child appears very",
+   " sick"
+  ],
+  [
+   "The teacher feels very",
+   " happy"
+  ],
+  [
+   "The baby is extremely",
+   " cute"
+  ],
+  [
+   "The kitten seems quite",
+   " ______"
+  ],
+  [
+   "The puppy looks incredibly",
+   " cute"
+  ],
+  [
+   "The girl appears genuinely",
+   " happy"
+  ],
+  [
+   "The boy seems remarkably",
+   " calm"
+  ],
+  [
+   "The team looks very",
+   " good"
+  ],
+  [
+   "The student feels very",
+   " nervous"
+  ],
+  [
+   "The employee appears very",
+   " happy"
+  ],
+  [
+   "The friend seems truly",
+   " grateful"
+  ],
+  [
+   "The mother looks extremely",
+   " worried"
+  ],
+  [
+   "The father appears very",
+   " angry"
+  ],
+  [
+   "The baby looks unusually",
+   " healthy"
+  ],
+  [
+   "The animal seems very",
+   " sick"
+  ],
+  [
+   "The singer looks very",
+   " young"
+  ],
+  [
+   "The dancer appears very",
+   " ______"
+  ],
+  [
+   "The athlete seems very",
+   " tired"
+  ],
+  [
+   "The actor looks very",
+   " young"
+  ],
+  [
+   "The actress appears very",
+   " young"
+  ],
+  [
+   "The child seems very",
+   " happy"
+  ],
+  [
+   "The pet looks very",
+   " healthy"
+  ],
+  [
+   "The friend appears extremely",
+   " angry"
+  ],
+  [
+   "The neighbor looks very",
+   " happy"
+  ],
+  [
+   "The dog seems really",
+   " excited"
+  ],
+  [
+   "The cat appears genuinely",
+   " interested"
+  ],
+  [
+   "The baby seems truly",
+   " adorable"
+  ],
+  [
+   "The child looks very",
+   " tired"
+  ],
+  [
+   "The student appears genuinely",
+   " interested"
+  ],
+  [
+   "The teacher seems extremely",
+   " strict"
+  ],
+  [
+   "The artist looks very",
+   " much"
+  ],
+  [
+   "The musician appears very",
+   " talented"
+  ],
+  [
+   "The chef looks very",
+   " busy"
+  ],
+  [
+   "The player seems very",
+   " excited"
+  ],
+  [
+   "The singer seems truly",
+   " grateful"
+  ],
+  [
+   "The friend seems extremely",
+   " angry"
+  ],
+  [
+   "The baby appears very",
+   " healthy"
+  ],
+  [
+   "The dog looks incredibly",
+   " cute"
+  ],
+  [
+   "The cat seems remarkably",
+   " calm"
+  ],
+  [
+   "The teacher looks genuinely",
+   " happy"
+  ],
+  [
+   "The child appears remarkably",
+   " healthy"
+  ],
+  [
+   "The athlete looks very",
+   " tired"
+  ],
+  [
+   "The neighbor seems genuinely",
+   " nice"
+  ],
+  [
+   "The baby looks extremely",
+   " cute"
+  ],
+  [
+   "The toddler appears very",
+   " sick"
+  ],
+  [
+   "The dog looks very",
+   " tired"
+  ],
+  [
+   "The cat appears very",
+   " sick"
+  ],
+  [
+   "The puppy seems extremely",
+   " hungry"
+  ],
+  [
+   "The kitten looks very",
+   " cute"
+  ],
+  [
+   "The student seems remarkably",
+   " calm"
+  ],
+  [
+   "The child appears extremely",
+   " ill"
+  ],
+  [
+   "The baby looks incredibly",
+   " cute"
+  ],
+  [
+   "The toddler seems very",
+   " interested"
+  ],
+  [
+   "The friend appears very",
+   " angry"
+  ],
+  [
+   "The teacher looks truly",
+   " angry"
+  ],
+  [
+   "The dog appears extremely",
+   " tired"
+  ],
+  [
+   "The cat seems incredibly",
+   " curious"
+  ],
+  [
+   "The baby appears genuinely",
+   " happy"
+  ],
+  [
+   "The child looks extremely",
+   " tired"
+  ],
+  [
+   "The student looks very",
+   " tired"
+  ],
+  [
+   "The neighbor appears very",
+   " friendly"
+  ],
+  [
+   "The dog looks genuinely",
+   " happy"
+  ],
+  [
+   "The cat looks truly",
+   " cute"
+  ],
+  [
+   "The baby looks remarkably",
+   " like"
+  ],
+  [
+   "The child seems really",
+   " interested"
+  ],
+  [
+   "The teacher seems very",
+   " strict"
+  ],
+  [
+   "The student appears extremely",
+   " nervous"
+  ],
+  [
+   "The friend looks very",
+   " tired"
+  ],
+  [
+   "The kitten seems very",
+   " young"
+  ],
+  [
+   "The baby seems remarkably",
+   " healthy"
+  ],
+  [
+   "The child looks truly",
+   " innocent"
+  ],
+  [
+   "The cat looks extremely",
+   " happy"
+  ],
+  [
+   "The student looks truly",
+   " sorry"
+  ],
+  [
+   "The friend appears remarkably",
+   " calm"
+  ],
+  [
+   "The baby looks very",
+   " healthy"
+  ],
+  [
+   "The toddler appears genuinely",
+   " interested"
+  ],
+  [
+   "The dog looks extremely",
+   " happy"
+  ],
+  [
+   "The cat seems very",
+   " interested"
+  ],
+  [
+   "The teacher looks extremely",
+   " happy"
+  ],
+  [
+   "The student seems very",
+   " interested"
+  ],
+  [
+   "The friend looks truly",
+   " grateful"
+  ],
+  [
+   "The baby seems very",
+   " healthy"
+  ],
+  [
+   "The dog appears very",
+   " sick"
+  ],
+  [
+   "The student looks extremely",
+   " tired"
+  ],
+  [
+   "The baby looks really",
+   " cute"
+  ],
+  [
+   "The toddler seems remarkably",
+   " calm"
+  ],
+  [
+   "The cat seems extremely",
+   " happy"
+  ],
+  [
+   "The puppy seems very",
+   " healthy"
+  ],
+  [
+   "The kitten looks extremely",
+   " cute"
+  ],
+  [
+   "The baby appears quite",
+   " healthy"
+  ],
+  [
+   "The child feels really",
+   " bad"
+  ],
+  [
+   "The dog looks unusually",
+   " calm"
+  ],
+  [
+   "The girl seems genuinely",
+   " interested"
+  ],
+  [
+   "The boy appears truly",
+   " innocent"
+  ],
+  [
+   "The athlete appears very",
+   " tired"
+  ],
+  [
+   "The dancer seems very",
+   " happy"
+  ],
+  [
+   "The actor appears truly",
+   " in"
+  ],
+  [
+   "The student looks really",
+   " tired"
+  ]
+ ],
+ "curves": {
+  "topk_gene": [
+   {
+    "k": 1,
+    "mean_prob": 6.180720850754e-05,
+    "mean_rank": 26266.14,
+    "median_rank": 21493,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 2,
+    "mean_prob": 0.00013554282019896392,
+    "mean_rank": 21625.58,
+    "median_rank": 16595,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 3,
+    "mean_prob": 0.0002353809564070275,
+    "mean_rank": 19320.56,
+    "median_rank": 13916,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 5,
+    "mean_prob": 0.0004063165065247176,
+    "mean_rank": 14423.72,
+    "median_rank": 7341,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 10,
+    "mean_prob": 0.0021700234626450764,
+    "mean_rank": 5926.08,
+    "median_rank": 1985,
+    "top1_acc": 0.01
+   },
+   {
+    "k": 15,
+    "mean_prob": 0.0052973097847416285,
+    "mean_rank": 1818.61,
+    "median_rank": 521,
+    "top1_acc": 0.01
+   },
+   {
+    "k": 20,
+    "mean_prob": 0.015520537255151795,
+    "mean_rank": 1002.63,
+    "median_rank": 275,
+    "top1_acc": 0.05
+   },
+   {
+    "k": 30,
+    "mean_prob": 0.05357508096808715,
+    "mean_rank": 642.74,
+    "median_rank": 53,
+    "top1_acc": 0.09
+   },
+   {
+    "k": 50,
+    "mean_prob": 0.20868252705207396,
+    "mean_rank": 305.98,
+    "median_rank": 1,
+    "top1_acc": 0.51
+   },
+   {
+    "k": 100,
+    "mean_prob": 0.7602010829863138,
+    "mean_rank": 2.65,
+    "median_rank": 1,
+    "top1_acc": 0.98
+   }
+  ],
+  "topk_abla": [
+   {
+    "k": 1,
+    "mean_prob": 0.16960709012113512,
+    "mean_rank": 3.52,
+    "median_rank": 2,
+    "top1_acc": 0.34
+   },
+   {
+    "k": 2,
+    "mean_prob": 0.11088171228475403,
+    "mean_rank": 6.77,
+    "median_rank": 4,
+    "top1_acc": 0.2
+   },
+   {
+    "k": 3,
+    "mean_prob": 0.07628178464146913,
+    "mean_rank": 11.37,
+    "median_rank": 6,
+    "top1_acc": 0.11
+   },
+   {
+    "k": 5,
+    "mean_prob": 0.034658563741832044,
+    "mean_rank": 25.25,
+    "median_rank": 15,
+    "top1_acc": 0.05
+   },
+   {
+    "k": 10,
+    "mean_prob": 0.0037562055681974018,
+    "mean_rank": 119.54,
+    "median_rank": 65,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 15,
+    "mean_prob": 0.0005756548134087325,
+    "mean_rank": 349.09,
+    "median_rank": 226,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 20,
+    "mean_prob": 9.274080821896735e-05,
+    "mean_rank": 917.7,
+    "median_rank": 587,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 30,
+    "mean_prob": 7.159121625305298e-06,
+    "mean_rank": 4289.19,
+    "median_rank": 2841,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 50,
+    "mean_prob": 3.901177512414302e-07,
+    "mean_rank": 38175.22,
+    "median_rank": 32404,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 100,
+    "mean_prob": 3.04185535977872e-08,
+    "mean_rank": 140206.76,
+    "median_rank": 150432,
+    "top1_acc": 0.0
+   }
+  ],
+  "random_gene": [
+   {
+    "k": 1,
+    "mean_prob": 7.038311356130097e-06,
+    "mean_rank": 15016.16,
+    "median_rank": 7605,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 2,
+    "mean_prob": 8.898246579147861e-06,
+    "mean_rank": 14201.05,
+    "median_rank": 7372,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 3,
+    "mean_prob": 9.538148769948613e-06,
+    "mean_rank": 13869.83,
+    "median_rank": 7210,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 5,
+    "mean_prob": 6.893919966698206e-06,
+    "mean_rank": 14096.87,
+    "median_rank": 6894,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 10,
+    "mean_prob": 6.001320484912516e-06,
+    "mean_rank": 13462.76,
+    "median_rank": 6538,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 15,
+    "mean_prob": 7.033631939566726e-06,
+    "mean_rank": 13114.11,
+    "median_rank": 6569,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 20,
+    "mean_prob": 5.184856235494971e-06,
+    "mean_rank": 15261.74,
+    "median_rank": 8066,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 30,
+    "mean_prob": 9.638030665192197e-06,
+    "mean_rank": 14162.9,
+    "median_rank": 8446,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 50,
+    "mean_prob": 1.050007006212695e-05,
+    "mean_rank": 12670.62,
+    "median_rank": 6510,
+    "top1_acc": 0.0
+   },
+   {
+    "k": 100,
+    "mean_prob": 0.00011903245474183187,
+    "mean_rank": 11661.95,
+    "median_rank": 5761,
+    "top1_acc": 0.0
+   }
+  ],
+  "random_abla": [
+   {
+    "k": 1,
+    "mean_prob": 0.19554369915276765,
+    "mean_rank": 1.01,
+    "median_rank": 1,
+    "top1_acc": 0.98
+   },
+   {
+    "k": 2,
+    "mean_prob": 0.19401928618550301,
+    "mean_rank": 1.04,
+    "median_rank": 1,
+    "top1_acc": 0.95
+   },
+   {
+    "k": 3,
+    "mean_prob": 0.194108665920794,
+    "mean_rank": 1.04,
+    "median_rank": 1,
+    "top1_acc": 0.94
+   },
+   {
+    "k": 5,
+    "mean_prob": 0.19406144864857197,
+    "mean_rank": 1.05,
+    "median_rank": 1,
+    "top1_acc": 0.9
+   },
+   {
+    "k": 10,
+    "mean_prob": 0.197511166036129,
+    "mean_rank": 1.05,
+    "median_rank": 1,
+    "top1_acc": 0.91
+   },
+   {
+    "k": 15,
+    "mean_prob": 0.1969650723412633,
+    "mean_rank": 1.11,
+    "median_rank": 1,
+    "top1_acc": 0.85
+   },
+   {
+    "k": 20,
+    "mean_prob": 0.19465110886842013,
+    "mean_rank": 1.15,
+    "median_rank": 1,
+    "top1_acc": 0.86
+   },
+   {
+    "k": 30,
+    "mean_prob": 0.19480129171162844,
+    "mean_rank": 1.17,
+    "median_rank": 1,
+    "top1_acc": 0.87
+   },
+   {
+    "k": 50,
+    "mean_prob": 0.19185464676469566,
+    "mean_rank": 1.34,
+    "median_rank": 1,
+    "top1_acc": 0.79
+   },
+   {
+    "k": 100,
+    "mean_prob": 0.1806056327931583,
+    "mean_rank": 1.72,
+    "median_rank": 1,
+    "top1_acc": 0.61
+   }
+  ]
+ }
+}

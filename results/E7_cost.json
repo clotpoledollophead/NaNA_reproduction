@@ -1,0 +1,19 @@
+{
+ "full_interp_down_L20": {
+  "subspaces": 2560,
+  "seconds": 6.399488687515259,
+  "peak_extra_GB": -3.807950496673584
+ },
+ "full_interp_up_L20": {
+  "subspaces": 2560,
+  "seconds": 6.355257749557495,
+  "peak_extra_GB": -3.807950496673584
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 26,
+  "extraction_seconds": 15.695741891860962,
+  "total_seconds": 16.871575117111206,
+  "peak_extra_GB": -0.8513774871826172,
+  "model_weights_GB": 13.23438835144043
+ }
+}

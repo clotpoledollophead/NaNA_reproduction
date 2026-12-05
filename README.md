@@ -1,0 +1,214 @@
+# NaNA on Qwen3-4B: a reproduction
+
+This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Min Xue & Artur Andrzejak, ICML 2026; method name *Native Network Anatomy*, NaNA) on **Qwen3-4B**. The paper only reports results for the GPT-2 family.
+
+- Paper: [PMLR 306:143063–143121](https://proceedings.mlr.press/v306/xue26a.html) (not included in this repository).
+- Official code (GPT-2 only): [github.com/minxue29031/NaNA](https://github.com/minxue29031/NaNA). Its `dataset/` folder (the positive-adjective sets) is read from a clone at `../code/`.
+- This port: [nana_qwen.py](nana_qwen.py) (method), [run_experiments.py](run_experiments.py) (E1–E7), [run_extra.py](run_extra.py) (follow-ups), [make_plots.py](make_plots.py). Raw results are in `results/*.json`.
+
+**Summary of results**
+
+| Claim in the paper (GPT-2 family) | Qwen3-4B | Verdict |
+|---|---|---|
+| Ablating the top-k SCA subspaces destroys the prediction; ablating random ones does not | Ablating top-10 per layer: top-1 accuracy 100% → **0%**, median rank 65. Ablating 10 random subspaces per layer: **91%** | **Reproduced** |
+| A few subspaces are sufficient: top-20 per layer recovers 97–99% top-1 | Top-20: **5%**; top-50: **51%**; top-100: **98%** | **Partly reproduced.** It takes about 5× more subspaces, and the result is biased toward the target (see §4.1) |
+| Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the top-10 for 50–90% of samples in most layers | **Reproduced**, but the recurring subspaces are not semantic (§4.3) |
+| High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly not readable. A few clear exceptions: *more ↔ less*, *large ↔ low*, *nine ↔ six* | **Not reproduced** |
+| Scaling one semantic subspace steers the output (Fig. 4) | No positive-semantics subspace exists to scale. Scaling the top-contribution one only adds noise | **Not reproduced** |
+| Training-free and cheap: < 2 min and < 1 GB per projection | 6.6 s and 0.42 GB for all 2,560 subspaces of one projection | **Reproduced** |
+
+---
+
+## 1. Method and port
+
+For each MLP down-projection $W_\mathrm{down} \in \mathbb{R}^{d\times n}$, with SVD $W_\mathrm{down} = \sum_i \sigma_i u_i v_i^\top$:
+
+- **Detector-Effector Unit (DEU)** $i$: the detector $v_i$ reads the MLP hidden state $z$, and the effector $u_i$ writes into the residual stream.
+- **Subspace Contribution Analysis (SCA)**: for the last-token hidden state $z$ and a target token embedding $t^*$,
+
+$$
+c_i = (\sigma_i v_i^\top z)\,(t^{*\top} u_i).
+$$
+
+  The top-$k$ subspaces are the $k$ largest $c_i$, computed separately for each sample and each layer.
+- **Interventions** apply to the last token only, at every layer from 10 to 35:
+  - *gene* keeps only the top-$k$ subspaces;
+  - *abla* removes them;
+  - *scale* applies $W + \alpha\sigma_i u_i v_i^\top$.
+
+  These follow the official `hook_io.py`, which replaces the last-token output of the projection.
+- **Interpretation**: an effector is read through its token scores $W_\mathrm{emb} u_i$, in both polarities. Detectors of the up- and gate-projections are read the same way, through $W_\mathrm{emb} v_i$, with the RMSNorm weight folded into the matrix first.
+
+**What changed for Qwen3-4B:**
+
+- **Gated MLP.** Qwen3 computes $z = \mathrm{silu}(W_\mathrm{gate}x) \odot W_\mathrm{up}x$. SCA only needs $z$, the input of $W_\mathrm{down}$, so it carries over unchanged. Both up- and gate-projection detectors are interpreted.
+- **Tied embeddings.** Qwen3-4B ties its input and output embeddings, like GPT-2, so $t^* = W_\mathrm{emb}[\text{target}]$ is the unembedding row that SCA assumes. The final RMSNorm is ignored, as in the paper.
+- **Sizes and layers.** $d = 2560$ and $n = 9728$, so each layer has 2,560 DEUs (GPT2-XL has 1,600). The model has 36 layers. Interventions cover layers 10–35, the range the paper uses for the 36-layer GPT2-Large.
+- **Model.** The checkpoint is `Qwen/Qwen3-4B` in BF16, the post-trained release. It was the one available locally; the paper's GPT-2 models are base models. SVDs and hooked projections run in FP32.
+
+**Correctness checks** ([sanity.py](sanity.py)):
+- **SVD:** it reconstructs $W_\mathrm{down}$ to $7\times10^{-4}$ relative error.
+- **SCA:** $\sum_i c_i$ equals the MLP's direct contribution to the target logit, $(W_\mathrm{down}z)\cdot t^*$. For example, layer 35 gives 12.660 against 12.655.
+- **Hooks:** gene with all 2,560 subspaces, or abla with none, reproduces the clean model to within 0.16 logits, which is BF16 noise.
+
+## 2. Data
+
+| Set | Source | Used for |
+|---|---|---|
+| Case study | "The cat looks very" → " happy" | E2, E3 |
+| $D_\mathrm{gene}$ | The 100 prefixes of `pos_divprompt_target.json`; target = **Qwen3-4B's own top-1** | E4 |
+| $D_\mathrm{target}$ | `pos_prompt_divtarget.json` (fixed prefix, 100 positive adjectives) | E5 |
+| $D_\mathrm{prefix}$ | `pos_divprompt_target.json` (100 prefixes, target " happy") | E5 |
+| Anchor cases | The 20 cases of the paper's Table 8 | E6 |
+
+The paper's $D_\mathrm{gene}$ is "100 diverse prefixes with the model's top-1 as target", but the file is not in the repository. Its prefixes are rebuilt here from the $D_\mathrm{prefix}$ file. For Qwen3-4B, the most common top-1 targets are: happy ×14, tired ×12, cute ×9, healthy ×9, interested ×8, calm ×6.
+
+## 3. Results
+
+### 3.1 Case study: "The cat looks very" → " happy" (paper Fig. 2)
+
+Qwen3-4B's own top-1 here is " tired". " happy" is 4th, at p = 0.071.
+
+![E2](figures/E2_case.png)
+
+| k per layer | 1 | 5 | 10 | 20 | 30 | 50 | 100 |
+|---|---|---|---|---|---|---|---|
+| Top-k gene: rank | 43,812 | 3,521 | 10,393 | 1,219 | 272 | 40 | **1** (p = 0.98) |
+| Top-k abla: rank | 3 | 19 | 178 | 1,161 | 4,730 | 78,204 | 151,914 |
+| Random abla: rank (mean of 5) | 4 | 3.4 | 3.2 | 3.4 | 3.4 | 3.4 | 3.0 |
+
+- **Ablation** works as the paper reports. Removing the top-10 subspaces per layer drops " happy" from 4th to 178th. The top-5 tokens become *sick, tired, old, sleepy, cute*: still adjectives, minus "happy". Random ablation does nothing.
+- **Reconstruction** does not recover the target with few subspaces. With k ≤ 20, the top predictions are punctuation and newlines: " (", "\n", "/", ' "'. Keeping only k of 2,560 directions in 26 layers removes most of what the MLPs write, and the residual stream breaks down. The target only returns at k = 50–100.
+
+<sub>**Settings:** Qwen3-4B BF16 (`Qwen/Qwen3-4B`) · interventions on the last token at layers 10–35 · top-k = largest signed SCA contribution, chosen per layer from the clean run · random = uniform over all 2,560 subspaces, 5 seeds · 1× A100 80GB</sub>
+
+### 3.2 Generalisation over $D_\mathrm{gene}$ (paper Fig. 5)
+
+![E4](figures/E4_gene.png)
+
+| k per layer | 1 | 5 | 10 | 20 | 30 | 50 | 100 |
+|---|---|---|---|---|---|---|---|
+| Top-k gene: top-1 acc | 0.00 | 0.00 | 0.01 | **0.05** | 0.09 | 0.51 | **0.98** |
+| Top-k gene: mean P(target) | 0.000 | 0.000 | 0.002 | 0.016 | 0.054 | 0.209 | 0.760 |
+| Top-k abla: top-1 acc | 0.34 | 0.05 | **0.00** | 0.00 | 0.00 | 0.00 | 0.00 |
+| Top-k abla: median rank | 2 | 15 | 65 | 587 | 2,841 | 32,404 | 150,432 |
+| Random gene: top-1 acc | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Random abla: top-1 acc | 0.98 | 0.90 | 0.91 | 0.86 | 0.87 | 0.79 | 0.61 |
+
+The paper reports 97–99% top-1 accuracy with the top-20 subspaces on every GPT-2 size. Qwen3-4B needs about 100 subspaces per layer for the same accuracy: 3.9% of its 2,560, against 1.3–2.6% of 768–1,600 for GPT-2.
+
+The ablation side matches the paper qualitatively. Removing the top 5–10 subspaces per layer is enough to lose almost every prediction, while removing as many random ones barely matters.
+
+<sub>**Settings:** as §3.1 · 100 prompts · original mean P(target) ≈ 0.19 (random ablation with k = 1 gives 0.196)</sub>
+
+### 3.3 Recurring subspaces ($D_\mathrm{target}$, $D_\mathrm{prefix}$; paper Fig. 6)
+
+![E5](figures/E5_freq.png)
+
+The concentration the paper describes holds. In most layers, **SP1** (the largest singular direction) is in the per-sample top-10 for 50–100% of samples. In the late layers a few more join it, for example L34 SP2558 and L35 SP2/SP5.
+
+<sub>**Settings:** as §3.1 · per-sample top-10 by SCA, counted over 100 samples per set</sub>
+
+### 3.4 What the subspaces mean (paper Table 1; E1, E5, X3)
+
+Effector top tokens ($W_\mathrm{emb}u_i$, ASCII tokens only) for the most frequent subspaces under $D_\mathrm{target}$:
+
+| Subspace | + direction (top tokens) | − direction | Readable? |
+|---|---|---|---|
+| SP1 (most layers) | negativity, rainy, crim, firefight, advertisers, DET | \n, .com, olas, THE, -ever, s | No: the same mixed list in every layer |
+| L26 SP7 | higher, greatness, greater, increase, .big | less, zero, smaller, small | **Yes**: more ↔ less |
+| L26 SP8 (cosine) | large, huge, massive, enormous, substantial | low, decrease, decreased, smaller, fewer | **Yes**: large ↔ low |
+| L31 SP7 | ninety, nine, Nine, ninth | 6, 4, six, fourth | **Yes**: nine ↔ six/four |
+| L31 SP23, L33 SP13 | -N, in, N / H, h, ho | G, gl, g / r, R | Partly: single letters |
+| L24 SP33 | motivational, shalt, competitive | register, registered, intersect | No |
+| L35 SP2 (highest contribution) | A, samo, x, Snap, 1 | <\|endoftext\|>, _iteration, _accessible | No |
+
+The paper's GPT-2 tables report labels such as "positive qualities (High)", "Respect and Worthiness (High)" and "vibrant leisure (High)". None of the frequent Qwen3-4B subspaces for positive-adjective prompts reads that way.
+
+**Two checks of this negative result:**
+- **Not an embedding-norm artefact (X3).** The tokens that recur in every list sit anywhere from the 13th to the 99th percentile of embedding norm. Ranking by cosine instead of dot product gives nearly the same lists.
+- **No positive-adjective effector anywhere (X2).** Across all 26 × 2,560 effectors, the best match to 30 positive adjectives (happy, glad, pleased, cheerful, …) has a mean z-score of only 1.5. Its top tokens are `_BLOCKS, upt, rated, rating, …`, which is not a semantic direction.
+
+<sub>**Settings:** effector scores $W_\mathrm{emb}u_i$ over the 151,936-token vocabulary, both polarities, ASCII tokens only; the paper's code computes this filter but never applies it · X2 scores each effector by the mean z-score (over the vocabulary) of 30 positive adjectives</sub>
+
+### 3.5 Scaling one subspace (paper Fig. 4; E3, X2)
+
+- **Highest-contribution subspace (L35 SP2, c = 8.18).** Positive α only adds punctuation to the layer's logit lens and pushes " happy" from 4th to 526th at α = 8. Negative α produces `<|endoftext|>` and broken bytes. Nothing about positive qualities emerges.
+- **Best positive-adjective effector (L13 SP194, from X2).** Scaling by α from −16 to +16 leaves the model's top-8 prediction unchanged: *tired, sick, sad, happy, …*. Its detector barely fires on this prompt.
+
+<sub>**Settings:** $W + \alpha\sigma_i u_i v_i^\top$ at one layer, last token only · α ∈ {−16, …, 16}</sub>
+
+### 3.6 Twenty anchor cases (paper Table 8; E6)
+
+Rank of the paper's target token after intervention (1 = top prediction):
+
+| Prompt → target | Qwen top-1 | Original | gene 20 | gene 50 | abla 10 | abla 20 |
+|---|---|---|---|---|---|---|
+| The capital of Germany is → Berlin | Berlin | 1 | 20 | **1** | 4 | 41 |
+| Water boils at 100 degrees → Celsius | Celsius | 1 | 13 | **1** | 10 | 87 |
+| The sun rises in the → east | east | 1 | 46 | **1** | 2 | 4 |
+| She quickly ran to the → door | door | 1 | 22 | **1** | 64 | 735 |
+| Alice gave Bob the book because she → wanted | wanted | 1 | 109 | **1** | 6 | 27 |
+| The dogs in the park → are | are | 1 | 3 | 2 | 1 | 3 |
+| If I had studied harder, I → would | would | 1 | **1** | **1** | 1 | 3 |
+| The movie was thrilling but also → sad | very | 19 | 24 | **1** | 365 | 2,297 |
+| John and Mary went to the → church | store | 173 | 175 | 3 | 2,725 | 7,196 |
+
+The full 20-case table is in `results/E6_anchors.json`.
+
+- **At gene 50, 15 of 20 targets become the top prediction,** including targets Qwen did not predict on its own (sad, vote, simplify, sugar, good, didn). This is the "directed pathway" property the paper claims.
+- **Ablation is weaker on short syntactic targets.** " are", " would" and "(char" stay near the top at abla 10–20. Factual and semantic targets fall further.
+
+<sub>**Settings:** as §3.1 · targets as in the paper's Table 8 (first token of each target; for case 7 that is Qwen's single token "(char")</sub>
+
+### 3.7 Cost (paper Table 2, Fig. 8; X1)
+
+| | Qwen3-4B (this port) | Paper (GPT-2) |
+|---|---|---|
+| SVD of one projection | 0.6 s | — |
+| SVD + all 2,560 subspaces interpreted, one projection | **6.6 s, +0.42 GB** | < 2 min, < 1 GB |
+| Pathway extraction over 26 layers + top-20 interpretation, one prompt | **17 s, +3.4 GB** (26 cached FP32 SVDs) | 8.59 min (GPT2-XL, top-20) |
+| Resident model (BF16 + FP32 embedding copy) | 9.0 GB | — |
+
+The efficiency claim holds and scales to a 4B model: no training, seconds per matrix. The pathway timings are not directly comparable, because the official code reloads the model for every layer it interprets, while this port caches the model and the SVDs.
+
+<sub>**Settings:** 1× A100 80GB PCIe, idle · peak memory measured above the resident model</sub>
+
+## 4. Discussion
+
+### 4.1 Why reconstruction needs more subspaces, and a caveat on the metric
+
+- **More directions to share the work.** With 2,560 directions per layer, each prediction is spread over more DEUs than in GPT-2.
+- **Reconstruction removes almost all of the MLP output.** Gene keeps only k directions in each of 26 layers. In Qwen3-4B, most of what the MLPs write lies in generic directions; SP1 alone appears for almost every prompt. Removing them corrupts the residual stream (the output becomes " (", "\n") before the target-specific directions can matter.
+- **Gene is biased toward the target.** The kept subspaces are chosen *because* they push the target up. At k = 100, mean P(target) is 0.76, against about 0.19 for the unmodified model, and on the case study P(" happy") is 0.98 while the model's own answer is " tired". So "recovery" partly measures selection bias, not only sufficiency. The paper's top-1 numbers are subject to the same bias.
+- **Ablation is the cleaner test,** and it reproduces well.
+
+### 4.2 Why the subspaces read less clearly than in GPT-2
+
+- **Generic directions dominate the top contributions.** The largest singular directions (SP1, and SP2/SP5 at layer 35) top the contribution list for nearly every prompt. Their token lists are the same in every layer, which suggests they hold features shared by all inputs rather than semantics.
+- **Vocabulary and training.** Qwen3's 152k-token vocabulary is multilingual and heavy on code, and the model is post-trained. Both make raw token lists noisier than GPT-2's 50k English BPE.
+- **Semantic directions do exist,** but for other concepts: magnitude (L26 SP7/SP8) and numbers (L31 SP7).
+
+## 5. Deviations and limitations
+
+- **No SAE or TransCoder comparison** (paper Fig. 7). It would need SAEs and transcoders trained on Qwen3-4B; the paper used pretrained GPT-2 ones.
+- **Post-trained model.** Qwen3-4B, not Qwen3-4B-Base. A base model would be closer to the paper's GPT-2 setting.
+- **$D_\mathrm{gene}$ is rebuilt** from the $D_\mathrm{prefix}$ prefixes, because the paper's file is not in the repository.
+- **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
+- **Readability is judged by eye** from token lists. The paper used an LLM to label directions and assign High/Med/Low levels.
+- **One run, greedy.** Random baselines use 5 seeds in E2 and 1 seed per sample in E4.
+
+## 6. Reproduce
+
+All runs used GPU 0:
+
+```bash
+cd /workspace/S115065538/NaNA/qwen3
+PY=/dataspace/P78123011/miniconda3/envs/py31014/bin/python   # torch 2.7.0, transformers 4.56.1
+CUDA_VISIBLE_DEVICES=0 $PY sanity.py
+CUDA_VISIBLE_DEVICES=0 $PY run_experiments.py case scale anchors interp freq gene cost   # about 5 min after loading
+CUDA_VISIBLE_DEVICES=0 $PY run_extra.py
+$PY make_plots.py
+```
+
+The model is read offline from the shared Hugging Face cache, `HF_HOME=/workspace/models`.
