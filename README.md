@@ -83,7 +83,7 @@ Each row is one of the paper's claims (§0), and what happened when it was teste
 | Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the per-sample top-10 for 50–90% of prompts in most layers | Same | **Reproduced**, but the recurring subspaces are not semantic |
 | High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly unreadable. A few clear ones: *plural nouns*, *nine ↔ six/four*, *four ↔ five* | Same token lists | **Not reproduced** |
 | Scaling one semantic subspace steers the output (Fig. 4) | No positive-semantics subspace exists. Scaling the top contributor steers *format*: −α gives adjectives, +α gives a fill-in blank `______` | Scaling only adds noise | **Not reproduced** for semantics |
-| SCA picks better components than SAEs, transcoders and raw neurons (Fig. 7) | Running (GPU 1, §3.8) | Layer 30: DEUs worst under the paper's protocol, ~5× more components under a fair one. Layer 35: DEUs beat the transcoder and match raw neurons under the fair protocol, but lose to neurons and the SAE under the paper's | **Not reproduced** as stated; the proxies' saturation is reproduced |
+| SCA picks better components than SAEs, transcoders and raw neurons (Fig. 7) | Layer 30: DEUs best for k ≤ 10 under the paper's protocol (0.73 vs ≤ 0.72), then fall behind. Under the fair protocol they match neurons only at k ≈ 30–100 (§3.8) | Layer 30: DEUs worst under the paper's protocol, ~5× more components under a fair one. Layer 35: DEUs beat the transcoder and match raw neurons under the fair protocol, but lose to neurons and the SAE under the paper's | **Not reproduced** as stated; the proxies' saturation is reproduced |
 | Training-free and cheap: < 2 min and < 1 GB per projection | 6.7 s and 0.42 GB for all 2,560 subspaces of one projection | Same | **Reproduced** |
 
 ---
@@ -126,7 +126,7 @@ Each row is one of the paper's claims (§0), and what happened when it was teste
 | Semantic labels of frequent subspaces (Table 1) | Mostly High: "positive qualities", "respect and worthiness" | Mostly unreadable | Same |
 | Steering one subspace (Fig. 4) | L16 SP7 pushes toward *happy, strong, healthy* | Top contributor steers format (adjective ↔ blank) | No effect beyond noise |
 | Anchor cases recovered at top-50 (Table 8) | Shown as figures | 19 of 20 | 15 of 20 |
-| Fig. 7 (one layer, vs SAE / transcoder / neurons) | SCA best; SAE and transcoder saturate past k = 60 | Running | L30: DEUs worst. L35: SAE and transcoder saturate (0.72, 0.48); DEUs below neurons and SAE under the paper's protocol, level with neurons under a fair one |
+| Fig. 7 (one layer, vs SAE / transcoder / neurons) | SCA best; SAE and transcoder saturate past k = 60 | L30: DEUs best only for k ≤ 10 (paper's protocol). Proxies saturate (0.86–0.96) | L30: DEUs worst. L35: SAE and transcoder saturate (0.72, 0.48); DEUs below neurons and SAE under the paper's protocol, level with neurons under a fair one |
 | Cost, one projection (Table 2) | < 2 min, < 1 GB (GPT-2) | 6.7 s, 0.42 GB | Same |
 | Pathway extraction + top-20 interpretation (Fig. 8) | 8.59 min (GPT2-XL) | 17 s (26 layers, cached SVDs) | Same |
 
@@ -147,7 +147,7 @@ Each row is one of the paper's claims (§0), and what happened when it was teste
 **What does not hold:**
 - **Readability.** The recurring subspaces are generic directions with no readable meaning; the semantic ones that exist (numbers, plurals) are not the ones driving the positive-adjective prompts.
 - **Steering.** No subspace steers toward positive semantics.
-- **Fig. 7 (post-trained model).** SVD components are not better than raw neurons for recovering a prediction, at either layer tested. They beat the SAE and transcoder only where those proxies are poor reconstructions (layer 35), which is the saturation the paper reports.
+- **Fig. 7.** On both checkpoints, SVD components are not better than raw neurons for recovering a prediction, except on Base at layer 30 for very small k under the paper's protocol. They beat the SAE and transcoder only where those proxies are poor reconstructions (layer 35), which is the saturation the paper reports.
 
 **Why the paper's claims weaken on Qwen:** not because of the port. The same code reproduces the paper on GPT-2 (§1.4).
 
@@ -389,7 +389,46 @@ The efficiency claim holds at 4B parameters. The pathway timings are not directl
 > **What the paper claims (Fig. 7).** At one layer of GPT-2 small (layer 10), rebuild the MLP's output from only its top-k components, using four kinds of components: SAE features, transcoder features, raw MLP neurons, and SCA-chosen pieces. SCA's pieces recover the model's prediction best. The SAE and transcoder curves flatten after about 60 components, and SCA keeps improving. The paper credits this to SCA requiring a piece to be both active and aimed at the target.
 
 
-**On Base: running.** GPU 1 is training a TopK SAE on Base's layer-30 and layer-35 MLP outputs, then running the same comparison as §4.2. The only public transcoders were trained on the post-trained Qwen3-4B. The run measures their reconstruction error on Base before using them.
+The test is the same as §4.2 (where it is described in full), run on Base at layers 30 and 35. The transcoders were trained on the post-trained Qwen3-4B, so their fit on Base is reported first. A TopK SAE was trained on Base for each layer.
+
+| Proxy fit on Base | Layer 30 | Layer 35 |
+|---|---|---|
+| Transcoder FVU: Pile / $`D_\mathrm{gene}`$ | 0.36 / 0.62 | **0.65 / 8.8** (≈ 428 features active, against 15–44 elsewhere) |
+| SAE FVU: Pile (in-sample) / $`D_\mathrm{gene}`$ | 0.21 / 0.48 | 0.04 / 0.47 (31% of latents dead) |
+| Top-1 with the full transcoder / full SAE / zero MLP | 0.86 / 0.86 / 0.67 | 0.45 / 0.53 / 0.42 |
+
+The post-trained transcoder transfers to Base at layer 30 (fit as on the post-trained model, 0.35), but not at layer 35: there it barely reconstructs anything, and replacing the layer with it is no better than zeroing the layer. So the layer-35 transcoder row shows a mismatched proxy, not a property of transcoders.
+
+![X4 Base L30](figures_base/X4_sae_tc_L30.png)
+
+![X4 Base L35](figures_base/X4_sae_tc_L35.png)
+
+Top-1 accuracy on $`D_\mathrm{gene}`$:
+
+| Layer · protocol · method | k = 1 | 10 | 30 | 50 | 100 | 200 | 1000 |
+|---|---|---|---|---|---|---|---|
+| L30 · A · MLP neurons | 0.72 | 0.70 | 0.70 | 0.74 | 0.81 | 0.86 | 0.92 |
+| L30 · A · **DEU (NaNA)** | **0.73** | **0.73** | 0.73 | 0.72 | 0.69 | 0.64 | 0.61 |
+| L30 · A · Transcoder | 0.70 | 0.67 | 0.78 | 0.81 | 0.85 | 0.87 | 0.86 |
+| L30 · A · SAE | 0.69 | 0.68 | 0.76 | 0.79 | 0.83 | 0.88 | 0.86 |
+| L30 · A · Random DEU | 0.67 | 0.65 | 0.68 | 0.68 | 0.67 | 0.68 | 0.81 |
+| L30 · B · MLP neurons | 0.81 | 0.87 | 0.91 | 0.94 | 0.97 | 0.99 | 1.00 |
+| L30 · B · DEU (NaNA) | 0.73 | 0.80 | 0.92 | 0.93 | 0.98 | 0.99 | 1.00 |
+| L30 · B · Transcoder | 0.76 | 0.86 | 0.91 | 0.92 | 0.92 | 0.92 | 0.92 |
+| L30 · B · SAE | 0.80 | 0.91 | 0.96 | 0.96 | 0.96 | 0.96 | 0.96 |
+| L35 · A · MLP neurons | 0.44 | 0.56 | 0.60 | 0.49 | 0.68 | 0.63 | 0.83 |
+| L35 · A · DEU (NaNA) | 0.32 | 0.44 | 0.46 | 0.48 | 0.51 | 0.39 | 0.27 |
+| L35 · A · SAE | 0.38 | 0.38 | 0.38 | 0.53 | 0.55 | 0.54 | 0.53 |
+| L35 · B · MLP neurons | 0.45 | 0.65 | 0.88 | 0.93 | 0.95 | 0.99 | 1.00 |
+| L35 · B · **DEU (NaNA)** | 0.33 | 0.60 | **0.89** | **0.95** | **1.00** | 1.00 | 1.00 |
+| L35 · B · SAE | 0.51 | 0.70 | 0.81 | 0.81 | 0.81 | 0.81 | 0.81 |
+
+**Reading:**
+- **With the paper's protocol (A), DEUs win only at small k, and only by a little.** At layer 30, DEUs are best for k ≤ 10 (0.73 against 0.67–0.72), the closest the paper's Fig. 7 comes to holding on Qwen. But the margin over zeroing the whole layer (0.67) is small, and past k = 50 the DEU curve *falls* while every other method rises to 0.86–0.92. At layer 35, DEUs are below raw neurons at every k.
+- **With target-aware selection (B), DEUs catch up with raw neurons at k ≈ 30–100,** and then exceed the SAE and transcoder, which are capped by their reconstruction error (0.92–0.96 at layer 30, 0.73–0.81 at layer 35). At small k, the SAE and neurons need fewer components than DEUs.
+- **Same pattern as on the post-trained model (§4.2).** Proxy saturation reproduces. "SCA's pieces are the best components" does not, except at layer 30 for k ≤ 10 under the paper's protocol.
+
+<sub>**Settings:** Qwen3-4B-Base BF16 · layers 30 and 35, last token only · $`D_\mathrm{gene}`$ as §3.2 · SAEs: same recipe as §4.2, trained on Base (layer 30: 73 min, 0.1% dead latents; layer 35: 104 min, 31% dead) · transcoders: `mwhanna/qwen3-4b-transcoders` (trained on post-trained Qwen3-4B) · zeroing each layer's MLP output in turn: `results_base/X5_layer_zero_mlp.json` · 1× A100 80GB (GPU 1)</sub>
 
 ## 4. Contrast: post-trained Qwen3-4B
 
@@ -524,7 +563,7 @@ Reference points: unmodified model 1.00; layer-35 MLP output set to zero 0.42; f
 
 
 - **Two checkpoints.** Base is the main model because it matches the paper's setting; the post-trained model is reported as a contrast (§4).
-- **SAE / transcoder comparison.** On Qwen3-4B it covers layers 30 and 35; on Base it is in progress. The transcoder is a public one trained on the post-trained model. The SAEs were trained here with a single configuration and no tuning. The paper's App. J also compares JumpReLU and BatchTopK SAEs; only TopK is used here.
+- **SAE / transcoder comparison.** It covers layers 30 and 35 on both checkpoints. The transcoder is a public one trained on the post-trained model; on Base it fits layer 30 but not layer 35 (§3.8). The SAEs were trained here with a single configuration and no tuning. The paper's App. J also compares JumpReLU and BatchTopK SAEs; only TopK is used here.
 - **$`D_\mathrm{gene}`$ is rebuilt** from the $`D_\mathrm{prefix}`$ prefixes, because the paper's file is not in the repository. On Base, a quarter of the targets are the blank ` ______`.
 - **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
 - **Readability is judged by eye** from token lists. The paper used an LLM to label directions and assign High/Med/Low levels (App. K, M).

@@ -105,19 +105,26 @@ for path in sorted(R.glob('X4_sae_tc_L*.json')):
             c, ls, mk = CMP[m]
             ax.plot([r['k'] for r in rows], [r['top1_acc'] for r in rows], ls, color=c, marker=mk or None, ms=4,
                     lw=1.8, label=m)
+        refs = {}
         for name, ls in (('Full MLP', ':'), ('Zero MLP (lower)', ':'), ('Full Transcoder', '-.'), ('Full SAE (TopK)', '-.')):
             if name in x4['upper']:
-                v = x4['upper'][name]['top1_acc']
+                v = round(x4['upper'][name]['top1_acc'], 3)
                 ax.axhline(v, color='#999999', lw=0.9, ls=ls)
-                ax.text(1.02, v, f' {name.replace(" (lower)", "")}', transform=ax.get_yaxis_transform(), fontsize=7.5,
-                        va='center', color='#666666')
+                refs.setdefault(v, []).append(name.replace(' (lower)', '').replace(' (TopK)', ''))
+        placed = []
+        for v in sorted(refs):            # one label per value; nudge labels that would overlap
+            y = v if not placed or v - placed[-1] > 0.03 else placed[-1] + 0.03
+            placed.append(y)
+            ax.text(1.02, y, ' ' + ' = '.join(refs[v]), transform=ax.get_yaxis_transform(), fontsize=7.5,
+                    va='center', color='#666666')
         ax.set_xscale('log')
         ax.set_xlabel('k (components kept at this layer)')
         ax.set_title(titles[prot], fontsize=9.5, loc='left')
     axes[0].set_ylabel('Top-1 accuracy on D_gene (↑)')
-    axes[0].legend(frameon=False, fontsize=8.5, loc='lower right')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=9, loc='lower center', ncol=5, bbox_to_anchor=(0.5, -0.01))
     fig.suptitle(f'{MODEL} · reconstruct layer {x4["layer"]} MLP output from top-k components (paper Fig. 7)',
                  x=0.01, ha='left', fontsize=11)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(F / f'X4_sae_tc_L{x4["layer"]}.png', dpi=160)
 print('comparison figures written')
