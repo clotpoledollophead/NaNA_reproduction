@@ -101,7 +101,7 @@ def bases(nn, got, layer, tc, sae, sae_scale):
         pre = (xs - sae['b_dec']) @ sae['W_enc'] + sae['b_enc']
         val, idx = torch.topk(pre, sae['k'])
         f = torch.zeros_like(pre).scatter_(0, idx, torch.relu(val))
-        out['SAE (TopK)'] = Basis(f, sae['W_dec'] * sae_scale, sae['b_dec'] * sae_scale)
+        out['SAE (TopK)'] = Basis(f, sae['W_dec_scaled'], sae['b_dec_scaled'])  # shared, scaled once in main()
     return out
 
 
@@ -172,6 +172,8 @@ def main():
         sd, ck = load_sae(L, nn.device)
         sae = dict(sd, k=ck['k'])
         sae_scale = ck['scale']
+        sae['W_dec_scaled'] = sae['W_dec'] * sae_scale   # one copy for all prompts (a per-prompt copy ran out of memory)
+        sae['b_dec_scaled'] = sae['b_dec'] * sae_scale
     res = {'layer': L, 'fvu_pile': fvu_on_pile(nn, L, tc, sae, sae_scale)}
     print(res['fvu_pile'], flush=True)
 

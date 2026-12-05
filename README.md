@@ -15,6 +15,7 @@ This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Mi
 | Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the top-10 for 50–90% of samples in most layers | **Reproduced**, but the recurring subspaces are not semantic (§3.4) |
 | High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly not readable. A few clear exceptions: *more ↔ less*, *large ↔ low*, *nine ↔ six* [Base: same token lists] | **Not reproduced** |
 | Scaling one semantic subspace steers the output (Fig. 4) | No positive-semantics subspace exists to scale. Scaling the top-contribution one only adds noise | **Not reproduced** |
+| SCA picks better components than SAEs, transcoders and raw neurons (Fig. 7) | Layer 30: with the paper's selection rule, NaNA's DEUs are the worst of the four (top-1 at most 70%; neurons 88%, SAE 86%, transcoder 82%). When every method may pick by contribution to the target, DEUs still need ~5× more components (§3.9) | **Not reproduced** |
 | Training-free and cheap: < 2 min and < 1 GB per projection | 6.6 s and 0.42 GB for all 2,560 subspaces of one projection | **Reproduced** |
 
 ---
@@ -200,6 +201,53 @@ The same pipeline, unchanged, on the base checkpoint `Qwen/Qwen3-4B-Base`. It ha
 
 <sub>**Settings:** as §3.1–3.7, model `Qwen/Qwen3-4B-Base` (BF16) · sanity checks pass: $`\sum_i c_i`$ matches the direct contribution (layer 35: 41.754 against 41.745); gene with all subspaces is within 0.19 logits of the clean model · 1× A100 80GB (GPU 1)</sub>
 
+### 3.9 Comparison with SAEs and transcoders (paper Fig. 7; X4)
+
+The paper reconstructs **one** MLP layer of GPT-2 (layer 10 of 12) from the top-k components of each method, and reports that SCA-selected DEUs recover the target best. Here the same test is run on Qwen3-4B **layer 30**, at the same relative depth (83%).
+
+**Components compared** (last token of each $`D_\mathrm{gene}`$ prompt):
+
+| Method | Components | Source | Reconstruction error (FVU) on Pile / on $`D_\mathrm{gene}`$ |
+|---|---|---|---|
+| MLP neurons | 9,728 | the model | exact |
+| DEU (NaNA) | 2,560 | SVD of $`W_\mathrm{down}`$ | exact |
+| Transcoder | 163,840 (≈ 35–41 active) | [mwhanna/qwen3-4b-transcoders](https://huggingface.co/mwhanna/qwen3-4b-transcoders), MLP input → MLP output | 0.35 / 0.56 |
+| SAE (TopK, k = 64) | 81,920 | trained here on the layer-30 MLP output ([train_sae.py](train_sae.py)) | 0.22\* / 0.49 |
+
+\*In-sample: the Pile FVU was measured on the first tokens of the validation split, which the SAE was trained on. The $`D_\mathrm{gene}`$ FVU (0.49) is out of sample.
+
+The paper's SAE was a public GPT-2 MLP-output SAE. No public SAE exists for Qwen3-4B, so one was trained here: TopK (Gao et al., 2024), 32× expansion, 50M tokens of the Pile validation split, about 77 min on one A100.
+
+**Two ways of choosing the k components:**
+- **A, the paper's protocol.** Each method gets one global set of k components, shared by all 100 prompts. Neurons, SAE and transcoder features are ranked by activation variance across the prompts. DEUs are ranked by how often SCA puts them in a prompt's top-k.
+- **B, added here.** Each method picks its own k components per prompt, by direct contribution to the target logit, $`a_j\,(d_j\cdot t^*)`$. This is SCA applied to every basis, so every method gets the same target information.
+
+![X4](figures/X4_sae_tc_L30.png)
+
+Top-1 accuracy on $`D_\mathrm{gene}`$ after replacing layer 30's MLP output with the k-component reconstruction:
+
+| k | 1 | 10 | 50 | 100 | 200 | 1000 |
+|---|---|---|---|---|---|---|
+| **A** · MLP neurons | 0.66 | 0.71 | 0.74 | 0.79 | 0.86 | 0.86 |
+| **A** · DEU (NaNA, SCA frequency) | 0.61 | 0.66 | 0.63 | 0.70 | 0.62 | 0.63 |
+| **A** · Transcoder | 0.64 | 0.66 | 0.77 | 0.81 | 0.82 | 0.82 |
+| **A** · SAE | 0.66 | 0.71 | 0.77 | 0.85 | 0.86 | 0.86 |
+| **A** · Random DEU | 0.59 | 0.58 | 0.62 | 0.58 | 0.58 | 0.74 |
+| **B** · MLP neurons | 0.78 | 0.95 | 1.00 | 1.00 | 1.00 | 1.00 |
+| **B** · DEU (NaNA) | 0.59 | 0.80 | 0.96 | 0.99 | 1.00 | 1.00 |
+| **B** · Transcoder | 0.72 | 0.95 | 0.97 | 0.97 | 0.97 | 0.97 |
+| **B** · SAE | 0.78 | 0.97 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+Reference points: unmodified model 1.00; layer-30 MLP output set to zero 0.58; full transcoder 0.82; full SAE 0.86.
+
+**Reading:**
+- **The paper's result does not reproduce here.** Under its own protocol, DEUs are the weakest of the four methods and are close to random DEUs. Their top-1 accuracy never exceeds 0.70, while neurons, the SAE and the transcoder reach 0.82–0.88.
+- **Giving every method the target information does not reverse it.** Under protocol B, raw neurons, the SAE and the transcoder reach 95–97% with 10 components. DEUs need about 50. The rotation SVD provides does not concentrate the target-relevant output into fewer components than the neuron basis does.
+- **The proxies' approximation error is real.** The paper's point about it holds. The full transcoder alone drops top-1 to 0.82, and the full SAE to 0.86, while neurons and DEUs reconstruct the layer exactly. That caps protocol A for both proxies. Under B, target-aware selection hides it: the SAE reaches 1.00 even though its full reconstruction gives 0.86, the same target bias as in §4.1.
+- **One layer has a narrow range.** Zeroing the whole layer-30 MLP output still leaves 58% top-1, because the other layers compensate. Mean target probability barely moves under protocol A (0.17–0.20 for every method), so top-1 accuracy is the informative metric. The raw target logit is not reliable here, because the final RMSNorm rescales every logit when the residual norm changes; the logit-recovery numbers in the JSON should be read with that in mind.
+
+<sub>**Settings:** Qwen3-4B (BF16), layer 30, last token only, the other layers untouched · $`D_\mathrm{gene}`$ as §3.2 (100 prompts, target = model's own top-1) · transcoder: ReLU, no skip connection, input = MLP input after RMSNorm · SAE: TopK k = 64, 81,920 latents, Adam lr 8.9e-5, batch 4,096, AuxK on latents dead for 10M tokens (0.1% dead at the end), activations scaled to mean norm √d, position 0 skipped · FVU on Pile: 32 × 127 tokens from the start of the validation split (in-sample for the SAE) · random DEU: one fixed draw per k · 1× A100 80GB (GPU 0)</sub>
+
 ## 4. Discussion
 
 ### 4.1 Why reconstruction needs more subspaces, and a caveat on the metric
@@ -217,7 +265,7 @@ The same pipeline, unchanged, on the base checkpoint `Qwen/Qwen3-4B-Base`. It ha
 
 ## 5. Deviations and limitations
 
-- **No SAE or TransCoder comparison** (paper Fig. 7). It would need SAEs and transcoders trained on Qwen3-4B; the paper used pretrained GPT-2 ones.
+- **SAE / transcoder comparison at one layer** (§3.9). The transcoder is a public one (163,840 features); the SAE was trained here (81,920 features, 50M tokens) with a single configuration and no tuning. A layer-35 run (the most sensitive layer, see `results/X5_layer_zero_mlp.json`) is in progress.
 - **Two checkpoints.** The main results use the post-trained Qwen3-4B; §3.8 repeats everything on Qwen3-4B-Base, which is closer to the paper's GPT-2 setting.
 - **$`D_\mathrm{gene}`$ is rebuilt** from the $`D_\mathrm{prefix}`$ prefixes, because the paper's file is not in the repository.
 - **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
@@ -235,6 +283,10 @@ CUDA_VISIBLE_DEVICES=0 $PY sanity.py
 CUDA_VISIBLE_DEVICES=0 $PY run_experiments.py case scale anchors interp freq gene cost   # about 5 min after loading
 CUDA_VISIBLE_DEVICES=0 $PY run_extra.py
 $PY make_plots.py
+
+# SAE / transcoder comparison (needs ../assets/val.jsonl.zst and ../assets/layer_30.safetensors; zstandard)
+CUDA_VISIBLE_DEVICES=0 $PY train_sae.py --layer 30 --tokens 50000000   # ~77 min
+CUDA_VISIBLE_DEVICES=0 $PY compare_sae_tc.py --layer 30                 # ~15 min
 
 # Qwen3-4B-Base: same scripts, different model and output folders
 export NANA_MODEL=/path/to/Qwen3-4B-Base NANA_RESULTS=results_base NANA_FIGURES=figures_base NANA_LABEL=Qwen3-4B-Base

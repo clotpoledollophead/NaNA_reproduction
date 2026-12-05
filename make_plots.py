@@ -91,3 +91,33 @@ fig.suptitle(f'{MODEL} · 20 anchor cases (paper Table 8): target rank after int
 fig.tight_layout()
 fig.savefig(F / 'E6_anchors.png', dpi=160)
 print('figures written to', F)
+
+# SAE / transcoder comparison (paper Fig. 7), one figure per layer that has results
+CMP = {'MLP neurons': ('#7a7a7a', '-', 'o'), 'DEU (NaNA)': ('#2a6fdb', '-', 's'), 'Transcoder': ('#e08a1e', '-', '^'),
+       'SAE (TopK)': ('#2f9e6e', '-', 'D'), 'Random DEU': ('#2a6fdb', '--', '')}
+for path in sorted(R.glob('X4_sae_tc_L*.json')):
+    x4 = json.loads(path.read_text())
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
+    titles = {'protocol_A': 'A · paper protocol: one global set (variance / SCA frequency)',
+              'protocol_B': 'B · per prompt, top-k by direct contribution to the target'}
+    for ax, prot in zip(axes, ('protocol_A', 'protocol_B')):
+        for m, rows in x4[prot].items():
+            c, ls, mk = CMP[m]
+            ax.plot([r['k'] for r in rows], [r['top1_acc'] for r in rows], ls, color=c, marker=mk or None, ms=4,
+                    lw=1.8, label=m)
+        for name, ls in (('Full MLP', ':'), ('Zero MLP (lower)', ':'), ('Full Transcoder', '-.'), ('Full SAE (TopK)', '-.')):
+            if name in x4['upper']:
+                v = x4['upper'][name]['top1_acc']
+                ax.axhline(v, color='#999999', lw=0.9, ls=ls)
+                ax.text(1.02, v, f' {name.replace(" (lower)", "")}', transform=ax.get_yaxis_transform(), fontsize=7.5,
+                        va='center', color='#666666')
+        ax.set_xscale('log')
+        ax.set_xlabel('k (components kept at this layer)')
+        ax.set_title(titles[prot], fontsize=9.5, loc='left')
+    axes[0].set_ylabel('Top-1 accuracy on D_gene (↑)')
+    axes[0].legend(frameon=False, fontsize=8.5, loc='lower right')
+    fig.suptitle(f'{MODEL} · reconstruct layer {x4["layer"]} MLP output from top-k components (paper Fig. 7)',
+                 x=0.01, ha='left', fontsize=11)
+    fig.tight_layout()
+    fig.savefig(F / f'X4_sae_tc_L{x4["layer"]}.png', dpi=160)
+print('comparison figures written')

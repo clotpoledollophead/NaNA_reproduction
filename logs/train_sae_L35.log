@@ -1,47 +1,35 @@
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.17it/s]
-/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
-  warnings.warn("Can't initialize NVML")
-Traceback (most recent call last):
-  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 166, in <module>
-    main()
-  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 120, in main
-    chunk.append(activations(nn, seqs, args.layer))
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
-    return func(*args, **kwargs)
-  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 83, in activations
-    nn.model(input_ids=torch.tensor(seqs, device=nn.device))
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/generic.py", line 940, in wrapper
-    output = func(self, *args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 480, in forward
-    outputs: BaseModelOutputWithPast = self.model(
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/generic.py", line 1064, in wrapper
-    outputs = func(self, *args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
-    hidden_states = decoder_layer(
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
-    return super().__call__(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
-    return func(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 275, in forward
-    hidden_states = self.mlp(hidden_states)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1857, in _call_impl
-    return inner()
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1805, in inner
-    result = forward_call(*args, **kwargs)
-  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
-    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
-RuntimeError: NVML_SUCCESS == DriverAPI::get()->nvmlInit_v2_() INTERNAL ASSERT FAILED at "/pytorch/c10/cuda/CUDACachingAllocator.cpp":983, please report a bug to PyTorch. 
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.93it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (254873 > 131072). Running this sequence through the model will result in indexing errors
+{"step": 200, "tokens": 819200, "fvu": 0.19007760286331177, "mse": 287.6500244140625, "aux": 0.0, "dead_frac": 0.0, "min": 2.059987485408783}
+{"step": 400, "tokens": 1638400, "fvu": 0.1280660331249237, "mse": 193.03475952148438, "aux": 0.0, "dead_frac": 0.0, "min": 2.3583550453186035}
+{"step": 600, "tokens": 2457600, "fvu": 0.10055519640445709, "mse": 160.86044311523438, "aux": 0.0, "dead_frac": 0.0, "min": 4.427974100907644}
+{"step": 800, "tokens": 3276800, "fvu": 0.08977647125720978, "mse": 136.88674926757812, "aux": 0.0, "dead_frac": 0.0, "min": 4.726864814758301}
+{"step": 1000, "tokens": 4096000, "fvu": 0.04513480141758919, "mse": 140.40277099609375, "aux": 0.0, "dead_frac": 0.0, "min": 6.800460831324259}
+{"step": 1200, "tokens": 4915200, "fvu": 0.04382406920194626, "mse": 125.65673828125, "aux": 0.0, "dead_frac": 0.0, "min": 7.099280289808909}
+{"step": 1400, "tokens": 5734400, "fvu": 0.038609012961387634, "mse": 122.46439361572266, "aux": 0.0, "dead_frac": 0.0, "min": 7.398157711823782}
+{"step": 1600, "tokens": 6553600, "fvu": 0.07484494149684906, "mse": 110.19180297851562, "aux": 0.0, "dead_frac": 0.0, "min": 9.470593476295472}
+{"step": 1800, "tokens": 7372800, "fvu": 0.06840216368436813, "mse": 106.85862731933594, "aux": 0.0, "dead_frac": 0.0, "min": 9.769712364673614}
+{"step": 2000, "tokens": 8192000, "fvu": 0.08289428055286407, "mse": 122.88433837890625, "aux": 0.0, "dead_frac": 0.0, "min": 11.840848243236541}
+{"step": 2200, "tokens": 9011200, "fvu": 0.07336921244859695, "mse": 108.0711669921875, "aux": 0.0, "dead_frac": 0.0, "min": 12.140300186475118}
+{"step": 2400, "tokens": 9830400, "fvu": 0.07100941985845566, "mse": 105.64620208740234, "aux": 0.0, "dead_frac": 0.0, "min": 12.439729793866475}
+{"step": 2600, "tokens": 10649600, "fvu": 0.05717388167977333, "mse": 93.94125366210938, "aux": 0.0, "dead_frac": 0.0, "min": 14.507522420088451}
+{"step": 2800, "tokens": 11468800, "fvu": 0.056040771305561066, "mse": 92.39543151855469, "aux": 0.0, "dead_frac": 0.0, "min": 14.80467695792516}
+{"step": 3000, "tokens": 12288000, "fvu": 0.06705180555582047, "mse": 103.6111831665039, "aux": 0.0, "dead_frac": 0.0, "min": 16.869759102662403}
+{"step": 3200, "tokens": 13107200, "fvu": 0.06985102593898773, "mse": 97.0622329711914, "aux": 0.0, "dead_frac": 0.0, "min": 17.16685378154119}
+{"step": 3400, "tokens": 13926400, "fvu": 0.0592561773955822, "mse": 92.32232666015625, "aux": 0.0, "dead_frac": 0.0, "min": 17.464031600952147}
+{"step": 3600, "tokens": 14745600, "fvu": 0.058468349277973175, "mse": 86.55775451660156, "aux": 0.0, "dead_frac": 0.0, "min": 19.53035603761673}
+{"step": 3800, "tokens": 15564800, "fvu": 0.05609336867928505, "mse": 83.15054321289062, "aux": 0.0, "dead_frac": 0.0, "min": 19.827519388993583}
+{"step": 4000, "tokens": 16384000, "fvu": 0.060710739344358444, "mse": 97.80833435058594, "aux": 0.0, "dead_frac": 0.0, "min": 21.894440551598866}
+{"step": 4200, "tokens": 17203200, "fvu": 0.06309963017702103, "mse": 91.34532165527344, "aux": 0.0, "dead_frac": 0.0, "min": 22.191641092300415}
+{"step": 4400, "tokens": 18022400, "fvu": 0.06088939309120178, "mse": 91.16939544677734, "aux": 0.0, "dead_frac": 0.0, "min": 22.48882268667221}
+{"step": 4600, "tokens": 18841600, "fvu": 0.058872029185295105, "mse": 92.30279541015625, "aux": 0.0, "dead_frac": 0.0, "min": 24.557449189821877}
+{"step": 4800, "tokens": 19660800, "fvu": 0.055017806589603424, "mse": 86.39781951904297, "aux": 0.0, "dead_frac": 0.0, "min": 24.85499270359675}
+{"step": 5000, "tokens": 20480000, "fvu": 0.0778610035777092, "mse": 120.19215393066406, "aux": 0.0, "dead_frac": 0.0, "min": 26.925914657115936}
+{"step": 5200, "tokens": 21299200, "fvu": 0.06962821632623672, "mse": 110.16947937011719, "aux": 0.0, "dead_frac": 0.0, "min": 27.223333728313445}
+{"step": 5400, "tokens": 22118400, "fvu": 0.06383427232503891, "mse": 105.55314636230469, "aux": 0.0, "dead_frac": 0.0, "min": 29.289623057842256}
+{"step": 5600, "tokens": 22937600, "fvu": 0.05265906825661659, "mse": 90.28841400146484, "aux": 2.8215131759643555, "dead_frac": 2.441406286379788e-05, "min": 30.2010134657224}
+{"step": 5800, "tokens": 23756800, "fvu": 0.05128787085413933, "mse": 85.50709533691406, "aux": 2.6720967292785645, "dead_frac": 2.441406286379788e-05, "min": 31.511766322453816}
+{"step": 6000, "tokens": 24576000, "fvu": 0.07444922626018524, "mse": 117.68932342529297, "aux": 3.6777915954589844, "dead_frac": 6.103515625e-05, "min": 34.59065758784612}
+{"step": 6200, "tokens": 25395200, "fvu": 0.06617017835378647, "mse": 102.8311767578125, "aux": 3.2134742736816406, "dead_frac": 7.324219041038305e-05, "min": 35.90258479913076}
+{"step": 6400, "tokens": 26214400, "fvu": 0.043122708797454834, "mse": 83.14080047607422, "aux": 2.598156213760376, "dead_frac": 9.765625145519152e-05, "min": 38.9858238140742}
+{"step": 6600, "tokens": 27033600, "fvu": 0.04437326267361641, "mse": 82.06771087646484, "aux": 2.5646228790283203, "dead_frac": 0.0002563476737122983, "min": 40.29863013426463}
