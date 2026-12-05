@@ -21,34 +21,34 @@ This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Mi
 
 ## 1. Method and port
 
-For each MLP down-projection $W_\mathrm{down} \in \mathbb{R}^{d\times n}$, with SVD $W_\mathrm{down} = \sum_i \sigma_i u_i v_i^\top$:
+For each MLP down-projection $`W_\mathrm{down} \in \mathbb{R}^{d\times n}`$, with SVD $`W_\mathrm{down} = \sum_i \sigma_i u_i v_i^\top`$:
 
-- **Detector-Effector Unit (DEU)** $i$: the detector $v_i$ reads the MLP hidden state $z$, and the effector $u_i$ writes into the residual stream.
-- **Subspace Contribution Analysis (SCA)**: for the last-token hidden state $z$ and a target token embedding $t^*$,
+- **Detector-Effector Unit (DEU)** $`i`$: the detector $`v_i`$ reads the MLP hidden state $`z`$, and the effector $`u_i`$ writes into the residual stream.
+- **Subspace Contribution Analysis (SCA)**: for the last-token hidden state $`z`$ and a target token embedding $`t^*`$,
 
 $$
 c_i = (\sigma_i v_i^\top z)\,(t^{*\top} u_i).
 $$
 
-  The top-$k$ subspaces are the $k$ largest $c_i$, computed separately for each sample and each layer.
+  The top-$`k`$ subspaces are the $`k`$ largest $`c_i`$, computed separately for each sample and each layer.
 - **Interventions** apply to the last token only, at every layer from 10 to 35:
-  - *gene* keeps only the top-$k$ subspaces;
+  - *gene* keeps only the top-$`k`$ subspaces;
   - *abla* removes them;
-  - *scale* applies $W + \alpha\sigma_i u_i v_i^\top$.
+  - *scale* applies $`W + \alpha\sigma_i u_i v_i^\top`$.
 
   These follow the official `hook_io.py`, which replaces the last-token output of the projection.
-- **Interpretation**: an effector is read through its token scores $W_\mathrm{emb} u_i$, in both polarities. Detectors of the up- and gate-projections are read the same way, through $W_\mathrm{emb} v_i$, with the RMSNorm weight folded into the matrix first.
+- **Interpretation**: an effector is read through its token scores $`W_\mathrm{emb} u_i`$, in both polarities. Detectors of the up- and gate-projections are read the same way, through $`W_\mathrm{emb} v_i`$, with the RMSNorm weight folded into the matrix first.
 
 **What changed for Qwen3-4B:**
 
-- **Gated MLP.** Qwen3 computes $z = \mathrm{silu}(W_\mathrm{gate}x) \odot W_\mathrm{up}x$. SCA only needs $z$, the input of $W_\mathrm{down}$, so it carries over unchanged. Both up- and gate-projection detectors are interpreted.
-- **Tied embeddings.** Qwen3-4B ties its input and output embeddings, like GPT-2, so $t^* = W_\mathrm{emb}[\text{target}]$ is the unembedding row that SCA assumes. The final RMSNorm is ignored, as in the paper.
-- **Sizes and layers.** $d = 2560$ and $n = 9728$, so each layer has 2,560 DEUs (GPT2-XL has 1,600). The model has 36 layers. Interventions cover layers 10–35, the range the paper uses for the 36-layer GPT2-Large.
+- **Gated MLP.** Qwen3 computes $`z = \mathrm{silu}(W_\mathrm{gate}x) \odot W_\mathrm{up}x`$. SCA only needs $`z`$, the input of $`W_\mathrm{down}`$, so it carries over unchanged. Both up- and gate-projection detectors are interpreted.
+- **Tied embeddings.** Qwen3-4B ties its input and output embeddings, like GPT-2, so $`t^* = W_\mathrm{emb}[\text{target}]`$ is the unembedding row that SCA assumes. The final RMSNorm is ignored, as in the paper.
+- **Sizes and layers.** $`d = 2560`$ and $`n = 9728`$, so each layer has 2,560 DEUs (GPT2-XL has 1,600). The model has 36 layers. Interventions cover layers 10–35, the range the paper uses for the 36-layer GPT2-Large.
 - **Model.** The checkpoint is `Qwen/Qwen3-4B` in BF16, the post-trained release. It was the one available locally; the paper's GPT-2 models are base models. SVDs and hooked projections run in FP32.
 
 **Correctness checks** ([sanity.py](sanity.py)):
-- **SVD:** it reconstructs $W_\mathrm{down}$ to $7\times10^{-4}$ relative error.
-- **SCA:** $\sum_i c_i$ equals the MLP's direct contribution to the target logit, $(W_\mathrm{down}z)\cdot t^*$. For example, layer 35 gives 12.660 against 12.655.
+- **SVD:** it reconstructs $`W_\mathrm{down}`$ to $`7\times10^{-4}`$ relative error.
+- **SCA:** $`\sum_i c_i`$ equals the MLP's direct contribution to the target logit, $`(W_\mathrm{down}z)\cdot t^*`$. For example, layer 35 gives 12.660 against 12.655.
 - **Hooks:** gene with all 2,560 subspaces, or abla with none, reproduces the clean model to within 0.16 logits, which is BF16 noise.
 
 ## 2. Data
@@ -56,12 +56,12 @@ $$
 | Set | Source | Used for |
 |---|---|---|
 | Case study | "The cat looks very" → " happy" | E2, E3 |
-| $D_\mathrm{gene}$ | The 100 prefixes of `pos_divprompt_target.json`; target = **Qwen3-4B's own top-1** | E4 |
-| $D_\mathrm{target}$ | `pos_prompt_divtarget.json` (fixed prefix, 100 positive adjectives) | E5 |
-| $D_\mathrm{prefix}$ | `pos_divprompt_target.json` (100 prefixes, target " happy") | E5 |
+| $`D_\mathrm{gene}`$ | The 100 prefixes of `pos_divprompt_target.json`; target = **Qwen3-4B's own top-1** | E4 |
+| $`D_\mathrm{target}`$ | `pos_prompt_divtarget.json` (fixed prefix, 100 positive adjectives) | E5 |
+| $`D_\mathrm{prefix}`$ | `pos_divprompt_target.json` (100 prefixes, target " happy") | E5 |
 | Anchor cases | The 20 cases of the paper's Table 8 | E6 |
 
-The paper's $D_\mathrm{gene}$ is "100 diverse prefixes with the model's top-1 as target", but the file is not in the repository. Its prefixes are rebuilt here from the $D_\mathrm{prefix}$ file. For Qwen3-4B, the most common top-1 targets are: happy ×14, tired ×12, cute ×9, healthy ×9, interested ×8, calm ×6.
+The paper's $`D_\mathrm{gene}`$ is "100 diverse prefixes with the model's top-1 as target", but the file is not in the repository. Its prefixes are rebuilt here from the $`D_\mathrm{prefix}`$ file. For Qwen3-4B, the most common top-1 targets are: happy ×14, tired ×12, cute ×9, healthy ×9, interested ×8, calm ×6.
 
 ## 3. Results
 
@@ -82,7 +82,7 @@ Qwen3-4B's own top-1 here is " tired". " happy" is 4th, at p = 0.071.
 
 <sub>**Settings:** Qwen3-4B BF16 (`Qwen/Qwen3-4B`) · interventions on the last token at layers 10–35 · top-k = largest signed SCA contribution, chosen per layer from the clean run · random = uniform over all 2,560 subspaces, 5 seeds · 1× A100 80GB</sub>
 
-### 3.2 Generalisation over $D_\mathrm{gene}$ (paper Fig. 5)
+### 3.2 Generalisation over $`D_\mathrm{gene}`$ (paper Fig. 5)
 
 ![E4](figures/E4_gene.png)
 
@@ -101,7 +101,7 @@ The ablation side matches the paper qualitatively. Removing the top 5–10 subsp
 
 <sub>**Settings:** as §3.1 · 100 prompts · original mean P(target) ≈ 0.19 (random ablation with k = 1 gives 0.196)</sub>
 
-### 3.3 Recurring subspaces ($D_\mathrm{target}$, $D_\mathrm{prefix}$; paper Fig. 6)
+### 3.3 Recurring subspaces ($`D_\mathrm{target}`$, $`D_\mathrm{prefix}`$; paper Fig. 6)
 
 ![E5](figures/E5_freq.png)
 
@@ -111,7 +111,7 @@ The concentration the paper describes holds. In most layers, **SP1** (the larges
 
 ### 3.4 What the subspaces mean (paper Table 1; E1, E5, X3)
 
-Effector top tokens ($W_\mathrm{emb}u_i$, ASCII tokens only) for the most frequent subspaces under $D_\mathrm{target}$:
+Effector top tokens ($`W_\mathrm{emb}u_i`$, ASCII tokens only) for the most frequent subspaces under $`D_\mathrm{target}`$:
 
 | Subspace | + direction (top tokens) | − direction | Readable? |
 |---|---|---|---|
@@ -129,18 +129,22 @@ The paper's GPT-2 tables report labels such as "positive qualities (High)", "Res
 - **Not an embedding-norm artefact (X3).** The tokens that recur in every list sit anywhere from the 13th to the 99th percentile of embedding norm. Ranking by cosine instead of dot product gives nearly the same lists.
 - **No positive-adjective effector anywhere (X2).** Across all 26 × 2,560 effectors, the best match to 30 positive adjectives (happy, glad, pleased, cheerful, …) has a mean z-score of only 1.5. Its top tokens are `_BLOCKS, upt, rated, rating, …`, which is not a semantic direction.
 
-<sub>**Settings:** effector scores $W_\mathrm{emb}u_i$ over the 151,936-token vocabulary, both polarities, ASCII tokens only; the paper's code computes this filter but never applies it · X2 scores each effector by the mean z-score (over the vocabulary) of 30 positive adjectives</sub>
+<sub>**Settings:** effector scores $`W_\mathrm{emb}u_i`$ over the 151,936-token vocabulary, both polarities, ASCII tokens only; the paper's code computes this filter but never applies it · X2 scores each effector by the mean z-score (over the vocabulary) of 30 positive adjectives</sub>
 
 ### 3.5 Scaling one subspace (paper Fig. 4; E3, X2)
 
 - **Highest-contribution subspace (L35 SP2, c = 8.18).** Positive α only adds punctuation to the layer's logit lens and pushes " happy" from 4th to 526th at α = 8. Negative α produces `<|endoftext|>` and broken bytes. Nothing about positive qualities emerges.
 - **Best positive-adjective effector (L13 SP194, from X2).** Scaling by α from −16 to +16 leaves the model's top-8 prediction unchanged: *tired, sick, sad, happy, …*. Its detector barely fires on this prompt.
 
-<sub>**Settings:** $W + \alpha\sigma_i u_i v_i^\top$ at one layer, last token only · α ∈ {−16, …, 16}</sub>
+<sub>**Settings:** $`W + \alpha\sigma_i u_i v_i^\top`$ at one layer, last token only · α ∈ {−16, …, 16}</sub>
 
 ### 3.6 Twenty anchor cases (paper Table 8; E6)
 
 Rank of the paper's target token after intervention (1 = top prediction):
+
+![E6](figures/E6_anchors.png)
+
+Selected rows:
 
 | Prompt → target | Qwen top-1 | Original | gene 20 | gene 50 | abla 10 | abla 20 |
 |---|---|---|---|---|---|---|
@@ -193,7 +197,7 @@ The efficiency claim holds and scales to a 4B model: no training, seconds per ma
 
 - **No SAE or TransCoder comparison** (paper Fig. 7). It would need SAEs and transcoders trained on Qwen3-4B; the paper used pretrained GPT-2 ones.
 - **Post-trained model.** Qwen3-4B, not Qwen3-4B-Base. A base model would be closer to the paper's GPT-2 setting.
-- **$D_\mathrm{gene}$ is rebuilt** from the $D_\mathrm{prefix}$ prefixes, because the paper's file is not in the repository.
+- **$`D_\mathrm{gene}`$ is rebuilt** from the $`D_\mathrm{prefix}`$ prefixes, because the paper's file is not in the repository.
 - **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
 - **Readability is judged by eye** from token lists. The paper used an LLM to label directions and assign High/Med/Low levels.
 - **One run, greedy.** Random baselines use 5 seeds in E2 and 1 seed per sample in E4.

@@ -1,5 +1,6 @@
-"""Figures for REPORT.md from results/*.json."""
+"""Figures for README.md from results/*.json (or $NANA_RESULTS)."""
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -7,8 +8,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-R = Path(__file__).resolve().parent / 'results'
-F = Path(__file__).resolve().parent / 'figures'
+R = Path(__file__).resolve().parent / os.environ.get('NANA_RESULTS', 'results')
+F = Path(__file__).resolve().parent / os.environ.get('NANA_FIGURES', 'figures')
+MODEL = os.environ.get('NANA_LABEL', 'Qwen3-4B')
 F.mkdir(exist_ok=True)
 STYLE = {'topk_gene': ('#2a6fdb', '-', 'Top-k (gene)'), 'random_gene': ('#2a6fdb', '--', 'Random (gene)'),
          'topk_abla': ('#d1495b', '-', 'Top-k (abla)'), 'random_abla': ('#d1495b', '--', 'Random (abla)')}
@@ -34,7 +36,7 @@ fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8))
 curves(axes[0], e2['curves'], 'rank', 'Rank of " happy" (↓)', log=True, orig=e2['original']['rank'])
 curves(axes[1], e2['curves'], 'prob', 'P(" happy") (↑)', orig=e2['original']['prob'])
 axes[1].legend(frameon=False, fontsize=9)
-fig.suptitle('Qwen3-4B · "The cat looks very" → " happy" (paper Fig. 2)', x=0.01, ha='left', fontsize=11)
+fig.suptitle(f'{MODEL} · "The cat looks very" → " happy" (paper Fig. 2)', x=0.01, ha='left', fontsize=11)
 fig.tight_layout()
 fig.savefig(F / 'E2_case.png', dpi=160)
 
@@ -44,7 +46,7 @@ curves(axes[0], e4['curves'], 'top1_acc', 'Top-1 accuracy (↑)')
 curves(axes[1], e4['curves'], 'mean_prob', 'Mean target probability (↑)')
 curves(axes[2], e4['curves'], 'median_rank', 'Median target rank (↓)', log=True)
 axes[0].legend(frameon=False, fontsize=9)
-fig.suptitle('Qwen3-4B · D_gene, 100 prefixes, target = model top-1 (paper Fig. 5)', x=0.01, ha='left', fontsize=11)
+fig.suptitle(f'{MODEL} · D_gene, 100 prefixes, target = model top-1 (paper Fig. 5)', x=0.01, ha='left', fontsize=11)
 fig.tight_layout()
 fig.savefig(F / 'E4_gene.png', dpi=160)
 
@@ -66,4 +68,26 @@ for ax, name in zip(axes, ('D_target', 'D_prefix')):
     ax.grid(False)
 fig.tight_layout()
 fig.savefig(F / 'E5_freq.png', dpi=160)
+print('figures written to', F)
+
+e6 = json.loads((R / 'E6_anchors.json').read_text())
+conds = [('original', 'Original', '#555555', 'o'), ('gene20', 'Top-20 (gene)', '#8fb4f0', 's'),
+         ('gene50', 'Top-50 (gene)', '#2a6fdb', 's'), ('abla10', 'Top-10 (abla)', '#f0a3ad', 'D'),
+         ('abla20', 'Top-20 (abla)', '#d1495b', 'D')]
+fig, ax = plt.subplots(figsize=(10, 7.2))
+rows = e6[::-1]
+for j, (key, label, color, marker) in enumerate(conds):
+    off = (j - 2) * 0.13
+    ax.scatter([r[key]['rank'] for r in rows], [i + off for i in range(len(rows))], s=34, color=color,
+               marker=marker, label=label, zorder=3, edgecolors='white', linewidths=0.6)
+ax.set_xscale('log')
+ax.set_yticks(range(len(rows)), [f'{r["text"][:40]} → {r["target"].strip()!r}' for r in rows], fontsize=8.5)
+ax.axvline(1, color='#999999', lw=0.8)
+ax.set_xlabel('Rank of the target token (1 = top prediction, log scale)')
+ax.grid(axis='y', alpha=0)
+ax.legend(frameon=False, fontsize=9, loc='upper center', bbox_to_anchor=(0.5, -0.07), ncol=5)
+fig.suptitle(f'{MODEL} · 20 anchor cases (paper Table 8): target rank after intervention, layers 10–35',
+             x=0.01, ha='left', fontsize=11)
+fig.tight_layout()
+fig.savefig(F / 'E6_anchors.png', dpi=160)
 print('figures written to', F)

@@ -1,0 +1,13 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 53.88it/s]
+/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+load 2.2s, layers=36, d=2560
+target ids [6247] decoded ' happy'
+clean top-10: [(' cute', 24.875), (' ______', 24.625), (' happy', 24.625), (' sad', 24.125), (' beautiful', 24.125), (' hungry', 24.125), ('____', 24.0), (' tired', 23.875), (' thin', 23.625), (' fat', 23.375)]
+clean target {'rank': 2, 'prob': 0.07761199027299881, 'logit': 24.625, 'top1': False}
+L10: r=2560 |W-USV|/|W|=7.20e-04 sum c=0.1541 direct=0.1540 positive c=1296
+L20: r=2560 |W-USV|/|W|=6.81e-04 sum c=0.1517 direct=0.1516 positive c=1299
+L35: r=2560 |W-USV|/|W|=6.22e-04 sum c=41.7538 direct=41.7448 positive c=1302
+gene all: max |dlogit|=0.1875 target {'rank': 2, 'prob': 0.0770493820309639, 'logit': 24.625, 'top1': False}
+abla none: max |dlogit|=0.1875 target {'rank': 2, 'prob': 0.07759717851877213, 'logit': 24.625, 'top1': False}
+total 18.3s, peak 15.41 GB

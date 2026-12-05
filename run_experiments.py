@@ -12,6 +12,7 @@
 """
 import argparse
 import json
+import os
 import time
 from collections import Counter
 from pathlib import Path
@@ -22,7 +23,7 @@ from nana_qwen import NaNA, default_layers, seeded_random_idx, setup_env
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / 'code' / 'dataset'  # clone of github.com/minxue29031/NaNA next to this repository
-OUT = ROOT / 'results'
+OUT = ROOT / os.environ.get('NANA_RESULTS', 'results')
 KS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100]
 
 ANCHORS = [  # paper Table 8

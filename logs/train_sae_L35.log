@@ -1,0 +1,47 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.17it/s]
+/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+Traceback (most recent call last):
+  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 166, in <module>
+    main()
+  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 120, in main
+    chunk.append(activations(nn, seqs, args.layer))
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/S115065538/NaNA/qwen3/train_sae.py", line 83, in activations
+    nn.model(input_ids=torch.tensor(seqs, device=nn.device))
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/generic.py", line 940, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 480, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 275, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+    return inner()
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1805, in inner
+    result = forward_call(*args, **kwargs)
+  File "/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+RuntimeError: NVML_SUCCESS == DriverAPI::get()->nvmlInit_v2_() INTERNAL ASSERT FAILED at "/pytorch/c10/cuda/CUDACachingAllocator.cpp":983, please report a bug to PyTorch. 

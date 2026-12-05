@@ -8,6 +8,7 @@
                 cosine interpretations for the E5 most-frequent subspaces.
 """
 import json
+import os
 import time
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import torch
 
 from nana_qwen import NaNA, default_layers
 
-OUT = Path(__file__).resolve().parent / 'results'
+OUT = Path(__file__).resolve().parent / os.environ.get('NANA_RESULTS', 'results')
 POS = [' happy', ' glad', ' pleased', ' cheerful', ' joyful', ' delighted', ' content', ' proud', ' calm', ' relaxed',
        ' healthy', ' strong', ' good', ' great', ' wonderful', ' lovely', ' beautiful', ' cute', ' sweet', ' kind',
        ' friendly', ' gentle', ' bright', ' excited', ' grateful', ' comfortable', ' peaceful', ' confident', ' fine',

@@ -1,0 +1,668 @@
+{
+ "layer": 30,
+ "fvu_pile": {
+  "tokens": 4064,
+  "transcoder_fvu": 0.3542317748069763,
+  "transcoder_mean_L0": 35.11392593383789
+ },
+ "fvu_dgene_last_token": {
+  "MLP neurons": 2.3937296646181494e-05,
+  "DEU (NaNA)": 2.548779775679577e-05,
+  "Transcoder": 0.5610595345497131
+ },
+ "protocol_A": {
+  "MLP neurons": [
+   {
+    "k": 1,
+    "mean_rank": 1.54,
+    "median_rank": 1,
+    "mean_prob": 0.18799402413889765,
+    "top1_acc": 0.66
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.55,
+    "median_rank": 1,
+    "mean_prob": 0.18057092860341073,
+    "top1_acc": 0.64
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.58,
+    "median_rank": 1,
+    "mean_prob": 0.18051112661138177,
+    "top1_acc": 0.69
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.53,
+    "median_rank": 1,
+    "mean_prob": 0.17735191455110907,
+    "top1_acc": 0.71
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.44,
+    "median_rank": 1,
+    "mean_prob": 0.18359122633934022,
+    "top1_acc": 0.72
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.33,
+    "median_rank": 1,
+    "mean_prob": 0.18525044426321982,
+    "top1_acc": 0.72
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.35,
+    "median_rank": 1,
+    "mean_prob": 0.1862956514582038,
+    "top1_acc": 0.74
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.23,
+    "median_rank": 1,
+    "mean_prob": 0.1917537522315979,
+    "top1_acc": 0.79
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.12,
+    "median_rank": 1,
+    "mean_prob": 0.1921961944177747,
+    "top1_acc": 0.86
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.11,
+    "median_rank": 1,
+    "mean_prob": 0.18924301479011774,
+    "top1_acc": 0.88
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.11,
+    "median_rank": 1,
+    "mean_prob": 0.1886390095949173,
+    "top1_acc": 0.86
+   }
+  ],
+  "DEU (NaNA)": [
+   {
+    "k": 1,
+    "mean_rank": 1.81,
+    "median_rank": 1,
+    "mean_prob": 0.1726152853295207,
+    "top1_acc": 0.61
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.82,
+    "median_rank": 1,
+    "mean_prob": 0.17450313857756555,
+    "top1_acc": 0.63
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.79,
+    "median_rank": 1,
+    "mean_prob": 0.1726278961263597,
+    "top1_acc": 0.63
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.77,
+    "median_rank": 1,
+    "mean_prob": 0.17585589846596122,
+    "top1_acc": 0.66
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.95,
+    "median_rank": 1,
+    "mean_prob": 0.17572035163640976,
+    "top1_acc": 0.65
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.9,
+    "median_rank": 1,
+    "mean_prob": 0.17639525298960507,
+    "top1_acc": 0.65
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.1798472914006561,
+    "top1_acc": 0.63
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.64,
+    "median_rank": 1,
+    "mean_prob": 0.18959598520770668,
+    "top1_acc": 0.7
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.49,
+    "median_rank": 1,
+    "mean_prob": 0.1959163273870945,
+    "top1_acc": 0.62
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.53,
+    "median_rank": 1,
+    "mean_prob": 0.2219331606477499,
+    "top1_acc": 0.6
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.51,
+    "median_rank": 1,
+    "mean_prob": 0.24293572321534157,
+    "top1_acc": 0.63
+   }
+  ],
+  "Transcoder": [
+   {
+    "k": 1,
+    "mean_rank": 1.6,
+    "median_rank": 1,
+    "mean_prob": 0.191116258893162,
+    "top1_acc": 0.64
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.67,
+    "median_rank": 1,
+    "mean_prob": 0.18979477803222836,
+    "top1_acc": 0.66
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.66,
+    "median_rank": 1,
+    "mean_prob": 0.18622469497844577,
+    "top1_acc": 0.67
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.56,
+    "median_rank": 1,
+    "mean_prob": 0.18021611608564853,
+    "top1_acc": 0.66
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.42,
+    "median_rank": 1,
+    "mean_prob": 0.18253732634708286,
+    "top1_acc": 0.7
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.36,
+    "median_rank": 1,
+    "mean_prob": 0.1873270285502076,
+    "top1_acc": 0.79
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.28,
+    "median_rank": 1,
+    "mean_prob": 0.18159622177481652,
+    "top1_acc": 0.77
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.24,
+    "median_rank": 1,
+    "mean_prob": 0.18892064936459063,
+    "top1_acc": 0.81
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.21,
+    "median_rank": 1,
+    "mean_prob": 0.18980216775089503,
+    "top1_acc": 0.82
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.19,
+    "median_rank": 1,
+    "mean_prob": 0.19175668638199567,
+    "top1_acc": 0.82
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.19,
+    "median_rank": 1,
+    "mean_prob": 0.19174114506691695,
+    "top1_acc": 0.82
+   }
+  ],
+  "Random DEU": [
+   {
+    "k": 1,
+    "mean_rank": 1.85,
+    "median_rank": 1,
+    "mean_prob": 0.17511581112630664,
+    "top1_acc": 0.59
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.82,
+    "median_rank": 1,
+    "mean_prob": 0.17496023398824037,
+    "top1_acc": 0.57
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.85,
+    "median_rank": 1,
+    "mean_prob": 0.17529241615906357,
+    "top1_acc": 0.56
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.17691421092487872,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.79,
+    "median_rank": 1,
+    "mean_prob": 0.17516247548162936,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.84,
+    "median_rank": 1,
+    "mean_prob": 0.1739706434775144,
+    "top1_acc": 0.55
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.74,
+    "median_rank": 1,
+    "mean_prob": 0.17547824426554143,
+    "top1_acc": 0.62
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.91,
+    "median_rank": 1,
+    "mean_prob": 0.1755240033287555,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.17954693669453264,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.57,
+    "median_rank": 1,
+    "mean_prob": 0.1773744922876358,
+    "top1_acc": 0.67
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.37,
+    "median_rank": 1,
+    "mean_prob": 0.17971865540370346,
+    "top1_acc": 0.74
+   }
+  ]
+ },
+ "protocol_B": {
+  "MLP neurons": [
+   {
+    "k": 1,
+    "mean_rank": 1.29,
+    "median_rank": 1,
+    "mean_prob": 0.22032116422429682,
+    "top1_acc": 0.78
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.16,
+    "median_rank": 1,
+    "mean_prob": 0.23557443622499705,
+    "top1_acc": 0.84
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.11,
+    "median_rank": 1,
+    "mean_prob": 0.25245141122490167,
+    "top1_acc": 0.87
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.06,
+    "median_rank": 1,
+    "mean_prob": 0.2755254961550236,
+    "top1_acc": 0.95
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.30374169413000346,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.3204187413305044,
+    "top1_acc": 0.99
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.34382732056081294,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.3801647356897593,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.44045356281101705,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.5539227280020714,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.6521962939202786,
+    "top1_acc": 1.0
+   }
+  ],
+  "DEU (NaNA)": [
+   {
+    "k": 1,
+    "mean_rank": 1.86,
+    "median_rank": 1,
+    "mean_prob": 0.17625279290601611,
+    "top1_acc": 0.59
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.18191975935362278,
+    "top1_acc": 0.6
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.59,
+    "median_rank": 1,
+    "mean_prob": 0.19401073301211,
+    "top1_acc": 0.69
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.36,
+    "median_rank": 1,
+    "mean_prob": 0.21074196675792337,
+    "top1_acc": 0.8
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.22,
+    "median_rank": 1,
+    "mean_prob": 0.24239485910162328,
+    "top1_acc": 0.89
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.16,
+    "median_rank": 1,
+    "mean_prob": 0.27182105707004667,
+    "top1_acc": 0.91
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.08,
+    "median_rank": 1,
+    "mean_prob": 0.323623677380383,
+    "top1_acc": 0.96
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.03,
+    "median_rank": 1,
+    "mean_prob": 0.43375768639147283,
+    "top1_acc": 0.99
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.5756052614748478,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.7565931808948517,
+    "top1_acc": 1.0
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.0,
+    "median_rank": 1,
+    "mean_prob": 0.8158924686908722,
+    "top1_acc": 1.0
+   }
+  ],
+  "Transcoder": [
+   {
+    "k": 1,
+    "mean_rank": 1.45,
+    "median_rank": 1,
+    "mean_prob": 0.216203376557678,
+    "top1_acc": 0.72
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.25,
+    "median_rank": 1,
+    "mean_prob": 0.21973838586360217,
+    "top1_acc": 0.78
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.1,
+    "median_rank": 1,
+    "mean_prob": 0.23638716243207455,
+    "top1_acc": 0.89
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.03,
+    "median_rank": 1,
+    "mean_prob": 0.24266830135136844,
+    "top1_acc": 0.95
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.03,
+    "median_rank": 1,
+    "mean_prob": 0.24001074962317945,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23570442371070385,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23471104480326177,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23471104480326177,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23475645646452903,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23471104480326177,
+    "top1_acc": 0.97
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.02,
+    "median_rank": 1,
+    "mean_prob": 0.23475645646452903,
+    "top1_acc": 0.97
+   }
+  ],
+  "Random DEU": [
+   {
+    "k": 1,
+    "mean_rank": 1.85,
+    "median_rank": 1,
+    "mean_prob": 0.17511581112630664,
+    "top1_acc": 0.59
+   },
+   {
+    "k": 2,
+    "mean_rank": 1.82,
+    "median_rank": 1,
+    "mean_prob": 0.17496023398824037,
+    "top1_acc": 0.57
+   },
+   {
+    "k": 5,
+    "mean_rank": 1.85,
+    "median_rank": 1,
+    "mean_prob": 0.17529241615906357,
+    "top1_acc": 0.56
+   },
+   {
+    "k": 10,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.17691421092487872,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 20,
+    "mean_rank": 1.79,
+    "median_rank": 1,
+    "mean_prob": 0.17516247548162936,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 30,
+    "mean_rank": 1.84,
+    "median_rank": 1,
+    "mean_prob": 0.1739706434775144,
+    "top1_acc": 0.55
+   },
+   {
+    "k": 50,
+    "mean_rank": 1.74,
+    "median_rank": 1,
+    "mean_prob": 0.17547824426554143,
+    "top1_acc": 0.62
+   },
+   {
+    "k": 100,
+    "mean_rank": 1.91,
+    "median_rank": 1,
+    "mean_prob": 0.1755240033287555,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 200,
+    "mean_rank": 1.8,
+    "median_rank": 1,
+    "mean_prob": 0.17954693669453264,
+    "top1_acc": 0.58
+   },
+   {
+    "k": 500,
+    "mean_rank": 1.57,
+    "median_rank": 1,
+    "mean_prob": 0.1773744922876358,
+    "top1_acc": 0.67
+   },
+   {
+    "k": 1000,
+    "mean_rank": 1.37,
+    "median_rank": 1,
+    "mean_prob": 0.17971865540370346,
+    "top1_acc": 0.74
+   }
+  ]
+ },
+ "upper": {
+  "Full MLP": {
+   "mean_rank": 1.0,
+   "median_rank": 1,
+   "mean_prob": 0.19562220107764006,
+   "top1_acc": 1.0
+  },
+  "Full Transcoder": {
+   "mean_rank": 1.19,
+   "median_rank": 1,
+   "mean_prob": 0.19192797746509313,
+   "top1_acc": 0.82
+  }
+ },
+ "active_per_prompt": {
+  "MLP neurons": 9728.0,
+  "DEU (NaNA)": 2560.0,
+  "Transcoder": 41.48
+ }
+}

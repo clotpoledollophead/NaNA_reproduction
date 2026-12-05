@@ -11,7 +11,7 @@ Port of the official GPT-2 code (github.com/minxue29031/NaNA), same algorithm:
   * Interpretation: effector score S_i = W_emb u_i (Eq. 3); detector of W_up / W_gate with the
     RMSNorm weight folded in, S'_i = W_emb v_i (Eq. 4); both signs (SVD sign ambiguity).
 
-Differences forced by the architecture (documented in REPORT.md):
+Differences forced by the architecture (documented in README.md):
   * Qwen3's MLP is gated: z = silu(W_gate x) * (W_up x). SCA only needs z, so it is unchanged.
     Up- AND gate-projection detectors are both interpreted.
   * Qwen3-4B ties input and output embeddings (like GPT-2), so t* = W_emb[target] is the
@@ -26,7 +26,7 @@ os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
 import torch  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-MODEL_ID = 'Qwen/Qwen3-4B'
+MODEL_ID = os.environ.get('NANA_MODEL', 'Qwen/Qwen3-4B')  # path or Hub id
 
 
 class NaNA:
