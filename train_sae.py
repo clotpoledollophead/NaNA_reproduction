@@ -11,6 +11,7 @@ import argparse
 import io
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -111,7 +112,7 @@ def main():
     stream = token_stream(nn.tok, ASSETS / 'val.jsonl.zst', args.seq_len)
     last_fired = torch.zeros(n, dtype=torch.long, device='cuda')
     seen, step, scale, t0, log = 0, 0, None, time.time(), []
-    out_dir = ROOT / 'assets_sae'
+    out_dir = ROOT / os.environ.get('NANA_SAE_DIR', 'assets_sae')
     out_dir.mkdir(exist_ok=True)
     while seen < args.tokens:
         chunk = []

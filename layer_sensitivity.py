@@ -1,5 +1,6 @@
 """Which single layer's MLP matters most for D_gene? Zero the last-token MLP output at one layer."""
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -17,4 +18,4 @@ for L in range(nn.n_layers):
     res[L] = {'top1_acc': sum(s['top1'] for s in st) / len(st), 'mean_rank': sum(s['rank'] for s in st) / len(st),
               'mean_prob': sum(s['prob'] for s in st) / len(st)}
     print(L, res[L], flush=True)
-(ROOT / 'results' / 'X5_layer_zero_mlp.json').write_text(json.dumps(res, indent=1))
+(ROOT / os.environ.get('NANA_RESULTS', 'results') / 'X5_layer_zero_mlp.json').write_text(json.dumps(res, indent=1))

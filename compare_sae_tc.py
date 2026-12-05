@@ -57,7 +57,7 @@ def load_tc(layer, device):
 
 
 def load_sae(layer, device):
-    ck = torch.load(ROOT / 'assets_sae' / f'topk_sae_L{layer}.pt', map_location=device)
+    ck = torch.load(ROOT / os.environ.get('NANA_SAE_DIR', 'assets_sae') / f'topk_sae_L{layer}.pt', map_location=device)
     sd = {k: v.float() for k, v in ck['state_dict'].items()}
     return sd, ck
 

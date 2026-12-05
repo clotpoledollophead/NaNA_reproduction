@@ -1,0 +1,7 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 54.83it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (254873 > 131072). Running this sequence through the model will result in indexing errors
+{"step": 200, "tokens": 819200, "fvu": 0.5751293301582336, "mse": 1232.526611328125, "aux": 0.0, "dead_frac": 0.0, "min": 1.788757356007894}
+{"step": 400, "tokens": 1638400, "fvu": 0.47844433784484863, "mse": 1069.30908203125, "aux": 0.0, "dead_frac": 0.0, "min": 2.0847569425900776}
+{"step": 600, "tokens": 2457600, "fvu": 0.4529126286506653, "mse": 974.5479125976562, "aux": 0.0, "dead_frac": 0.0, "min": 3.8805758595466613}
+{"step": 800, "tokens": 3276800, "fvu": 0.3995732367038727, "mse": 859.7166137695312, "aux": 0.0, "dead_frac": 0.0, "min": 4.176976970831553}
+{"step": 1000, "tokens": 4096000, "fvu": 0.43827247619628906, "mse": 984.598388671875, "aux": 0.0, "dead_frac": 0.0, "min": 5.97842073837916}
