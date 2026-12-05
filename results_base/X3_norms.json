@@ -1,0 +1,732 @@
+{
+ "embedding_norm": {
+  "mean": 1.1305712461471558,
+  "p50": 1.1619654893875122,
+  "p99": 1.3906482458114624,
+  "max": 1.6758896112442017
+ },
+ "most_repeated_tokens": [
+  {
+   "token": "olas",
+   "times": 22,
+   "norm": 1.339589238166809,
+   "norm_percentile": 0.9590551257133484
+  },
+  {
+   "token": " negativity",
+   "times": 19,
+   "norm": 1.2843871116638184,
+   "norm_percentile": 0.8825163245201111
+  },
+  {
+   "token": ".com",
+   "times": 17,
+   "norm": 1.0263371467590332,
+   "norm_percentile": 0.14705534279346466
+  },
+  {
+   "token": " rainy",
+   "times": 15,
+   "norm": 1.2229310274124146,
+   "norm_percentile": 0.7244826555252075
+  },
+  {
+   "token": " chol",
+   "times": 14,
+   "norm": 1.1835594177246094,
+   "norm_percentile": 0.5836338996887207
+  },
+  {
+   "token": "THE",
+   "times": 13,
+   "norm": 1.0136713981628418,
+   "norm_percentile": 0.1336088925600052
+  },
+  {
+   "token": "-ever",
+   "times": 12,
+   "norm": 1.2676104307174683,
+   "norm_percentile": 0.8482453227043152
+  },
+  {
+   "token": "DET",
+   "times": 12,
+   "norm": 1.3292832374572754,
+   "norm_percentile": 0.9483466744422913
+  },
+  {
+   "token": " crim",
+   "times": 11,
+   "norm": 1.2787117958068848,
+   "norm_percentile": 0.8714787364006042
+  },
+  {
+   "token": "\\n",
+   "times": 10,
+   "norm": 1.0874425172805786,
+   "norm_percentile": 0.25348830223083496
+  },
+  {
+   "token": " advertisers",
+   "times": 10,
+   "norm": 1.1384395360946655,
+   "norm_percentile": 0.4119431674480438
+  },
+  {
+   "token": " unbelie",
+   "times": 10,
+   "norm": 1.1561208963394165,
+   "norm_percentile": 0.477773517370224
+  },
+  {
+   "token": "s",
+   "times": 8,
+   "norm": 1.4147627353668213,
+   "norm_percentile": 0.9955244064331055
+  },
+  {
+   "token": ">Title",
+   "times": 8,
+   "norm": 1.3600726127624512,
+   "norm_percentile": 0.975430428981781
+  },
+  {
+   "token": " blurred",
+   "times": 8,
+   "norm": 1.158484935760498,
+   "norm_percentile": 0.48673781752586365
+  }
+ ],
+ "cosine_interpretation": {
+  "16": [
+   {
+    "subspace": 1,
+    "positive": [
+     " advertisers",
+     " charisma",
+     " rainy",
+     " offen",
+     "\tep",
+     " bestowed",
+     " klient",
+     "\taccount",
+     " negativity",
+     " crim",
+     " blurred",
+     " outrage"
+    ],
+    "negative": [
+     "\\n",
+     ".com",
+     "'t",
+     "the",
+     "THE",
+     ".getElementById",
+     "footer",
+     "z",
+     " Find",
+     "1",
+     " Which",
+     "/f"
+    ]
+   },
+   {
+    "subspace": 20,
+    "positive": [
+     "uo",
+     "credit",
+     " tore",
+     " electromagnetic",
+     "heavy",
+     " strengthened",
+     "<Renderer",
+     " desires",
+     "'em",
+     "/em",
+     " reinforcing",
+     " Credit"
+    ],
+    "negative": [
+     "opp",
+     " Jac",
+     "-issue",
+     "ork",
+     "SP",
+     "szed",
+     "rol",
+     ".sp",
+     "\tspec",
+     " introduction",
+     " Spe",
+     "issue"
+    ]
+   },
+   {
+    "subspace": 206,
+    "positive": [
+     "\theaders",
+     "NSIndexPath",
+     "esson",
+     "under",
+     " headers",
+     " mutate",
+     " CGRectGet",
+     " NSNumber",
+     " NSIndexPath",
+     "headers",
+     "pherical",
+     "ISyntaxException"
+    ],
+    "negative": [
+     "/pi",
+     " bundles",
+     " attachment",
+     " Pi",
+     " snatch",
+     "Reserved",
+     "owed",
+     " financial",
+     " blocks",
+     "Blocks",
+     "incible",
+     "azen"
+    ]
+   },
+   {
+    "subspace": 342,
+    "positive": [
+     " madness",
+     ".Matchers",
+     " ally",
+     " geg",
+     " alleg",
+     "rish",
+     " Derne",
+     " almond",
+     ".subplot",
+     " CGPointMake",
+     " Seamless",
+     " Shield"
+    ],
+    "negative": [
+     "/utility",
+     " WP",
+     " TB",
+     " PB",
+     " WD",
+     " unsafe",
+     "_allow",
+     " WG",
+     "WD",
+     " sobie",
+     " instructors",
+     " JW"
+    ]
+   }
+  ],
+  "20": [
+   {
+    "subspace": 1,
+    "positive": [
+     " negativity",
+     " unbelie",
+     " offen",
+     " insanely",
+     " crim",
+     " newName",
+     "\taccount",
+     " seh",
+     " contexto",
+     " haciendo",
+     " IKE",
+     " tand"
+    ],
+    "negative": [
+     "\\n",
+     "'t",
+     ",b",
+     "the",
+     ".getElementById",
+     " That",
+     "\\t",
+     "-m",
+     "THE",
+     "_t",
+     "/c",
+     ".s"
+    ]
+   },
+   {
+    "subspace": 2,
+    "positive": [
+     " indo",
+     ".and",
+     "\tproject",
+     " vant",
+     " channelId",
+     "\tpid",
+     " follic",
+     " minced",
+     " Cardio",
+     " lhs",
+     "ISR",
+     " mamm"
+    ],
+    "negative": [
+     ".close",
+     " nuts",
+     "cb",
+     ".check",
+     "_merge",
+     "icios",
+     ".com",
+     " check",
+     " Wish",
+     "check",
+     " At",
+     "CB"
+    ]
+   },
+   {
+    "subspace": 429,
+    "positive": [
+     "xing",
+     "wang",
+     " accounts",
+     "\twg",
+     "gas",
+     "\tcal",
+     "Pag",
+     " len",
+     ".len",
+     "ParticleSystem",
+     "_validation",
+     " accountId"
+    ],
+    "negative": [
+     " MIME",
+     ".ignore",
+     " ridiculous",
+     " indefinite",
+     "_ROLE",
+     " everywhere",
+     " Embed",
+     " svenska",
+     " Gh",
+     "_CATEGORY",
+     "bara",
+     " right"
+    ]
+   },
+   {
+    "subspace": 17,
+    "positive": [
+     "privileged",
+     " privileged",
+     " denne",
+     " customizable",
+     " very",
+     " extremely",
+     "Vo",
+     " rampage",
+     " customized",
+     " authorized",
+     " sehr",
+     " Extremely"
+    ],
+    "negative": [
+     " Om",
+     " ba",
+     " om",
+     " tastes",
+     ".documentElement",
+     "-ab",
+     ":description",
+     "-sp",
+     " daytime",
+     " hari",
+     "Reuse",
+     " leftover"
+    ]
+   }
+  ],
+  "24": [
+   {
+    "subspace": 1,
+    "positive": [
+     " chol",
+     " negativity",
+     " unbelie",
+     " exotic",
+     " blurred",
+     "\\xc",
+     " contexto",
+     " grotes",
+     " weaponry",
+     " rainy",
+     " ALWAYS",
+     " enam"
+    ],
+    "negative": [
+     "THE",
+     ".com",
+     "the",
+     "_t",
+     "-m",
+     "private",
+     "R",
+     "/c",
+     "-right",
+     "/d",
+     "/h",
+     "<table"
+    ]
+   },
+   {
+    "subspace": 55,
+    "positive": [
+     " preferredStyle",
+     "jk",
+     " fk",
+     ".tb",
+     " DSP",
+     "creative",
+     " IService",
+     " alloc",
+     " lengthy",
+     "irts",
+     ".Std",
+     "beta"
+    ],
+    "negative": [
+     "abet",
+     "New",
+     " New",
+     "/New",
+     "_intersection",
+     "navigator",
+     "Hide",
+     " meltdown",
+     " melted",
+     " rulings",
+     " melting",
+     " existence"
+    ]
+   },
+   {
+    "subspace": 18,
+    "positive": [
+     "quot",
+     "ography",
+     "aments",
+     "enty",
+     "ellidos",
+     " trim",
+     " Calories",
+     " These",
+     "uries",
+     "opes",
+     "amples",
+     " margins"
+    ],
+    "negative": [
+     " someone",
+     " acidic",
+     " musician",
+     " einen",
+     "_inactive",
+     "someone",
+     " inexperienced",
+     " obese",
+     " jeune",
+     "/host",
+     " Someone",
+     " powerful"
+    ]
+   },
+   {
+    "subspace": 33,
+    "positive": [
+     "(register",
+     "Register",
+     "register",
+     "_register",
+     " contiene",
+     "_reserve",
+     "REGISTER",
+     " asoci",
+     " registered",
+     " associ",
+     "ccione",
+     " lots"
+    ],
+    "negative": [
+     " Cleanup",
+     " puts",
+     " poner",
+     "_pdf",
+     "unciation",
+     " argues",
+     " sturdy",
+     " cleanup",
+     " scalable",
+     "pdf",
+     ".cleanup",
+     "PDF"
+    ]
+   }
+  ],
+  "26": [
+   {
+    "subspace": 1,
+    "positive": [
+     " chol",
+     " negativity",
+     " dwar",
+     " unbelie",
+     " exotic",
+     "\taccount",
+     " contexto",
+     " ALWAYS",
+     " conduc",
+     " blurred",
+     "\\xc",
+     " grotes"
+    ],
+    "negative": [
+     "THE",
+     "ability",
+     "the",
+     "indrome",
+     "private",
+     "_t",
+     "-m",
+     "_P",
+     " und",
+     "-D",
+     "-right",
+     "olas"
+    ]
+   },
+   {
+    "subspace": 7,
+    "positive": [
+     " cells",
+     " foods",
+     " items",
+     " entities",
+     " objects",
+     " animals",
+     "cells",
+     " buildings",
+     " particles",
+     " vessels",
+     " rooms",
+     "Entity"
+    ],
+    "negative": [
+     "_equiv",
+     " aesthetic",
+     ".LENGTH",
+     "bbc",
+     "nine",
+     " auditory",
+     " quarantine",
+     "ategorias",
+     "upaten",
+     ".big",
+     " aument",
+     " Isa"
+    ]
+   },
+   {
+    "subspace": 5,
+    "positive": [
+     " LS",
+     " JS",
+     "Hopefully",
+     " CS",
+     " psych",
+     "JS",
+     "ihad",
+     " AS",
+     " cs",
+     "bach",
+     "LS",
+     "vides"
+    ],
+    "negative": [
+     "_clusters",
+     " noticias",
+     " Participation",
+     "\tBlock",
+     "/projects",
+     "%C",
+     ".partner",
+     ".productId",
+     "ResultSet",
+     "Projects",
+     "enerative",
+     "projects"
+    ]
+   },
+   {
+    "subspace": 250,
+    "positive": [
+     "angan",
+     " sanctions",
+     " sparks",
+     ".val",
+     ".endswith",
+     " straps",
+     " ValidationError",
+     " Carr",
+     " llev",
+     "STE",
+     " Represent",
+     " spreading"
+    ],
+    "negative": [
+     " sog",
+     "_RB",
+     " interaction",
+     ".dataTables",
+     "Home",
+     " scrimmage",
+     " bottled",
+     ".document",
+     "_DOUBLE",
+     "jee",
+     " QText",
+     ".Dot"
+    ]
+   }
+  ],
+  "31": [
+   {
+    "subspace": 6,
+    "positive": [
+     " seventy",
+     " Forty",
+     " abril",
+     " chol",
+     " visto",
+     " Seventh",
+     "7",
+     " kam",
+     " vient",
+     " samo",
+     " stret",
+     "\\xc"
+    ],
+    "negative": [
+     "9",
+     " ninth",
+     " nine",
+     "THE",
+     "_t",
+     " Rogers",
+     "_P",
+     " Nine",
+     "-nine",
+     ".SuppressLint",
+     "bool",
+     "olas"
+    ]
+   },
+   {
+    "subspace": 7,
+    "positive": [
+     " nine",
+     " ninety",
+     " Nine",
+     "9",
+     "-nine",
+     "Nine",
+     " nue",
+     " Ninth",
+     "nine",
+     " ninth",
+     " September",
+     " eight"
+    ],
+    "negative": [
+     "6",
+     "4",
+     " SIX",
+     " six",
+     "Six",
+     " Six",
+     " four",
+     " fourth",
+     "six",
+     "-four",
+     "four",
+     " Four"
+    ]
+   },
+   {
+    "subspace": 5,
+    "positive": [
+     " four",
+     " Four",
+     "four",
+     " forty",
+     " fourth",
+     " Fourth",
+     " seven",
+     "Four",
+     " fours",
+     "4",
+     " cuatro",
+     "Fourth"
+    ],
+    "negative": [
+     "5",
+     " five",
+     " cinco",
+     " Five",
+     "-five",
+     "five",
+     "Five",
+     "_five",
+     " fifty",
+     " Fifth",
+     " Fifty",
+     " fifth"
+    ]
+   },
+   {
+    "subspace": 483,
+    "positive": [
+     " merged",
+     "Merge",
+     " Merge",
+     " merger",
+     " Search",
+     " merging",
+     " Marriage",
+     " Factory",
+     " Merch",
+     "_merge",
+     " Injection",
+     "_Search"
+    ],
+    "negative": [
+     " bottom",
+     "_bottom",
+     ".containsKey",
+     " fragmentManager",
+     "ILINE",
+     " fold",
+     "bottom",
+     " Dol",
+     " simplement",
+     " Bottom",
+     "iculo",
+     " assistir"
+    ]
+   }
+  ]
+ }
+}

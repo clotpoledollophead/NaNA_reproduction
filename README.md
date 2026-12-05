@@ -1,19 +1,19 @@
 # NaNA on Qwen3-4B: a reproduction
 
-This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Min Xue & Artur Andrzejak, ICML 2026; method name *Native Network Anatomy*, NaNA) on **Qwen3-4B**. The paper only reports results for the GPT-2 family.
+This reproduces **"SVD as a Fast Interpretability Method for Transformers"** (Min Xue & Artur Andrzejak, ICML 2026; method name *Native Network Anatomy*, NaNA) on **Qwen3-4B**, and repeats it on **Qwen3-4B-Base** (§3.8). The paper only reports results for the GPT-2 family.
 
 - Paper: [PMLR 306:143063–143121](https://proceedings.mlr.press/v306/xue26a.html) (not included in this repository).
 - Official code (GPT-2 only): [github.com/minxue29031/NaNA](https://github.com/minxue29031/NaNA). Its `dataset/` folder (the positive-adjective sets) is read from a clone at `../code/`.
-- This port: [nana_qwen.py](nana_qwen.py) (method), [run_experiments.py](run_experiments.py) (E1–E7), [run_extra.py](run_extra.py) (follow-ups), [make_plots.py](make_plots.py). Raw results are in `results/*.json`.
+- This port: [nana_qwen.py](nana_qwen.py) (method), [run_experiments.py](run_experiments.py) (E1–E7), [run_extra.py](run_extra.py) (follow-ups), [make_plots.py](make_plots.py). Raw results are in `results/*.json` (Qwen3-4B) and `results_base/*.json` (Qwen3-4B-Base).
 
 **Summary of results**
 
-| Claim in the paper (GPT-2 family) | Qwen3-4B | Verdict |
+| Claim in the paper (GPT-2 family) | Qwen3-4B (Base in brackets, §3.8) | Verdict |
 |---|---|---|
-| Ablating the top-k SCA subspaces destroys the prediction; ablating random ones does not | Ablating top-10 per layer: top-1 accuracy 100% → **0%**, median rank 65. Ablating 10 random subspaces per layer: **91%** | **Reproduced** |
-| A few subspaces are sufficient: top-20 per layer recovers 97–99% top-1 | Top-20: **5%**; top-50: **51%**; top-100: **98%** | **Partly reproduced.** It takes about 5× more subspaces, and the result is biased toward the target (see §4.1) |
-| Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the top-10 for 50–90% of samples in most layers | **Reproduced**, but the recurring subspaces are not semantic (§4.3) |
-| High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly not readable. A few clear exceptions: *more ↔ less*, *large ↔ low*, *nine ↔ six* | **Not reproduced** |
+| Ablating the top-k SCA subspaces destroys the prediction; ablating random ones does not | Ablating top-10 per layer: top-1 accuracy 100% → **0%**, median rank 65. Ablating 10 random subspaces per layer: **91%** [Base: 0% vs 89%] | **Reproduced** |
+| A few subspaces are sufficient: top-20 per layer recovers 97–99% top-1 | Top-20: **5%**; top-50: **51%**; top-100: **98%** [Base: 28%, 94%, 100%] | **Partly reproduced.** It takes about 5× more subspaces, and the result is biased toward the target (see §4.1) |
+| Only a few subspaces per layer recur across prompts and targets | Yes. SP1 is in the top-10 for 50–90% of samples in most layers | **Reproduced**, but the recurring subspaces are not semantic (§3.4) |
+| High-contribution subspaces carry readable semantics, e.g. "positive qualities" | Mostly not readable. A few clear exceptions: *more ↔ less*, *large ↔ low*, *nine ↔ six* [Base: same token lists] | **Not reproduced** |
 | Scaling one semantic subspace steers the output (Fig. 4) | No positive-semantics subspace exists to scale. Scaling the top-contribution one only adds noise | **Not reproduced** |
 | Training-free and cheap: < 2 min and < 1 GB per projection | 6.6 s and 0.42 GB for all 2,560 subspaces of one projection | **Reproduced** |
 
@@ -178,6 +178,28 @@ The efficiency claim holds and scales to a 4B model: no training, seconds per ma
 
 <sub>**Settings:** 1× A100 80GB PCIe, idle · peak memory measured above the resident model</sub>
 
+### 3.8 Qwen3-4B-Base
+
+The same pipeline, unchanged, on the base checkpoint `Qwen/Qwen3-4B-Base`. It has the same architecture and also ties its embeddings. All Base runs used GPU 1, with results in `results_base/` and figures in `figures_base/`.
+
+| $`D_\mathrm{gene}`$, top-1 accuracy | k = 10 | 20 | 30 | 50 | 100 |
+|---|---|---|---|---|---|
+| Top-k gene, Qwen3-4B | 0.01 | 0.05 | 0.09 | 0.51 | 0.98 |
+| Top-k gene, **Qwen3-4B-Base** | 0.07 | **0.28** | 0.40 | **0.94** | 1.00 |
+| Top-k abla, Qwen3-4B | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Top-k abla, **Qwen3-4B-Base** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| Random abla, Qwen3-4B-Base | 0.89 | 0.86 | 0.83 | 0.80 | 0.61 |
+
+![E4 Base](figures_base/E4_gene.png)
+
+- **Reconstruction recovers faster on Base.** Top-20 gives 28% (against 5%) and top-50 gives 94% (against 51%). That is closer to the paper, but still short of its 97–99% at top-20. In the case study, " happy" (Base's 2nd choice) reaches rank 1 at k = 30. With the top-50 kept, 19 of the 20 anchor targets reach rank 1, against 15 for Qwen3-4B.
+- **Ablation behaves identically.** Removing the top-10 subspaces per layer gives 0% top-1; removing 10 random ones leaves 89%.
+- **The subspaces read the same.** The frequent subspaces and their token lists are almost identical to Qwen3-4B's. For example, SP1 is again *negativity, crim, rainy, …* versus *\n, .com, …* in most layers, and L30 SP7 is again a *twenty* direction. Post-training barely moves the singular directions of $`W_\mathrm{down}`$.
+- **Still no positive-semantics subspace.** The best positive-adjective mean z-score of any effector is 1.62 (Qwen3-4B: 1.52). Scaling the best candidate (L30 SP2391) by α from −16 to +16 leaves the top-6 prediction unchanged.
+- **Target caveat.** Base's own top-1 is the fill-in blank " ______" for 26 of the 100 $`D_\mathrm{gene}`$ prefixes, so about a quarter of its targets are not adjectives.
+
+<sub>**Settings:** as §3.1–3.7, model `Qwen/Qwen3-4B-Base` (BF16) · sanity checks pass: $`\sum_i c_i`$ matches the direct contribution (layer 35: 41.754 against 41.745); gene with all subspaces is within 0.19 logits of the clean model · 1× A100 80GB (GPU 1)</sub>
+
 ## 4. Discussion
 
 ### 4.1 Why reconstruction needs more subspaces, and a caveat on the metric
@@ -190,13 +212,13 @@ The efficiency claim holds and scales to a 4B model: no training, seconds per ma
 ### 4.2 Why the subspaces read less clearly than in GPT-2
 
 - **Generic directions dominate the top contributions.** The largest singular directions (SP1, and SP2/SP5 at layer 35) top the contribution list for nearly every prompt. Their token lists are the same in every layer, which suggests they hold features shared by all inputs rather than semantics.
-- **Vocabulary and training.** Qwen3's 152k-token vocabulary is multilingual and heavy on code, and the model is post-trained. Both make raw token lists noisier than GPT-2's 50k English BPE.
+- **Vocabulary, not post-training.** Qwen3's 152k-token vocabulary is multilingual and heavy on code, which makes raw token lists noisier than GPT-2's 50k English BPE. Post-training is not the cause: Qwen3-4B-Base gives almost the same token lists (§3.8).
 - **Semantic directions do exist,** but for other concepts: magnitude (L26 SP7/SP8) and numbers (L31 SP7).
 
 ## 5. Deviations and limitations
 
 - **No SAE or TransCoder comparison** (paper Fig. 7). It would need SAEs and transcoders trained on Qwen3-4B; the paper used pretrained GPT-2 ones.
-- **Post-trained model.** Qwen3-4B, not Qwen3-4B-Base. A base model would be closer to the paper's GPT-2 setting.
+- **Two checkpoints.** The main results use the post-trained Qwen3-4B; §3.8 repeats everything on Qwen3-4B-Base, which is closer to the paper's GPT-2 setting.
 - **$`D_\mathrm{gene}`$ is rebuilt** from the $`D_\mathrm{prefix}`$ prefixes, because the paper's file is not in the repository.
 - **Random baseline.** Here it samples uniformly from all 2,560 subspaces, as the paper's text describes. The official script's `--use_random_index` samples only from the saved top-50 SCA list.
 - **Readability is judged by eye** from token lists. The paper used an LLM to label directions and assign High/Med/Low levels.
@@ -204,7 +226,7 @@ The efficiency claim holds and scales to a 4B model: no training, seconds per ma
 
 ## 6. Reproduce
 
-All runs used GPU 0:
+Qwen3-4B runs used GPU 0; Qwen3-4B-Base runs used GPU 1:
 
 ```bash
 cd /workspace/S115065538/NaNA/qwen3
@@ -213,6 +235,10 @@ CUDA_VISIBLE_DEVICES=0 $PY sanity.py
 CUDA_VISIBLE_DEVICES=0 $PY run_experiments.py case scale anchors interp freq gene cost   # about 5 min after loading
 CUDA_VISIBLE_DEVICES=0 $PY run_extra.py
 $PY make_plots.py
+
+# Qwen3-4B-Base: same scripts, different model and output folders
+export NANA_MODEL=/path/to/Qwen3-4B-Base NANA_RESULTS=results_base NANA_FIGURES=figures_base NANA_LABEL=Qwen3-4B-Base
+CUDA_VISIBLE_DEVICES=1 $PY run_experiments.py case scale anchors interp freq gene cost && CUDA_VISIBLE_DEVICES=1 $PY run_extra.py && $PY make_plots.py
 ```
 
 The model is read offline from the shared Hugging Face cache, `HF_HOME=/workspace/models`.

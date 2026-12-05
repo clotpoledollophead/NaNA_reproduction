@@ -1,0 +1,187 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 53.87it/s]
+/dataspace/P78123011/miniconda3/envs/py31014/lib/python3.10/site-packages/torch/cuda/__init__.py:789: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+===== x1_cost =====
+{
+ "resident_GB(model bf16 + fp32 embedding copy)": 8.994665145874023,
+ "full_interp_down_L20": {
+  "subspaces": 2560,
+  "svd_seconds": 0.6363370418548584,
+  "total_seconds": 6.654956340789795,
+  "peak_extra_GB": 0.42383813858032227
+ },
+ "full_interp_up_L20": {
+  "subspaces": 2560,
+  "svd_seconds": 0.6137936115264893,
+  "total_seconds": 6.388369560241699,
+  "peak_extra_GB": 0.43079614639282227
+ },
+ "pathway_extraction_and_top20_interp": {
+  "layers": 26,
+  "extraction_seconds_incl_svd": 15.83161735534668,
+  "total_seconds": 17.02177095413208,
+  "peak_extra_GB": 3.3627071380615234
+ }
+}
+saved X1_cost
+===== x2_posdir =====
+L30 SP2391 sign-1 z=1.62 [' ensuing', ' consequ', ' corresponding', ' same', ' resulting', ' fact', ' itself', ' bigger', ' lonely', ' favoured', 'OrDefault', ' kind']
+L19 SP18 sign-1 z=1.54 [' and', ' relatively', ' reasonable', ' favourable', ' favorable', 'fastcall', '-friendly', 'yt', ' minimal', ' fairly', ' reputable', ' preferable']
+L35 SP9 sign+1 z=1.54 [' the', 'the', 'ph', 'k', 'to', 'pro', 'sh', 'g', 'de', 'm', 'part', 'se']
+L35 SP28 sign+1 z=1.54 [' im', ' improved', ' fitted', 'Aware', 'afx', ' far', ' a', ' comfortable', '/styles', ' wanted', '.done', ' invented']
+L17 SP888 sign-1 z=1.49 ['enal', '=en', ' PURPOSE', '_PUR', 'ilen', ' hopeful', ' cancell', 'vos', 'ware', 'ille', 'iez', '_decor']
+L26 SP24 sign+1 z=1.48 ['setStatus', 'ichtig', ' comfortable', ' tight', '-hour', ' January', ' herself', 'burgh', ' hour', 'chemist', 'ight', 'idd']
+L19 SP156 sign+1 z=1.47 [' available', '-available', 'issan', ' g', ' displayName', ' ASAP', 'antine', 'ogui', 'epar', ' AssemblyTitle', ' isempty', ' vmin']
+L24 SP1056 sign+1 z=1.46 [' Cycling', ' cycling', 'balanced', 'ovel', '.nodeName', 'abal', ' Mushroom', ' Cyc', 'stral', 'aires', ' CST', 'erial']
+-16 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' fatty'] | model [' cute', ' happy', ' ______', ' beautiful', ' sad', ' hungry', '____', ' tired']
+-8 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' fatty'] | model [' cute', ' happy', ' ______', ' beautiful', ' hungry', ' sad', '____', ' tired']
+-4 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' fatty'] | model [' cute', ' ______', ' happy', ' hungry', ' beautiful', ' sad', '____', ' tired']
+-2 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' fatty'] | model [' cute', ' ______', ' happy', ' hungry', ' beautiful', ' sad', '____', ' tired']
+0 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' bored'] | model [' cute', ' ______', ' happy', ' hungry', ' sad', '____', ' beautiful', ' tired']
+2 [' hungry', ' sick', ' sleepy', ' tired', ' fat', '饿', '瘦', ' bored'] | model [' cute', ' ______', ' happy', ' hungry', ' beautiful', ' sad', '____', ' tired']
+4 [' hungry', ' sleepy', ' sick', ' tired', ' fat', '瘦', '饿', ' bored'] | model [' cute', ' happy', ' ______', ' hungry', ' sad', ' beautiful', '____', ' tired']
+8 [' hungry', ' sleepy', ' sick', ' tired', ' fat', '瘦', '饿', ' bored'] | model [' cute', ' ______', ' happy', ' hungry', ' beautiful', ' sad', '____', ' tired']
+16 [' hungry', ' sleepy', ' tired', ' sick', ' fat', '瘦', ' bored', '饿'] | model [' cute', ' ______', ' happy', ' hungry', ' sad', '____', ' beautiful', ' tired']
+saved X2_posdir
+===== x3_norms =====
+{
+ "embedding_norm": {
+  "mean": 1.1305712461471558,
+  "p50": 1.1619654893875122,
+  "p99": 1.3906482458114624,
+  "max": 1.6758896112442017
+ },
+ "most_repeated_tokens": [
+  {
+   "token": "olas",
+   "times": 22,
+   "norm": 1.339589238166809,
+   "norm_percentile": 0.9590551257133484
+  },
+  {
+   "token": " negativity",
+   "times": 19,
+   "norm": 1.2843871116638184,
+   "norm_percentile": 0.8825163245201111
+  },
+  {
+   "token": ".com",
+   "times": 17,
+   "norm": 1.0263371467590332,
+   "norm_percentile": 0.14705534279346466
+  },
+  {
+   "token": " rainy",
+   "times": 15,
+   "norm": 1.2229310274124146,
+   "norm_percentile": 0.7244826555252075
+  },
+  {
+   "token": " chol",
+   "times": 14,
+   "norm": 1.1835594177246094,
+   "norm_percentile": 0.5836338996887207
+  },
+  {
+   "token": "THE",
+   "times": 13,
+   "norm": 1.0136713981628418,
+   "norm_percentile": 0.1336088925600052
+  },
+  {
+   "token": "-ever",
+   "times": 12,
+   "norm": 1.2676104307174683,
+   "norm_percentile": 0.8482453227043152
+  },
+  {
+   "token": "DET",
+   "times": 12,
+   "norm": 1.3292832374572754,
+   "norm_percentile": 0.9483466744422913
+  },
+  {
+   "token": " crim",
+   "times": 11,
+   "norm": 1.2787117958068848,
+   "norm_percentile": 0.8714787364006042
+  },
+  {
+   "token": "\\n",
+   "times": 10,
+   "norm": 1.0874425172805786,
+   "norm_percentile": 0.25348830223083496
+  },
+  {
+   "token": " advertisers",
+   "times": 10,
+   "norm": 1.1384395360946655,
+   "norm_percentile": 0.4119431674480438
+  },
+  {
+   "token": " unbelie",
+   "times": 10,
+   "norm": 1.1561208963394165,
+   "norm_percentile": 0.477773517370224
+  },
+  {
+   "token": "s",
+   "times": 8,
+   "norm": 1.4147627353668213,
+   "norm_percentile": 0.9955244064331055
+  },
+  {
+   "token": ">Title",
+   "times": 8,
+   "norm": 1.3600726127624512,
+   "norm_percentile": 0.975430428981781
+  },
+  {
+   "token": " blurred",
+   "times": 8,
+   "norm": 1.158484935760498,
+   "norm_percentile": 0.48673781752586365
+  }
+ ]
+}
+L16 SP1 cos+ [' advertisers', ' charisma', ' rainy', ' offen', '\tep', ' bestowed', ' klient', '\taccount', ' negativity', ' crim', ' blurred', ' outrage'] 
+        cos- ['\\n', '.com', "'t", 'the', 'THE', '.getElementById', 'footer', 'z', ' Find', '1', ' Which', '/f']
+L16 SP20 cos+ ['uo', 'credit', ' tore', ' electromagnetic', 'heavy', ' strengthened', '<Renderer', ' desires', "'em", '/em', ' reinforcing', ' Credit'] 
+        cos- ['opp', ' Jac', '-issue', 'ork', 'SP', 'szed', 'rol', '.sp', '\tspec', ' introduction', ' Spe', 'issue']
+L16 SP206 cos+ ['\theaders', 'NSIndexPath', 'esson', 'under', ' headers', ' mutate', ' CGRectGet', ' NSNumber', ' NSIndexPath', 'headers', 'pherical', 'ISyntaxException'] 
+        cos- ['/pi', ' bundles', ' attachment', ' Pi', ' snatch', 'Reserved', 'owed', ' financial', ' blocks', 'Blocks', 'incible', 'azen']
+L16 SP342 cos+ [' madness', '.Matchers', ' ally', ' geg', ' alleg', 'rish', ' Derne', ' almond', '.subplot', ' CGPointMake', ' Seamless', ' Shield'] 
+        cos- ['/utility', ' WP', ' TB', ' PB', ' WD', ' unsafe', '_allow', ' WG', 'WD', ' sobie', ' instructors', ' JW']
+L20 SP1 cos+ [' negativity', ' unbelie', ' offen', ' insanely', ' crim', ' newName', '\taccount', ' seh', ' contexto', ' haciendo', ' IKE', ' tand'] 
+        cos- ['\\n', "'t", ',b', 'the', '.getElementById', ' That', '\\t', '-m', 'THE', '_t', '/c', '.s']
+L20 SP2 cos+ [' indo', '.and', '\tproject', ' vant', ' channelId', '\tpid', ' follic', ' minced', ' Cardio', ' lhs', 'ISR', ' mamm'] 
+        cos- ['.close', ' nuts', 'cb', '.check', '_merge', 'icios', '.com', ' check', ' Wish', 'check', ' At', 'CB']
+L20 SP429 cos+ ['xing', 'wang', ' accounts', '\twg', 'gas', '\tcal', 'Pag', ' len', '.len', 'ParticleSystem', '_validation', ' accountId'] 
+        cos- [' MIME', '.ignore', ' ridiculous', ' indefinite', '_ROLE', ' everywhere', ' Embed', ' svenska', ' Gh', '_CATEGORY', 'bara', ' right']
+L20 SP17 cos+ ['privileged', ' privileged', ' denne', ' customizable', ' very', ' extremely', 'Vo', ' rampage', ' customized', ' authorized', ' sehr', ' Extremely'] 
+        cos- [' Om', ' ba', ' om', ' tastes', '.documentElement', '-ab', ':description', '-sp', ' daytime', ' hari', 'Reuse', ' leftover']
+L24 SP1 cos+ [' chol', ' negativity', ' unbelie', ' exotic', ' blurred', '\\xc', ' contexto', ' grotes', ' weaponry', ' rainy', ' ALWAYS', ' enam'] 
+        cos- ['THE', '.com', 'the', '_t', '-m', 'private', 'R', '/c', '-right', '/d', '/h', '<table']
+L24 SP55 cos+ [' preferredStyle', 'jk', ' fk', '.tb', ' DSP', 'creative', ' IService', ' alloc', ' lengthy', 'irts', '.Std', 'beta'] 
+        cos- ['abet', 'New', ' New', '/New', '_intersection', 'navigator', 'Hide', ' meltdown', ' melted', ' rulings', ' melting', ' existence']
+L24 SP18 cos+ ['quot', 'ography', 'aments', 'enty', 'ellidos', ' trim', ' Calories', ' These', 'uries', 'opes', 'amples', ' margins'] 
+        cos- [' someone', ' acidic', ' musician', ' einen', '_inactive', 'someone', ' inexperienced', ' obese', ' jeune', '/host', ' Someone', ' powerful']
+L24 SP33 cos+ ['(register', 'Register', 'register', '_register', ' contiene', '_reserve', 'REGISTER', ' asoci', ' registered', ' associ', 'ccione', ' lots'] 
+        cos- [' Cleanup', ' puts', ' poner', '_pdf', 'unciation', ' argues', ' sturdy', ' cleanup', ' scalable', 'pdf', '.cleanup', 'PDF']
+L26 SP1 cos+ [' chol', ' negativity', ' dwar', ' unbelie', ' exotic', '\taccount', ' contexto', ' ALWAYS', ' conduc', ' blurred', '\\xc', ' grotes'] 
+        cos- ['THE', 'ability', 'the', 'indrome', 'private', '_t', '-m', '_P', ' und', '-D', '-right', 'olas']
+L26 SP7 cos+ [' cells', ' foods', ' items', ' entities', ' objects', ' animals', 'cells', ' buildings', ' particles', ' vessels', ' rooms', 'Entity'] 
+        cos- ['_equiv', ' aesthetic', '.LENGTH', 'bbc', 'nine', ' auditory', ' quarantine', 'ategorias', 'upaten', '.big', ' aument', ' Isa']
+L26 SP5 cos+ [' LS', ' JS', 'Hopefully', ' CS', ' psych', 'JS', 'ihad', ' AS', ' cs', 'bach', 'LS', 'vides'] 
+        cos- ['_clusters', ' noticias', ' Participation', '\tBlock', '/projects', '%C', '.partner', '.productId', 'ResultSet', 'Projects', 'enerative', 'projects']
+L26 SP250 cos+ ['angan', ' sanctions', ' sparks', '.val', '.endswith', ' straps', ' ValidationError', ' Carr', ' llev', 'STE', ' Represent', ' spreading'] 
+        cos- [' sog', '_RB', ' interaction', '.dataTables', 'Home', ' scrimmage', ' bottled', '.document', '_DOUBLE', 'jee', ' QText', '.Dot']
+L31 SP6 cos+ [' seventy', ' Forty', ' abril', ' chol', ' visto', ' Seventh', '7', ' kam', ' vient', ' samo', ' stret', '\\xc'] 
+        cos- ['9', ' ninth', ' nine', 'THE', '_t', ' Rogers', '_P', ' Nine', '-nine', '.SuppressLint', 'bool', 'olas']
+L31 SP7 cos+ [' nine', ' ninety', ' Nine', '9', '-nine', 'Nine', ' nue', ' Ninth', 'nine', ' ninth', ' September', ' eight'] 
+        cos- ['6', '4', ' SIX', ' six', 'Six', ' Six', ' four', ' fourth', 'six', '-four', 'four', ' Four']
+L31 SP5 cos+ [' four', ' Four', 'four', ' forty', ' fourth', ' Fourth', ' seven', 'Four', ' fours', '4', ' cuatro', 'Fourth'] 
+        cos- ['5', ' five', ' cinco', ' Five', '-five', 'five', 'Five', '_five', ' fifty', ' Fifth', ' Fifty', ' fifth']
+L31 SP483 cos+ [' merged', 'Merge', ' Merge', ' merger', ' Search', ' merging', ' Marriage', ' Factory', ' Merch', '_merge', ' Injection', '_Search'] 
+        cos- [' bottom', '_bottom', '.containsKey', ' fragmentManager', 'ILINE', ' fold', 'bottom', ' Dol', ' simplement', ' Bottom', 'iculo', ' assistir']
+saved X3_norms
